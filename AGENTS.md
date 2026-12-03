@@ -183,6 +183,7 @@ Spec and per-component table: `docs/plans/motion.md`. Subtle: nothing moves unle
 *   Preserve existing behavior unless explicitly instructed.
 *   Prefer small, incremental chsanges.
 *   Ask before making architectural changes.
+*   No AI authorship attribution: do not add "Generated with Claude Code", `Co-Authored-By: Claude`, or similar lines to commits, pull requests, issues, or code comments.
 
 ## 16. Feature-Based Separation (UI vs Hooks vs API)
 

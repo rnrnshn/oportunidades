@@ -5,11 +5,15 @@ import { useCurrentUser } from '@/features/auth/use-current-user'
 import { apiRequest, apiUrl } from '@/lib/api-client'
 import { requestSignIn } from '@/lib/auth-store'
 
-// Saved items live in the user's account (GET/PUT/DELETE /v1/account/saved). The API saves opportunities only
-// (scholarships, jobs, internships…). Keys look like `opportunity:<id|slug>` or `scholarship:<id|slug>`;
-// `course:` and `university:` keys are not supported and report `supported: false`.
+// Saved items live in the user's account (GET/PUT/DELETE /v1/account/saved). The API saves catalogue
+// opportunities (scholarships, jobs, internships…) and external vacancies found on the web
+// (/v1/account/saved/external/:id). Keys look like `opportunity:<id|slug>`, `scholarship:<id|slug>` or
+// `external:<id>`; `course:` and `university:` keys are not supported and report `supported: false`.
+
+export type SavedKind = 'opportunity' | 'external'
 
 const SavedOpportunitySchema = z.object({
+  kind: z.enum(['opportunity', 'external']).default('opportunity'),
   id: z.string(),
   slug: z.string(),
   title: z.string(),
@@ -18,6 +22,8 @@ const SavedOpportunitySchema = z.object({
   deadline: z.string().optional(),
   country: z.string().optional(),
   location: z.string().optional(),
+  url: z.string().optional(),
+  status: z.string().optional(),
 })
 
 export type SavedOpportunity = z.infer<typeof SavedOpportunitySchema>
@@ -29,7 +35,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 function parseKey(key: string) {
   const [type, ...rest] = key.split(':')
   const value = rest.join(':')
-  return { supported: type === 'opportunity' || type === 'scholarship', value }
+  const kind: SavedKind = type === 'external' ? 'external' : 'opportunity'
+  return { supported: type === 'opportunity' || type === 'scholarship' || type === 'external', value, kind }
 }
 
 async function fetchSaved() {
@@ -47,8 +54,8 @@ async function resolveOpportunityId(value: string, saved: SavedOpportunity[]) {
   return body.data.id
 }
 
-function matches(item: SavedOpportunity, value: string) {
-  return item.id === value || item.slug === value
+function matches(item: SavedOpportunity, value: string, kind: SavedKind) {
+  return item.kind === kind && (item.id === value || (kind === 'opportunity' && item.slug === value))
 }
 
 export function useSavedOpportunities() {
@@ -60,18 +67,23 @@ export function useSavedOpportunities() {
 export function useToggleSaved() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async ({ value, save }: { value: string; save: boolean }) => {
+    mutationFn: async ({ value, save, kind = 'opportunity' }: { value: string; save: boolean; kind?: SavedKind }) => {
+      if (kind === 'external') {
+        if (!UUID.test(value)) throw new Error('Vaga não encontrada.')
+        await apiRequest<unknown>(`/v1/account/saved/external/${encodeURIComponent(value)}`, { method: save ? 'PUT' : 'DELETE' })
+        return
+      }
       const current = queryClient.getQueryData<SavedOpportunity[]>(savedQueryKey) ?? []
       const id = await resolveOpportunityId(value, current)
       await apiRequest<unknown>(`/v1/account/saved/${encodeURIComponent(id)}`, { method: save ? 'PUT' : 'DELETE' })
     },
-    onMutate: async ({ value, save }) => {
+    onMutate: async ({ value, save, kind = 'opportunity' }) => {
       await queryClient.cancelQueries({ queryKey: savedQueryKey })
       const previous = queryClient.getQueryData<SavedOpportunity[]>(savedQueryKey)
       queryClient.setQueryData<SavedOpportunity[]>(savedQueryKey, (items = []) =>
         save
-          ? [...items, { id: UUID.test(value) ? value : '', slug: UUID.test(value) ? '' : value, title: '', type: '', entity_name: '' }]
-          : items.filter((item) => !matches(item, value)),
+          ? [...items, { kind, id: UUID.test(value) ? value : '', slug: UUID.test(value) ? '' : value, title: '', type: '', entity_name: '' }]
+          : items.filter((item) => !matches(item, value, kind)),
       )
       return { previous }
     },
@@ -83,10 +95,11 @@ export function useToggleSaved() {
 }
 
 export function useBookmark(key: string) {
-  const { supported, value } = parseKey(key)
+  const { supported, value, kind } = parseKey(key)
   const { data: saved = [], signedIn } = useSavedOpportunities()
   const toggle = useToggleSaved()
-  const bookmarked = supported && signedIn && saved.some((item) => matches(item, value))
+  const savedItem = supported && signedIn ? saved.find((item) => matches(item, value, kind)) : undefined
+  const bookmarked = Boolean(savedItem)
 
   function toggleBookmark() {
     if (!supported || toggle.isPending) return
@@ -94,7 +107,8 @@ export function useBookmark(key: string) {
       requestSignIn('login')
       return
     }
-    toggle.mutate({ value, save: !bookmarked })
+    // Unsave by the stored id: the optimistic update removes the item before the request resolves a slug.
+    toggle.mutate({ value: savedItem?.id || value, save: !bookmarked, kind })
   }
 
   return { bookmarked, toggleBookmark, supported, pending: toggle.isPending, error: toggle.error }

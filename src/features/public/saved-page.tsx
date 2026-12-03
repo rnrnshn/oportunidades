@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Bookmark, Trash2 } from 'lucide-react'
+import { Bookmark, ExternalLink, Trash2 } from 'lucide-react'
 
 import { TaskPage } from '@/components/layout/TaskPage'
 import { Button } from '@/components/ui/button'
@@ -11,6 +11,13 @@ import type { SignInMode } from '@/lib/auth-store'
 const TYPE_LABELS: Record<string, string> = { bolsa: 'Bolsa', emprego: 'Emprego', estagio: 'Estágio', curso: 'Curso', programa: 'Programa' }
 
 function DetailLink({ item }: { item: SavedOpportunity }) {
+  if (item.kind === 'external') {
+    return item.url ? (
+      <Button asChild variant="outline">
+        <a href={item.url} target="_blank" rel="noreferrer">Ver anúncio<ExternalLink className="size-4" aria-hidden="true" /><span className="sr-only"> (abre noutro separador)</span></a>
+      </Button>
+    ) : null
+  }
   return item.type === 'bolsa'
     ? <Button asChild variant="outline"><Link to="/bolsas/$slug" params={{ slug: item.slug }}>Ver detalhes</Link></Button>
     : <Button asChild variant="outline"><Link to="/oportunidades/$slug" params={{ slug: item.slug }}>Ver detalhes</Link></Button>
@@ -35,9 +42,9 @@ export function SavedPage() {
       ) : (
         <ul className="max-w-3xl space-y-3">
           {visible.map((item) => (
-            <li key={item.id} className="flex flex-col gap-4 rounded-2xl border border-[var(--surface-border)] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
-              <div><p className="text-sm font-semibold text-brand">{TYPE_LABELS[item.type] ?? 'Oportunidade'}</p><h2 className="mt-1 font-bold text-navy">{item.title}</h2><p className="mt-1 text-sm text-[#525252]">{[item.entity_name, item.location].filter(Boolean).join(' · ')}</p></div>
-              <div className="flex shrink-0 gap-2"><DetailLink item={item} /><button type="button" disabled={toggle.isPending} onClick={() => toggle.mutate({ value: item.id, save: false })} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-[#8a2c2c] hover:bg-[#fff1f1] disabled:opacity-50 transition-colors duration-150 ease-out"><Trash2 className="size-4" aria-hidden="true" />Remover</button></div>
+            <li key={`${item.kind}:${item.id}`} className="flex flex-col gap-4 rounded-2xl border border-[var(--surface-border)] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div><p className="text-sm font-semibold text-brand">{TYPE_LABELS[item.type] ?? 'Oportunidade'}{item.kind === 'external' ? <span className="font-medium text-[#525252]"> · Encontrado na web · não verificado</span> : null}{item.status === 'expired' ? <span className="font-medium text-[#8a2c2c]"> · Expirada</span> : null}</p><h2 className="mt-1 font-bold text-navy">{item.title}</h2><p className="mt-1 text-sm text-[#525252]">{[item.entity_name, item.location].filter(Boolean).join(' · ')}</p></div>
+              <div className="flex shrink-0 gap-2"><DetailLink item={item} /><button type="button" disabled={toggle.isPending} onClick={() => toggle.mutate({ value: item.id, save: false, kind: item.kind })} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-[#8a2c2c] hover:bg-[#fff1f1] disabled:opacity-50 transition-colors duration-150 ease-out"><Trash2 className="size-4" aria-hidden="true" />Remover</button></div>
             </li>
           ))}
         </ul>

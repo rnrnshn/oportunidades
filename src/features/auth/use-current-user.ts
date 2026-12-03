@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 
-import { fetchCurrentUser } from '@/features/auth/api'
+import { fetchCurrentUser, type CurrentUser } from '@/features/auth/api'
 
-const DEMO_USER = {
+const DEMO_USER: CurrentUser = {
   id: 'demo-user',
   name: 'Amélia Mucavele',
   email: 'amelia@exemplo.co.mz',

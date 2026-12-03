@@ -52,9 +52,9 @@ const RESULTS = {
     ['Desenvolvimento Web', 'MozTech Academy', '/cursos'],
   ],
   bolsas: [
-    ['Bolsa Mulheres em STEM 2027', 'Fundação Horizonte', '/bolsas/bolsa-mulheres-em-stem-2027'],
-    ['Bolsa Inovação Digital', 'MozTech Academy', '/bolsas/bolsa-inovacao-digital'],
-    ['Programa Jovens Líderes Africanos', 'Instituto Futuro', '/bolsas/programa-lideres-africanos'],
+    ['Bolsa Mulheres em STEM 2027', 'Fundação Horizonte', '/bolsas'],
+    ['Bolsa Inovação Digital', 'MozTech Academy', '/bolsas'],
+    ['Programa Jovens Líderes Africanos', 'Instituto Futuro', '/bolsas'],
   ],
   empregos: [
     ['Técnico de Suporte Júnior', 'MozTech', '/empregos'],

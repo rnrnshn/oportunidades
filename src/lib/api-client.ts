@@ -51,7 +51,8 @@ export async function apiRequest<T>(path: string, init?: RequestInit, retry = tr
     ...init,
     credentials: 'include',
     headers: {
-      'Content-Type': 'application/json',
+      // FormData bodies set their own multipart boundary.
+      ...(init?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...init?.headers,
     },
@@ -66,6 +67,8 @@ export async function apiRequest<T>(path: string, init?: RequestInit, retry = tr
     const body = (await response.json()) as ApiErrorEnvelope
     throw new ApiError(body.error.code, body.error.message, body.error.details)
   }
+
+  if (response.status === 204) return undefined as T
 
   const body = (await response.json()) as ApiEnvelope<T>
   return body.data

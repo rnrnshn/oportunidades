@@ -16,6 +16,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RecuperarPalavraPasseRouteImport } from './routes/recuperar-palavra-passe'
 import { Route as RecomendacoesRouteImport } from './routes/recomendacoes'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as OportunidadesRouteImport } from './routes/oportunidades'
 import { Route as MentoriaRouteImport } from './routes/mentoria'
 import { Route as GuardadosRouteImport } from './routes/guardados'
@@ -78,6 +79,11 @@ const RecomendacoesRoute = RecomendacoesRouteImport.update({
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OportunidadesRoute = OportunidadesRouteImport.update({
@@ -233,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/guardados': typeof GuardadosRoute
   '/mentoria': typeof MentoriaRouteWithChildren
   '/oportunidades': typeof OportunidadesRouteWithChildren
+  '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
@@ -265,6 +272,7 @@ export interface FileRoutesByTo {
   '/empregos': typeof EmpregosRoute
   '/estagios': typeof EstagiosRoute
   '/guardados': typeof GuardadosRoute
+  '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
@@ -303,6 +311,7 @@ export interface FileRoutesById {
   '/guardados': typeof GuardadosRoute
   '/mentoria': typeof MentoriaRouteWithChildren
   '/oportunidades': typeof OportunidadesRouteWithChildren
+  '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
@@ -342,6 +351,7 @@ export interface FileRouteTypes {
     | '/guardados'
     | '/mentoria'
     | '/oportunidades'
+    | '/perfil'
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
@@ -374,6 +384,7 @@ export interface FileRouteTypes {
     | '/empregos'
     | '/estagios'
     | '/guardados'
+    | '/perfil'
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
@@ -411,6 +422,7 @@ export interface FileRouteTypes {
     | '/guardados'
     | '/mentoria'
     | '/oportunidades'
+    | '/perfil'
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
@@ -449,6 +461,7 @@ export interface RootRouteChildren {
   GuardadosRoute: typeof GuardadosRoute
   MentoriaRoute: typeof MentoriaRouteWithChildren
   OportunidadesRoute: typeof OportunidadesRouteWithChildren
+  PerfilRoute: typeof PerfilRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   RecomendacoesRoute: typeof RecomendacoesRoute
   RecuperarPalavraPasseRoute: typeof RecuperarPalavraPasseRoute
@@ -512,6 +525,13 @@ declare module '@tanstack/react-router' {
       path: '/privacidade'
       fullPath: '/privacidade'
       preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oportunidades': {
@@ -796,6 +816,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuardadosRoute: GuardadosRoute,
   MentoriaRoute: MentoriaRouteWithChildren,
   OportunidadesRoute: OportunidadesRouteWithChildren,
+  PerfilRoute: PerfilRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   RecomendacoesRoute: RecomendacoesRoute,
   RecuperarPalavraPasseRoute: RecuperarPalavraPasseRoute,

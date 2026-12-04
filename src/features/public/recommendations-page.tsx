@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, Check, Trophy, X } from 'lucide-react'
 
@@ -68,7 +68,8 @@ const RESULTS = {
   ],
 } as const
 
-export function RecommendationsPage() {
+// notice shows above the quiz intro, for example a call to action to create a profile.
+export function RecommendationsPage({ notice }: { notice?: ReactNode } = {}) {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Answers>(EMPTY_ANSWERS)
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -93,7 +94,10 @@ export function RecommendationsPage() {
     <main id="main-content" className="min-h-dvh bg-white text-[#262626]">
       <div className="mx-auto min-h-[680px] w-full max-w-2xl px-5 py-8 sm:px-6 md:py-12">
         {step === 0 ? (
-          <Intro onStart={() => setStep(1)} />
+          <>
+            {notice}
+            <Intro onStart={() => setStep(1)} />
+          </>
         ) : (
           <>
             <div className="flex items-center justify-between gap-4">

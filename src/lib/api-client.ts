@@ -45,7 +45,13 @@ async function refreshAccessToken() {
   return body.data.access_token
 }
 
-export async function apiRequest<T>(path: string, init?: RequestInit, retry = true): Promise<T> {
+export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
+  const body = await apiRequestEnvelope<ApiEnvelope<T> | undefined>(path, init)
+  return body?.data as T
+}
+
+// apiRequestEnvelope returns the whole JSON body, for paged responses that carry meta next to data.
+export async function apiRequestEnvelope<T>(path: string, init?: RequestInit, retry = true): Promise<T> {
   const token = getAccessToken()
   const response = await fetch(apiUrl(path), {
     ...init,
@@ -60,7 +66,7 @@ export async function apiRequest<T>(path: string, init?: RequestInit, retry = tr
 
   if (response.status === 401 && retry && path !== '/v1/auth/login' && path !== '/v1/auth/refresh') {
     await refreshAccessToken()
-    return apiRequest<T>(path, init, false)
+    return apiRequestEnvelope<T>(path, init, false)
   }
 
   if (!response.ok) {
@@ -70,6 +76,5 @@ export async function apiRequest<T>(path: string, init?: RequestInit, retry = tr
 
   if (response.status === 204) return undefined as T
 
-  const body = (await response.json()) as ApiEnvelope<T>
-  return body.data
+  return (await response.json()) as T
 }

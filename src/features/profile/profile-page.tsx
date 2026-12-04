@@ -23,7 +23,7 @@ export function ProfilePage() {
   }
 
   return (
-    <TaskPage title="O meu perfil" backTo="/recomendacoes" backLabel="Voltar às recomendações">
+    <TaskPage title="O meu perfil" backTo="/account" backLabel="Voltar à conta">
       {userLoading || (signedIn && isLoading) ? (
         <p role="status" className="text-sm text-[#525252]">A carregar…</p>
       ) : !signedIn ? (

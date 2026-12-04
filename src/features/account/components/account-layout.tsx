@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Bell, Bookmark, ChevronRight, KeyRound, Sparkles, UserRound } from 'lucide-react'
+import { Bell, Bookmark, BriefcaseBusiness, ChevronRight, KeyRound, Sparkles, UserRound } from 'lucide-react'
 
 import SiteFooter from '@/components/SiteFooter'
 import type { CurrentUser } from '@/features/auth/api'
@@ -24,6 +24,7 @@ const settingsLinks = [
 const accountLinks = [
   { label: 'Guardadas', to: '/guardados', Icon: Bookmark },
   { label: 'Recomendações', to: '/recomendacoes', Icon: Sparkles },
+  { label: 'O meu perfil', to: '/perfil', Icon: BriefcaseBusiness },
 ] as const
 
 function getInitials(name: string) {

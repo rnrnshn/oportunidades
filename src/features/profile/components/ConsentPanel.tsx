@@ -23,18 +23,18 @@ export function ConsentPanel({ version, headingRef }: ConsentPanelProps) {
         <ShieldCheck className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
         <div className="min-w-0">
           <h2 id="consent-title" ref={headingRef} tabIndex={-1} className="text-lg font-bold text-navy outline-none">Recomendações de emprego</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#525252]">
-            <li>Usamos os dados do teu perfil para te recomendar vagas de emprego todos os dias.</li>
-            <li>Os dados do perfil, sem o teu nome nem email, são enviados a um serviço de inteligência artificial (Anthropic, com o modelo Claude) para comparar com as vagas.</li>
-            <li>Se enviares o teu CV, ele é lido por esse serviço para preencher o formulário e não fica guardado.</li>
-            <li>Podes retirar o consentimento ou apagar o perfil a qualquer momento nesta página.</li>
-          </ul>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-[#525252]">
+            <li>Ao dar o seu consentimento, o Utilizador autoriza o Oportunidades a tratar os dados do seu perfil com a finalidade de lhe recomendar ofertas de emprego, com periodicidade diária.</li>
+            <li>Para efeitos de comparação com as ofertas de emprego, os dados do perfil, com exclusão do nome e do endereço de correio electrónico, são transmitidos a um prestador de serviços de inteligência artificial que actua por conta e sob instruções do Oportunidades.</li>
+            <li>Caso o Utilizador submeta o seu CV, este é processado pelo referido prestador exclusivamente para o preenchimento do formulário do perfil, não sendo conservado após esse processamento.</li>
+            <li>O Utilizador pode, a qualquer momento e nesta página, retirar o consentimento ou eliminar o perfil e as recomendações, sem prejuízo da licitude do tratamento efectuado com base no consentimento anteriormente dado.</li>
+          </ol>
           <p className="mt-3 text-sm text-[#525252]">
-            Lê a <Link to="/privacidade" className="font-semibold text-brand hover:underline">política de privacidade</Link>. Versão {version}.
+            Para mais informações, consulte a <Link to="/privacidade" className="font-semibold text-brand hover:underline">Política de Privacidade</Link>. Versão {version}.
           </p>
           <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium text-navy">
             <Checkbox checked={accepted} onCheckedChange={(value) => setAccepted(value === true)} />
-            Aceito que os meus dados sejam usados para recomendações.
+            Li e aceito as condições acima e autorizo o tratamento dos meus dados para efeitos de recomendações de emprego.
           </label>
           {consent.isError ? (
             <p role="alert" className="mt-2 text-sm text-danger">

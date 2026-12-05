@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { ProfileFields } from '@/features/profile/api'
-import { ConsentPanel } from '@/features/profile/components/ConsentPanel'
+import { ConsentDialog } from '@/features/profile/components/ConsentDialog'
 import { CvDropZone } from '@/features/profile/components/CvDropZone'
 import { ProfileForm } from '@/features/profile/components/ProfileForm'
 import { toFormValues } from '@/features/profile/profile-form'
@@ -44,11 +44,12 @@ afterEach(() => {
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
 })
 
-describe('ConsentPanel', () => {
+describe('ConsentDialog', () => {
   it('sends the shown version only after the student accepts', async () => {
     const fetchMock = mockFetch(200, PROFILE_RESPONSE)
-    renderWithClient(<ConsentPanel version="2026-12-03" />)
-    const button = screen.getByRole('button', { name: 'Dar consentimento' })
+    const onOpenChange = vi.fn()
+    renderWithClient(<ConsentDialog open onOpenChange={onOpenChange} version="2026-12-03" />)
+    const button = screen.getByRole('button', { name: 'Aceitar' })
 
     expect(button).toHaveProperty('disabled', true)
     fireEvent.click(screen.getByRole('checkbox'))
@@ -67,14 +68,25 @@ describe('CvDropZone', () => {
     fireEvent.change(input, { target: { files: [file] } })
   }
 
-  it('is disabled without consent', () => {
-    renderWithClient(<CvDropZone enabled={false} onDraft={vi.fn()} />)
-    expect(screen.getByRole('button', { name: 'Escolher ficheiro' })).toHaveProperty('disabled', true)
+  it('asks for consent instead of opening the file picker', () => {
+    const onNeedConsent = vi.fn()
+    renderWithClient(<CvDropZone enabled={false} onDraft={vi.fn()} onNeedConsent={onNeedConsent} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Escolher ficheiro' }))
+    expect(onNeedConsent).toHaveBeenCalled()
+  })
+
+  it('closes the consent dialog after accepting', async () => {
+    mockFetch(200, PROFILE_RESPONSE)
+    const onOpenChange = vi.fn()
+    renderWithClient(<ConsentDialog open onOpenChange={onOpenChange} version="2026-12-05.2" />)
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar' }))
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false))
   })
 
   it('rejects files that are not PDFs or are too large before calling the API', () => {
     const fetchMock = mockFetch(200, {})
-    renderWithClient(<CvDropZone enabled onDraft={vi.fn()} />)
+    renderWithClient(<CvDropZone enabled onDraft={vi.fn()} onNeedConsent={vi.fn()} />)
 
     upload(new File(['x'], 'cv.docx', { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }))
     expect(screen.getByRole('alert').textContent).toContain('PDF')
@@ -86,7 +98,7 @@ describe('CvDropZone', () => {
 
   it('shows the API message when automatic reading is unavailable', async () => {
     mockFetch(503, { error: { code: 'CV_PARSE_UNAVAILABLE', message: 'A leitura automática do CV ainda não está disponível. Preenche o perfil manualmente.' } })
-    renderWithClient(<CvDropZone enabled onDraft={vi.fn()} />)
+    renderWithClient(<CvDropZone enabled onDraft={vi.fn()} onNeedConsent={vi.fn()} />)
 
     upload(new File(['%PDF-1.7'], 'cv.pdf', { type: 'application/pdf' }))
 
@@ -96,7 +108,7 @@ describe('CvDropZone', () => {
   it('passes the parsed draft to the form', async () => {
     mockFetch(200, { data: { ...EMPTY, course: 'Economia' } })
     const onDraft = vi.fn()
-    renderWithClient(<CvDropZone enabled onDraft={onDraft} />)
+    renderWithClient(<CvDropZone enabled onDraft={onDraft} onNeedConsent={vi.fn()} />)
 
     upload(new File(['%PDF-1.7'], 'cv.pdf', { type: 'application/pdf' }))
 

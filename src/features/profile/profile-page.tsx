@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
+import { ShieldCheck } from 'lucide-react'
 
 import { TaskPage } from '@/components/layout/TaskPage'
 import { Button } from '@/components/ui/button'
 import { AuthDialog } from '@/features/auth/AuthDialog'
 import { useProfile, type ProfileFields } from '@/features/profile/api'
-import { ConsentPanel } from '@/features/profile/components/ConsentPanel'
+import { ConsentDialog } from '@/features/profile/components/ConsentDialog'
 import { CvDropZone } from '@/features/profile/components/CvDropZone'
 import { ProfileDangerZone } from '@/features/profile/components/ProfileDangerZone'
 import { ProfileForm } from '@/features/profile/components/ProfileForm'
@@ -15,12 +16,8 @@ export function ProfilePage() {
   const { data: profile, signedIn, userLoading, isLoading, isError, refetch } = useProfile()
   const [authMode, setAuthMode] = useState<SignInMode | null>(null)
   const [draft, setDraft] = useState<ProfileFields | null>(null)
-  const consentHeadingRef = useRef<HTMLHeadingElement>(null)
-
-  function focusConsent() {
-    consentHeadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    consentHeadingRef.current?.focus({ preventScroll: true })
-  }
+  const [consentOpen, setConsentOpen] = useState(false)
+  const openConsent = () => setConsentOpen(true)
 
   return (
     <TaskPage title="O meu perfil" backTo="/account" backLabel="Voltar à conta">
@@ -38,13 +35,22 @@ export function ProfilePage() {
         </div>
       ) : (
         <div className="max-w-3xl space-y-6">
-          {!profile.consent.given ? <ConsentPanel version={profile.consent.current_version} headingRef={consentHeadingRef} /> : null}
-          <CvDropZone enabled={profile.consent.given} onDraft={setDraft} />
+          {!profile.consent.given ? (
+            <section className="flex flex-col gap-3 rounded-xl bg-[#f7f9fc] p-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="flex items-center gap-2 text-sm font-medium text-navy">
+                <ShieldCheck className="size-5 shrink-0 text-brand" aria-hidden="true" />
+                Aceita as condições para receberes recomendações e preencheres o perfil com o CV.
+              </p>
+              <Button type="button" variant="outline" onClick={openConsent}>Ver condições</Button>
+            </section>
+          ) : null}
+          <ConsentDialog open={consentOpen} onOpenChange={setConsentOpen} version={profile.consent.current_version} />
+          <CvDropZone enabled={profile.consent.given} onDraft={setDraft} onNeedConsent={openConsent} />
           <ProfileForm
             initialValues={toFormValues(profile, profile)}
             consentGiven={profile.consent.given}
             draft={draft}
-            onNeedConsent={focusConsent}
+            onNeedConsent={openConsent}
           />
           <ProfileDangerZone consentGiven={profile.consent.given} profileExists={profile.exists} />
         </div>

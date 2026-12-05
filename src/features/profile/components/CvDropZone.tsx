@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils'
 interface CvDropZoneProps {
   enabled: boolean
   onDraft: (draft: ProfileFields) => void
+  onNeedConsent: () => void
 }
 
 function errorMessage(error: unknown) {
@@ -17,7 +18,7 @@ function errorMessage(error: unknown) {
   return 'Não foi possível ler o CV. Preenche o perfil manualmente.'
 }
 
-export function CvDropZone({ enabled, onDraft }: CvDropZoneProps) {
+export function CvDropZone({ enabled, onDraft, onNeedConsent }: CvDropZoneProps) {
   const inputId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
@@ -60,7 +61,7 @@ export function CvDropZone({ enabled, onDraft }: CvDropZoneProps) {
         )}
       >
         <FileText className="size-8 text-brand" aria-hidden="true" />
-        <p className="text-sm text-[#525252]">{enabled ? 'Arrasta o teu CV em PDF para aqui (máximo 5 MB).' : 'Dá o consentimento acima para ler o teu CV.'}</p>
+        <p className="text-sm text-[#525252]">{enabled ? 'Arrasta o teu CV em PDF para aqui (máximo 5 MB).' : 'Aceita as condições para lermos o teu CV.'}</p>
         <input
           ref={inputRef}
           id={inputId}
@@ -70,7 +71,7 @@ export function CvDropZone({ enabled, onDraft }: CvDropZoneProps) {
           disabled={!enabled || parse.isPending}
           onChange={(event) => { handleFile(event.target.files?.[0]); event.target.value = '' }}
         />
-        <Button type="button" variant="outline" disabled={!enabled || parse.isPending} onClick={() => inputRef.current?.click()}>
+        <Button type="button" variant="outline" disabled={parse.isPending} onClick={() => (enabled ? inputRef.current?.click() : onNeedConsent())}>
           {parse.isPending ? 'A ler o CV…' : 'Escolher ficheiro'}
         </Button>
       </div>

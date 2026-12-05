@@ -25,7 +25,7 @@ export function ConsentPanel({ version, headingRef }: ConsentPanelProps) {
           <h2 id="consent-title" ref={headingRef} tabIndex={-1} className="text-lg font-bold text-navy outline-none">Recomendações de emprego</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#525252]">
             <li>Usamos os dados do teu perfil para te recomendar vagas de emprego todos os dias.</li>
-            <li>Os dados do perfil, sem o teu nome nem email, são enviados a um serviço de inteligência artificial (OpenAI) para comparar com as vagas.</li>
+            <li>Os dados do perfil, sem o teu nome nem email, são enviados a um serviço de inteligência artificial (Anthropic, com o modelo Claude) para comparar com as vagas.</li>
             <li>Se enviares o teu CV, ele é lido por esse serviço para preencher o formulário e não fica guardado.</li>
             <li>Podes retirar o consentimento ou apagar o perfil a qualquer momento nesta página.</li>
           </ul>

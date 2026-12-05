@@ -41,8 +41,8 @@ const sections: LegalSection[] = [
     title: 'Com quem partilhamos',
     body: (
       <>
-        <p>Não vendemos os teus dados. Recorremos a prestadores de serviços que os tratam apenas por nossa conta: alojamento e rede (Cloudflare), envio de email (Resend), armazenamento de imagens (Supabase) e inteligência artificial (Anthropic, com o modelo Claude).</p>
-        <p>Só enviamos dados à Anthropic se deres consentimento para as recomendações: o teu CV, quando o envias para preencher o perfil, e os dados do perfil, sem o teu nome nem email, para os comparar com vagas. Segundo as condições da Anthropic para a sua API, estes dados não são usados para treinar modelos e são apagados após um período limitado.</p>
+        <p>Não vendemos os teus dados. Recorremos a prestadores de serviços que os tratam apenas por nossa conta: alojamento e rede (Cloudflare), envio de email (Resend), armazenamento de imagens (Supabase) e um prestador de serviços de inteligência artificial.</p>
+        <p>Só enviamos dados ao prestador de inteligência artificial se deres consentimento para as recomendações: o teu CV, quando o envias para preencher o perfil, e os dados do perfil, sem o teu nome nem email, para os comparar com vagas. O prestador trata estes dados apenas por nossa conta e, segundo as suas condições contratuais, não os usa para treinar modelos e apaga-os após um período limitado.</p>
         <p>Também lemos vagas públicas em sites de emprego cujos termos o permitem, e mostramos sempre a ligação para o anúncio original.</p>
         <p>Alguns destes prestadores estão fora de Moçambique, pelo que os teus dados podem ser tratados noutros países.</p>
       </>

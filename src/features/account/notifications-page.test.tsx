@@ -46,10 +46,11 @@ describe('NotificationsPage', () => {
     const save = screen.getByRole('button', { name: 'Guardar preferências' })
     expect(save).toHaveProperty('disabled', true)
 
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Resumo diário por email' }))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Recomendações de emprego' }))
     fireEvent.click(save)
 
-    expect(state.mutate).toHaveBeenCalledWith(expect.objectContaining({ notify_email: true, matching_enabled: true, course: 'Economia', skills: ['Excel'], graduation_year: 2025 }))
+    expect(state.mutate).toHaveBeenCalledWith(expect.objectContaining({ matching_enabled: false, course: 'Economia', skills: ['Excel'], graduation_year: 2025 }))
+    expect(screen.queryByText('Resumo diário por email')).toBeNull()
     expect(screen.queryByText('Novas oportunidades')).toBeNull()
   })
 })

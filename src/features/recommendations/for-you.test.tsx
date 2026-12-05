@@ -103,19 +103,31 @@ describe('/recomendacoes states', () => {
     expect(state.saveProfile).toHaveBeenCalledWith(expect.objectContaining({ matching_enabled: true, course: 'Economia', skills: ['Excel'] }))
   })
 
-  it('shows the searching state before the first run', async () => {
-    mockApi((url) => (url.includes('/v1/account/matches?') ? new Response(JSON.stringify({ data: [], meta: { page: 1, per_page: 20, total: 0, total_pages: 0 } }), { status: 200 }) : undefined))
+  it('starts a search on its own on the first visit', async () => {
+    let resolveSearch: (value: Response) => void = () => {}
+    const fetchMock = mockApi((url, init) => {
+      if (url.endsWith('/matches/refresh') && init?.method === 'POST') return undefined
+      if (url.includes('/v1/account/matches?')) return new Response(JSON.stringify({ data: [], meta: { page: 1, per_page: 20, total: 0, total_pages: 0 } }), { status: 200 })
+      return undefined
+    })
+    fetchMock.mockImplementation(async (url: string, init?: RequestInit) => {
+      if (String(url).endsWith('/matches/refresh') && init?.method === 'POST') return new Promise<Response>((resolve) => { resolveSearch = resolve })
+      if (String(url).includes('/v1/account/matches?')) return new Response(JSON.stringify({ data: [], meta: { page: 1, per_page: 20, total: 0, total_pages: 0 } }), { status: 200 })
+      return new Response(JSON.stringify({ data: [] }), { status: 200 })
+    })
     state.profile = profile({ match_pending: true, last_matched_at: null })
     withClient(<ForYouPage />)
-    expect(await screen.findByText('Estamos a procurar vagas para ti')).toBeTruthy()
+    expect(await screen.findByText('A procurar vagas para ti. Pode demorar até um minuto.')).toBeTruthy()
     expect(screen.getByRole('button', { name: /A procurar/ })).toHaveProperty('disabled', true)
+    resolveSearch(new Response(JSON.stringify({ data: { ranked: 0, pending: 0 } }), { status: 200 }))
+    expect(await screen.findByText(/Pesquisa concluída/)).toBeTruthy()
   })
 })
 
 describe('MatchList', () => {
   it('shows reasons and the web label, marks new matches seen and dismisses', async () => {
     const fetchMock = mockApi()
-    withClient(<MatchList matchPending={false} />)
+    withClient(<MatchList autoSearch={false} />)
 
     expect(await screen.findByText('O teu curso de Economia encaixa.')).toBeTruthy()
     expect(screen.getByText(/Encontrado na web · não verificado/)).toBeTruthy()
@@ -129,12 +141,12 @@ describe('MatchList', () => {
     await waitFor(() => expect(patches()).toContainEqual(['m2', 'dismissed']))
   })
 
-  it('explains the refresh rate limit', async () => {
+  it('explains when the next search is allowed', async () => {
     mockApi((url, init) => (url.endsWith('/matches/refresh') && init?.method === 'POST'
-      ? new Response(JSON.stringify({ error: { code: 'RATE_LIMITED', message: 'Demasiadas tentativas.' } }), { status: 429 })
+      ? new Response(JSON.stringify({ error: { code: 'SEARCH_TOO_SOON', message: 'Já fizeste uma pesquisa recentemente.', details: { next_allowed_at: '2026-12-05T18:00:00Z' } } }), { status: 429 })
       : undefined))
-    withClient(<MatchList matchPending={false} />)
-    fireEvent.click(await screen.findByRole('button', { name: 'Procurar agora' }))
-    expect((await screen.findByRole('alert')).textContent).toContain('Já pediste uma actualização há pouco')
+    withClient(<MatchList autoSearch={false} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Procurar vagas para mim' }))
+    expect((await screen.findByRole('alert')).textContent).toContain('Podes pesquisar de novo a partir de')
   })
 })

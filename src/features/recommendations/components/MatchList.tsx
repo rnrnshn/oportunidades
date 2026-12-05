@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { RefreshCw, Sparkles } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
-import { useMatches, useRefreshMatches, useUpdateMatchStatus, type MatchFilter } from '@/features/recommendations/api'
+import { useJobSearch, useMatches, useUpdateMatchStatus, type MatchFilter } from '@/features/recommendations/api'
 import { MatchCard } from '@/features/recommendations/components/MatchCard'
 import { ApiError } from '@/lib/api-client'
 import { cn } from '@/lib/utils'
@@ -13,19 +13,31 @@ const FILTERS: { value: MatchFilter; label: string }[] = [
   { value: 'dismissed', label: 'Dispensadas' },
 ]
 
+const nextSearchFormat = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+
 function refreshMessage(error: unknown) {
-  if (error instanceof ApiError && error.code === 'RATE_LIMITED') return 'Já pediste uma actualização há pouco. Tenta novamente mais tarde.'
+  if (error instanceof ApiError && error.code === 'SEARCH_TOO_SOON') {
+    const next = typeof error.details?.next_allowed_at === 'string' ? new Date(error.details.next_allowed_at) : null
+    return next && !Number.isNaN(next.getTime())
+      ? `Já fizeste uma pesquisa recentemente. Podes pesquisar de novo a partir de ${nextSearchFormat.format(next)}, ou antes se actualizares o perfil.`
+      : error.message
+  }
   if (error instanceof ApiError) return error.message
-  return 'Não foi possível pedir novas recomendações.'
+  return 'Não foi possível concluir a pesquisa. Tenta novamente.'
 }
 
-export function MatchList({ matchPending }: { matchPending: boolean }) {
+interface MatchListProps {
+  // True on the first visit and after a profile change: the search starts on its own.
+  autoSearch: boolean
+}
+
+export function MatchList({ autoSearch }: MatchListProps) {
   const [filter, setFilter] = useState<MatchFilter>('active')
   const [page, setPage] = useState(1)
   const matches = useMatches(filter, page, true)
   const update = useUpdateMatchStatus()
   const markSeen = useUpdateMatchStatus().mutate
-  const refresh = useRefreshMatches()
+  const search = useJobSearch(autoSearch)
   const markedSeen = useRef(new Set<string>())
 
   // Matches shown in the list count as seen; each is sent once per page view.
@@ -60,13 +72,14 @@ export function MatchList({ matchPending }: { matchPending: boolean }) {
             </button>
           ))}
         </div>
-        <Button type="button" variant="outline" disabled={refresh.isPending || matchPending} onClick={() => refresh.mutate()}>
+        <Button type="button" variant="outline" disabled={search.isRunning} onClick={search.run}>
           <RefreshCw className="size-4" aria-hidden="true" />
-          {matchPending ? 'A procurar…' : 'Procurar agora'}
+          {search.isRunning ? 'A procurar…' : 'Procurar vagas para mim'}
         </Button>
       </div>
-      {refresh.isError ? <p role="alert" className="mt-3 text-sm text-danger">{refreshMessage(refresh.error)}</p> : null}
-      {refresh.isSuccess ? <p role="status" className="mt-3 text-sm text-[#176b3a]">Pedido registado. As novas vagas aparecem aqui em breve.</p> : null}
+      {search.isRunning ? <p role="status" className="mt-3 text-sm text-[#525252]">A procurar vagas para ti. Pode demorar até um minuto.</p> : null}
+      {search.status === 'error' ? <p role="alert" className="mt-3 text-sm text-danger">{refreshMessage(search.error)}</p> : null}
+      {search.status === 'done' && search.result ? <p role="status" className="mt-3 text-sm text-[#176b3a]">{search.result.ranked > 0 ? 'Pesquisa concluída.' : 'Pesquisa concluída. Não há vagas novas desde a última pesquisa.'}</p> : null}
 
       <div className="mt-6">
         {matches.isLoading ? (
@@ -79,8 +92,8 @@ export function MatchList({ matchPending }: { matchPending: boolean }) {
         ) : items.length === 0 ? (
           <div className="rounded-xl border border-[var(--surface-border)] bg-[#f7f9fc] p-7 text-center">
             <Sparkles className="mx-auto size-8 text-brand" aria-hidden="true" />
-            <h2 className="mt-4 text-xl font-bold text-navy">{filter === 'dismissed' ? 'Não dispensaste nenhuma vaga' : matchPending ? 'Estamos a procurar vagas para ti' : 'Ainda não há vagas para o teu perfil'}</h2>
-            {filter === 'active' && !matchPending ? (
+            <h2 className="mt-4 text-xl font-bold text-navy">{filter === 'dismissed' ? 'Não dispensaste nenhuma vaga' : search.isRunning ? 'Estamos a procurar vagas para ti' : 'Ainda não há vagas para o teu perfil'}</h2>
+            {filter === 'active' && !search.isRunning ? (
               <Button asChild variant="outline" className="mt-5"><Link to="/perfil">Completar o perfil</Link></Button>
             ) : null}
           </div>

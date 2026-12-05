@@ -53,7 +53,7 @@ export function ForYouPage() {
 
   return (
     <TaskPage title="Para ti" backTo="/account" backLabel="Voltar à conta">
-      {profile.matching_enabled ? <MatchList matchPending={profile.match_pending && !profile.last_matched_at} /> : <MatchingOff profile={profile} />}
+      {profile.matching_enabled ? <MatchList autoSearch={profile.match_pending || !profile.last_matched_at} /> : <MatchingOff profile={profile} />}
     </TaskPage>
   )
 }

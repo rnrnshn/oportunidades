@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
 
@@ -60,10 +61,45 @@ export function useUpdateMatchStatus() {
   })
 }
 
-export function useRefreshMatches() {
+const SearchResultSchema = z.object({ ranked: z.number(), pending: z.number() })
+
+export type SearchResult = z.infer<typeof SearchResultSchema>
+
+async function requestSearch() {
+  return SearchResultSchema.parse(await apiRequest<unknown>('/v1/account/matches/refresh', { method: 'POST' }))
+}
+
+type SearchState = { status: 'idle' | 'running' | 'done' | 'error'; result?: SearchResult; error?: unknown }
+
+// Runs a search while the student waits (up to about a minute); results are saved as matches.
+// The in-flight promise is kept in a ref so a remount (React re-mounts components in development)
+// neither loses the result nor starts a second search. autoStart runs one search on mount.
+export function useJobSearch(autoStart: boolean) {
   const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: () => apiRequest<unknown>('/v1/account/matches/refresh', { method: 'POST' }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: profileQueryKey }),
-  })
+  const [state, setState] = useState<SearchState>({ status: 'idle' })
+  const inFlight = useRef<Promise<SearchResult> | null>(null)
+  const autoStarted = useRef(false)
+
+  const run = useCallback(() => {
+    if (inFlight.current) return
+    const promise = requestSearch()
+    inFlight.current = promise
+    setState({ status: 'running' })
+    promise
+      .then((result) => setState({ status: 'done', result }), (error: unknown) => setState({ status: 'error', error }))
+      .finally(() => {
+        inFlight.current = null
+        void queryClient.invalidateQueries({ queryKey: matchesQueryKey })
+        void queryClient.invalidateQueries({ queryKey: profileQueryKey })
+      })
+  }, [queryClient])
+
+  useEffect(() => {
+    if (autoStart && !autoStarted.current) {
+      autoStarted.current = true
+      run()
+    }
+  }, [autoStart, run])
+
+  return { ...state, isRunning: state.status === 'running', run }
 }

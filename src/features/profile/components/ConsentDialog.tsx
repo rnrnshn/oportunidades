@@ -40,7 +40,7 @@ export function ConsentDialog({ open, onOpenChange, version }: ConsentDialogProp
           <h2 id="consent-title" className="text-xl font-bold text-navy">Condições das recomendações de emprego</h2>
         </DialogHeader>
         <ol id="consent-conditions" className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-6 text-[#525252]">
-          <li>Ao dar o seu consentimento, o Utilizador autoriza o Oportunidades a tratar os dados do seu perfil com a finalidade de lhe recomendar ofertas de emprego, com periodicidade diária.</li>
+          <li>Ao dar o seu consentimento, o Utilizador autoriza o Oportunidades a tratar os dados do seu perfil com a finalidade de lhe recomendar ofertas de emprego quando o Utilizador as solicitar na plataforma.</li>
           <li>Para efeitos de comparação com as ofertas de emprego, os dados do perfil, com exclusão do nome e do endereço de correio electrónico, são transmitidos a um prestador de serviços de inteligência artificial que actua por conta e sob instruções do Oportunidades.</li>
           <li>Caso o Utilizador submeta o seu CV, este é processado pelo referido prestador exclusivamente para o preenchimento do formulário do perfil, não sendo conservado após esse processamento.</li>
           <li>O Utilizador pode, a qualquer momento e na página do perfil, retirar o consentimento ou eliminar o perfil e as recomendações, sem prejuízo da licitude do tratamento efectuado com base no consentimento anteriormente dado.</li>

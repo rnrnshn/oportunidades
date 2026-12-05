@@ -116,11 +116,6 @@ export function ProfileForm({ initialValues, consentGiven, draft, onNeedConsent 
             />
           )} />
         </CheckboxRow>
-        <CheckboxRow label="Receber um resumo diário por email">
-          <Controller control={form.control} name="notify_email" render={({ field }) => (
-            <Checkbox checked={field.value} onCheckedChange={(value) => field.onChange(value === true)} />
-          )} />
-        </CheckboxRow>
       </section>
 
       {save.isError ? <p role="alert" className="text-sm text-danger">{saveErrorMessage(save.error)}</p> : null}

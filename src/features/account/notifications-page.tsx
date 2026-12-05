@@ -8,8 +8,8 @@ import { useCurrentUser } from '@/features/auth/use-current-user'
 import { useProfile, useSaveProfile, type Profile } from '@/features/profile/api'
 import { toFormValues, toUpdate } from '@/features/profile/profile-form'
 
-// The two real notification settings live on the student profile (/v1/account/profile):
-// job recommendations (needs consent) and the daily email summary. /perfil edits the same fields.
+// The real setting lives on the student profile (/v1/account/profile): job recommendations
+// (needs consent). /perfil edits the same field. The first release sends no email.
 
 const LEGACY_STORAGE_KEY = 'oportunidades-notifications'
 
@@ -40,11 +40,11 @@ export function NotificationsPage() {
         </div>
       ) : !profile.data.consent.given ? (
         <section className="max-w-2xl">
-          <p className="text-sm text-navy">Para receberes recomendações de emprego e o resumo diário por email, cria o teu perfil e dá o teu consentimento.</p>
+          <p className="text-sm text-navy">Para receberes recomendações de emprego, cria o teu perfil e aceita as condições.</p>
           <Button asChild className="mt-4 bg-brand text-white hover:bg-brand-dark"><Link to="/perfil">Criar o meu perfil</Link></Button>
         </section>
       ) : (
-        <PreferencesForm key={`${profile.data.matching_enabled}-${profile.data.notify_email}`} profile={profile.data} />
+        <PreferencesForm key={String(profile.data.matching_enabled)} profile={profile.data} />
       )}
     </AccountLayout>
   )
@@ -53,11 +53,10 @@ export function NotificationsPage() {
 function PreferencesForm({ profile }: { profile: Profile }) {
   const save = useSaveProfile()
   const [matching, setMatching] = useState(profile.matching_enabled)
-  const [email, setEmail] = useState(profile.notify_email)
-  const dirty = matching !== profile.matching_enabled || email !== profile.notify_email
+  const dirty = matching !== profile.matching_enabled
 
   function submit() {
-    save.mutate(toUpdate({ ...toFormValues(profile, profile), matching_enabled: matching, notify_email: email }))
+    save.mutate(toUpdate({ ...toFormValues(profile, profile), matching_enabled: matching }))
   }
 
   return (
@@ -67,10 +66,6 @@ function PreferencesForm({ profile }: { profile: Profile }) {
         <label className="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-3 text-sm font-medium text-navy">
           Recomendações de emprego
           <Checkbox checked={matching} onCheckedChange={(checked) => { save.reset(); setMatching(checked === true) }} aria-label="Recomendações de emprego" />
-        </label>
-        <label className="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-3 text-sm font-medium text-navy">
-          Resumo diário por email
-          <Checkbox checked={email} onCheckedChange={(checked) => { save.reset(); setEmail(checked === true) }} aria-label="Resumo diário por email" />
         </label>
       </fieldset>
       <div className="mt-6 flex flex-wrap items-center gap-3">

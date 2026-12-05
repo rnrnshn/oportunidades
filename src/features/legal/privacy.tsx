@@ -30,8 +30,7 @@ const sections: LegalSection[] = [
       <ul className="list-disc space-y-1 pl-5">
         <li>Criar e gerir a tua conta e permitir que inicies sessão.</li>
         <li>Guardar as tuas oportunidades favoritas.</li>
-        <li>Recomendar-te vagas de emprego todos os dias, se deres o teu consentimento no teu perfil.</li>
-        <li>Enviar-te avisos no site e, se o activares, um resumo diário por email com novas vagas.</li>
+        <li>Recomendar-te vagas de emprego quando as pedires no site, se aceitares as condições no teu perfil.</li>
         <li>Enviar emails necessários, como a verificação de email e a recuperação de password.</li>
         <li>Proteger a plataforma contra acessos indevidos e abusos.</li>
       </ul>
@@ -57,7 +56,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>Guardamos os dados da conta enquanto ela estiver activa. Se desactivares a conta, ela deixa de estar acessível e apagamos o teu perfil e as recomendações num prazo de 24 horas; para pedires a eliminação definitiva dos restantes dados escreve-nos para {email}.</p>
-        <p>O CV não é guardado. O perfil e as recomendações ficam até os apagares. Os registos de envio dos resumos por email são apagados após 90 dias.</p>
+        <p>O CV não é guardado. O perfil e as recomendações ficam até os apagares.</p>
       </>
     ),
   },
@@ -65,7 +64,7 @@ const sections: LegalSection[] = [
     title: 'Os teus direitos',
     body: (
       <p>
-        Podes consultar e corrigir o teu nome na <Link to="/account" className="font-semibold text-brand hover:underline">página da tua conta</Link>, desactivar a conta a qualquer momento e pedir-nos o acesso, a correcção ou a eliminação dos teus dados através de {email}. No teu <Link to="/perfil" className="font-semibold text-brand hover:underline">perfil</Link> podes retirar o consentimento para as recomendações, desligar o resumo por email ou apagar o perfil e as recomendações. Cada email de resumo tem uma ligação para deixares de o receber.
+        Podes consultar e corrigir o teu nome na <Link to="/account" className="font-semibold text-brand hover:underline">página da tua conta</Link>, desactivar a conta a qualquer momento e pedir-nos o acesso, a correcção ou a eliminação dos teus dados através de {email}. No teu <Link to="/perfil" className="font-semibold text-brand hover:underline">perfil</Link> podes retirar o consentimento para as recomendações ou apagar o perfil e as recomendações.
       </p>
     ),
   },

@@ -208,3 +208,10 @@ Spec and per-component table: `docs/plans/motion.md`. Subtle: nothing moves unle
   * Keep thin: assemble feature pieces.
   * Call feature hooks and render feature components.
 
+
+## 17. Account Pages Live in the Dashboard
+
+* Every signed-in role manages its account in the dashboard (`DASHBOARD_URL`), never on this site. This covers name and photo, password, sessions, deactivation, the student profile (CV, consent, recommendation settings), "Para ti" job matches and saved items.
+* This site only links there (`DASHBOARD_*_URL` in `src/lib/site.ts`). The old routes `/account`, `/account/*`, `/perfil` and `/guardados` redirect there.
+* Do not add account, profile, saved-list or match-list pages here. The bookmark icon on public cards and the `/recomendacoes` quiz stay on this site.
+* Decided 2026-11-16 (`b7f37eb`). A merge undid it, and it was restored on 2026-12-05.

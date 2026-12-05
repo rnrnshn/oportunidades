@@ -42,8 +42,7 @@ import { Route as BolsasSlugRouteImport } from './routes/bolsas/$slug'
 import { Route as AuthVerifyEmailRouteImport } from './routes/auth/verify-email'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as ArtigosSlugRouteImport } from './routes/artigos/$slug'
-import { Route as AccountPasswordRouteImport } from './routes/account_.password'
-import { Route as AccountNotificationsRouteImport } from './routes/account_.notifications'
+import { Route as AccountSplatRouteImport } from './routes/account_.$'
 import { Route as MentoriaPedirSlugRouteImport } from './routes/mentoria/pedir.$slug'
 
 const UniversidadesRoute = UniversidadesRouteImport.update({
@@ -211,14 +210,9 @@ const ArtigosSlugRoute = ArtigosSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ArtigosRoute,
 } as any)
-const AccountPasswordRoute = AccountPasswordRouteImport.update({
-  id: '/account_/password',
-  path: '/account/password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountNotificationsRoute = AccountNotificationsRouteImport.update({
-  id: '/account_/notifications',
-  path: '/account/notifications',
+const AccountSplatRoute = AccountSplatRouteImport.update({
+  id: '/account_/$',
+  path: '/account/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MentoriaPedirSlugRoute = MentoriaPedirSlugRouteImport.update({
@@ -247,8 +241,7 @@ export interface FileRoutesByFullPath {
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
   '/universidades': typeof UniversidadesRoute
-  '/account/notifications': typeof AccountNotificationsRoute
-  '/account/password': typeof AccountPasswordRoute
+  '/account/$': typeof AccountSplatRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -280,8 +273,7 @@ export interface FileRoutesByTo {
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
   '/universidades': typeof UniversidadesRoute
-  '/account/notifications': typeof AccountNotificationsRoute
-  '/account/password': typeof AccountPasswordRoute
+  '/account/$': typeof AccountSplatRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -319,8 +311,7 @@ export interface FileRoutesById {
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
   '/universidades': typeof UniversidadesRoute
-  '/account_/notifications': typeof AccountNotificationsRoute
-  '/account_/password': typeof AccountPasswordRoute
+  '/account_/$': typeof AccountSplatRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -359,8 +350,7 @@ export interface FileRouteTypes {
     | '/styleguide'
     | '/termos'
     | '/universidades'
-    | '/account/notifications'
-    | '/account/password'
+    | '/account/$'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -392,8 +382,7 @@ export interface FileRouteTypes {
     | '/styleguide'
     | '/termos'
     | '/universidades'
-    | '/account/notifications'
-    | '/account/password'
+    | '/account/$'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -430,8 +419,7 @@ export interface FileRouteTypes {
     | '/styleguide'
     | '/termos'
     | '/universidades'
-    | '/account_/notifications'
-    | '/account_/password'
+    | '/account_/$'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -469,8 +457,7 @@ export interface RootRouteChildren {
   StyleguideRoute: typeof StyleguideRoute
   TermosRoute: typeof TermosRoute
   UniversidadesRoute: typeof UniversidadesRoute
-  AccountNotificationsRoute: typeof AccountNotificationsRoute
-  AccountPasswordRoute: typeof AccountPasswordRoute
+  AccountSplatRoute: typeof AccountSplatRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthVerifyEmailRoute: typeof AuthVerifyEmailRoute
   UniversitiesSlugRoute: typeof UniversitiesSlugRoute
@@ -709,18 +696,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtigosSlugRouteImport
       parentRoute: typeof ArtigosRoute
     }
-    '/account_/password': {
-      id: '/account_/password'
-      path: '/account/password'
-      fullPath: '/account/password'
-      preLoaderRoute: typeof AccountPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account_/notifications': {
-      id: '/account_/notifications'
-      path: '/account/notifications'
-      fullPath: '/account/notifications'
-      preLoaderRoute: typeof AccountNotificationsRouteImport
+    '/account_/$': {
+      id: '/account_/$'
+      path: '/account/$'
+      fullPath: '/account/$'
+      preLoaderRoute: typeof AccountSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mentoria/pedir/$slug': {
@@ -824,8 +804,7 @@ const rootRouteChildren: RootRouteChildren = {
   StyleguideRoute: StyleguideRoute,
   TermosRoute: TermosRoute,
   UniversidadesRoute: UniversidadesRoute,
-  AccountNotificationsRoute: AccountNotificationsRoute,
-  AccountPasswordRoute: AccountPasswordRoute,
+  AccountSplatRoute: AccountSplatRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthVerifyEmailRoute: AuthVerifyEmailRoute,
   UniversitiesSlugRoute: UniversitiesSlugRoute,

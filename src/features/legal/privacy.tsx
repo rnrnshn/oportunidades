@@ -1,6 +1,5 @@
-import { Link } from '@tanstack/react-router'
 
-import { CONTACT_EMAIL } from '@/lib/site'
+import { CONTACT_EMAIL, DASHBOARD_ACCOUNT_URL, DASHBOARD_PROFILE_URL } from '@/lib/site'
 
 import { LegalPage, type LegalSection } from './LegalPage'
 
@@ -64,7 +63,7 @@ const sections: LegalSection[] = [
     title: 'Os teus direitos',
     body: (
       <p>
-        Podes consultar e corrigir o teu nome na <Link to="/account" className="font-semibold text-brand hover:underline">página da tua conta</Link>, desactivar a conta a qualquer momento e pedir-nos o acesso, a correcção ou a eliminação dos teus dados através de {email}. No teu <Link to="/perfil" className="font-semibold text-brand hover:underline">perfil</Link> podes retirar o consentimento para as recomendações ou apagar o perfil e as recomendações.
+        Podes consultar e corrigir o teu nome na <a href={DASHBOARD_ACCOUNT_URL} className="font-semibold text-brand hover:underline">página da tua conta</a>, desactivar a conta a qualquer momento e pedir-nos o acesso, a correcção ou a eliminação dos teus dados através de {email}. No teu <a href={DASHBOARD_PROFILE_URL} className="font-semibold text-brand hover:underline">perfil</a> podes retirar o consentimento para as recomendações ou apagar o perfil e as recomendações.
       </p>
     ),
   },

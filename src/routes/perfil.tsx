@@ -1,8 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { ProfilePage } from '@/features/profile/profile-page'
+import { DashboardRedirect, redirectToDashboard } from '@/components/DashboardRedirect'
+import { DASHBOARD_PROFILE_URL } from '@/lib/site'
 
 export const Route = createFileRoute('/perfil')({
-  component: ProfilePage,
-  head: () => ({ meta: [{ title: 'O meu perfil | Oportunidades' }, { name: 'robots', content: 'noindex' }] }),
+  beforeLoad: redirectToDashboard(DASHBOARD_PROFILE_URL),
+  component: () => <DashboardRedirect href={DASHBOARD_PROFILE_URL} />,
+  head: () => ({ meta: [{ name: 'robots', content: 'noindex' }] }),
 })

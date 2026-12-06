@@ -1,7 +1,7 @@
 import { notFound, rootRouteId } from '@tanstack/react-router'
 import { z } from 'zod'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const API_URL = (import.meta.env.SSR && process.env.API_INTERNAL_URL) || import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const ArticleDetailSchema = z.object({
   id: z.string(),

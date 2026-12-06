@@ -196,6 +196,24 @@ describe('/vagas-para-ti steps', () => {
     expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/matches/refresh'))).toBe(false)
   })
 
+  it('shows close matches apart, as a partial fit, when nothing fits well', async () => {
+    const closeOnly = {
+      ...EMPTY_MATCHES,
+      close: {
+        data: [{ ...MATCHES.data[0], id: 'm9', score: 48, reason: 'Pede Python, que não tens, mas a área é a tua.' }],
+        companies: [{ ...MATCHES.companies[0], id: 'c9', name: 'Fundação Exemplo', agency: false, score: 45 }],
+      },
+    }
+    mockApi(profile(), (url) => (url.includes('/v1/account/matches?') ? new Response(JSON.stringify(closeOnly), { status: 200 }) : undefined))
+    renderPage()
+    expect(await screen.findByRole('heading', { name: 'Ainda não encontrámos vagas que combinem bem com o teu perfil' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Também podem interessar-te' })).toBeTruthy()
+    expect(screen.getByText(/Encaixe parcial/)).toBeTruthy()
+    expect(screen.getByText('Pede Python, que não tens, mas a área é a tua.')).toBeTruthy()
+    expect(screen.getByText('Fundação Exemplo')).toBeTruthy()
+    expect(screen.queryByText('O teu perfil está completo.')).toBeNull()
+  })
+
   it('says plainly when nothing matched, without blaming a complete profile', async () => {
     mockApi(profile(), (url) => (url.includes('/v1/account/matches?') ? new Response(JSON.stringify(EMPTY_MATCHES), { status: 200 }) : undefined))
     renderPage()

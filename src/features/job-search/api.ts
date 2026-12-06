@@ -164,6 +164,8 @@ const MatchesResponseSchema = z.object({
   data: z.array(MatchSchema),
   meta: z.object({ page: z.number(), per_page: z.number(), total: z.number(), total_pages: z.number() }),
   companies: z.array(CompanySchema).default([]),
+  // Close matches: a partial fit, shown apart and labelled as such.
+  close: z.object({ data: z.array(MatchSchema), companies: z.array(CompanySchema) }).default({ data: [], companies: [] }),
 })
 
 export type Match = z.infer<typeof MatchSchema>

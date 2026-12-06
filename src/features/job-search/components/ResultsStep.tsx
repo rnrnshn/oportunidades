@@ -46,26 +46,30 @@ export function ResultsStep({ profile, firstName, onEditProfile }: ResultsStepPr
 
   const vacancies = matches.data?.data ?? []
   const companies = matches.data?.companies ?? []
+  // Close matches only appear with the active list; dismissed ones are listed with the others.
+  const closeVacancies = filter === 'active' ? (matches.data?.close.data ?? []) : []
+  const closeCompanies = filter === 'active' ? (matches.data?.close.companies ?? []) : []
 
   // What the student has seen on this page counts as seen; each is sent once.
   useEffect(() => {
-    for (const match of vacancies) {
+    for (const match of [...vacancies, ...closeVacancies]) {
       if (match.status === 'new' && !seen.current.has(match.id)) {
         seen.current.add(match.id)
         markMatchSeen({ id: match.id, status: 'seen' })
       }
     }
-    for (const company of companies) {
+    for (const company of [...companies, ...closeCompanies]) {
       if (company.status === 'new' && !seen.current.has(company.id)) {
         seen.current.add(company.id)
         markCompanySeen({ id: company.id, status: 'seen' })
       }
     }
-  }, [vacancies, companies, markMatchSeen, markCompanySeen])
+  }, [vacancies, companies, closeVacancies, closeCompanies, markMatchSeen, markCompanySeen])
 
   const left = profile.searches_left
   const nextSearch = profile.next_search_at ? new Date(profile.next_search_at) : null
   const total = vacancies.length + companies.length
+  const closeTotal = closeVacancies.length + closeCompanies.length
   const pending = updateMatch.isPending || updateCompany.isPending
 
   const heading = search.isRunning
@@ -74,7 +78,9 @@ export function ResultsStep({ profile, firstName, onEditProfile }: ResultsStepPr
       ? 'Vagas e empresas que dispensaste'
       : total > 0
         ? `${firstName ? `${firstName}, encontrámos` : 'Encontrámos'} ${[vacancies.length > 0 && plural(vacancies.length, 'vaga', 'vagas'), companies.length > 0 && plural(companies.length, 'empresa', 'empresas')].filter(Boolean).join(' e ')} que ${total === 1 ? 'combina' : 'combinam'} com o teu perfil`
-        : 'Ainda não encontrámos vagas para o teu perfil'
+        : closeTotal > 0
+          ? 'Ainda não encontrámos vagas que combinem bem com o teu perfil'
+          : 'Ainda não encontrámos vagas para o teu perfil'
 
   return (
     <section aria-labelledby="results-step-title" className="space-y-6">
@@ -107,7 +113,7 @@ export function ResultsStep({ profile, firstName, onEditProfile }: ResultsStepPr
           <p className="font-bold text-navy">Não foi possível carregar as vagas</p>
           <Button type="button" variant="outline" className="mt-4" onClick={() => void matches.refetch()}>Tentar novamente</Button>
         </div>
-      ) : total === 0 && !search.isRunning ? (
+      ) : total === 0 && closeTotal === 0 && !search.isRunning ? (
         <EmptyState filter={filter} searchesLeft={left} onShowActive={() => setFilter('active')} />
       ) : (
         <div className="space-y-8">
@@ -128,11 +134,42 @@ export function ResultsStep({ profile, firstName, onEditProfile }: ResultsStepPr
               </ul>
             </div>
           ) : null}
+          {total === 0 && closeTotal > 0 ? (
+            <p className="rounded-xl bg-[#f7f9fc] p-4 text-sm leading-6 text-[#363636]">O teu perfil está completo, mas nenhuma vaga aberta combina bem com ele neste momento. Estas combinam em parte.</p>
+          ) : null}
           {companies.length > 0 ? (
             <div>
               <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#525252]">Empresas na tua área</h3>
               <ul className="space-y-3">
                 {companies.map((company) => (
+                  <li key={company.id}>
+                    <CompanyCard
+                      company={company}
+                      pending={pending}
+                      onDismiss={() => updateCompany.mutate({ id: company.id, status: 'dismissed' })}
+                      onRestore={() => updateCompany.mutate({ id: company.id, status: 'seen' })}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {closeTotal > 0 ? (
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-[#525252]">Também podem interessar-te</h3>
+              <p className="mt-1 mb-3 text-sm text-[#525252]">Encaixe parcial: algumas coisas combinam com o teu perfil, outras não. O motivo de cada uma diz o quê.</p>
+              <ul className="space-y-3">
+                {closeVacancies.map((match) => (
+                  <li key={match.id}>
+                    <VacancyCard
+                      match={match}
+                      pending={pending}
+                      onDismiss={() => updateMatch.mutate({ id: match.id, status: 'dismissed' })}
+                      onRestore={() => updateMatch.mutate({ id: match.id, status: 'seen' })}
+                    />
+                  </li>
+                ))}
+                {closeCompanies.map((company) => (
                   <li key={company.id}>
                     <CompanyCard
                       company={company}

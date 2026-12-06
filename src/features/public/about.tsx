@@ -264,10 +264,10 @@ function JoinSection() {
               Começa hoje a explorar o teu futuro
             </h2>
             <p className="mt-4 text-base leading-7 text-[#525252]">
-              Responde a três perguntas e encontra o melhor ponto de partida para estudar, trabalhar ou pedir orientação.
+              Explora bolsas, cursos, empregos e estágios publicados e encontra o teu ponto de partida.
             </p>
             <Button asChild className="mt-6 h-12 w-fit rounded-xl bg-[#0049af] px-6 text-base font-semibold text-white hover:bg-[#00398b]">
-              <Link to="/recomendacoes">Receber recomendações</Link>
+              <Link to="/oportunidades">Explorar oportunidades</Link>
             </Button>
           </div>
         </div>

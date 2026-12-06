@@ -1,8 +1,10 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
-import { ForYouPage } from '@/features/recommendations/for-you-page'
-
+// The quiz (features/public/recommendations-page, features/recommendations/for-you-page) is hidden
+// until the recommendations feature is settled; links to it were removed and old links go home.
 export const Route = createFileRoute('/recomendacoes')({
-  component: ForYouPage,
-  head: () => ({ meta: [{ title: 'Recomendações | Oportunidades' }, { name: 'description', content: 'Encontra oportunidades adequadas aos teus objectivos.' }] }),
+  beforeLoad: () => {
+    throw redirect({ to: '/' })
+  },
+  head: () => ({ meta: [{ name: 'robots', content: 'noindex' }] }),
 })

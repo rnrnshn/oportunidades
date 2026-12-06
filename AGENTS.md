@@ -213,5 +213,5 @@ Spec and per-component table: `docs/plans/motion.md`. Subtle: nothing moves unle
 
 * Every signed-in role manages its account in the dashboard (`DASHBOARD_URL`), never on this site. This covers name and photo, password, sessions, deactivation, the student profile (CV, consent, recommendation settings), "Para ti" job matches and saved items.
 * This site only links there (`DASHBOARD_*_URL` in `src/lib/site.ts`). The old routes `/account`, `/account/*`, `/perfil` and `/guardados` redirect there.
-* Do not add account, profile, saved-list or match-list pages here. The bookmark icon on public cards and the `/recomendacoes` quiz stay on this site.
+* Do not add account, profile, saved-list or match-list pages here. The bookmark icon on public cards stays on this site. The `/recomendacoes` quiz is hidden for now (2026-12-06): the route redirects home and nothing links to it.
 * Decided 2026-11-16 (`b7f37eb`). A merge undid it, and it was restored on 2026-12-05.

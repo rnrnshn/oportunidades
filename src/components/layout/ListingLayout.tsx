@@ -1,5 +1,4 @@
 import SiteFooter from '@/components/SiteFooter'
-import { SearchRecommendationCard } from '@/components/search/SearchRecommendationCard'
 import { CustomSelect, type CustomSelectOption } from '@/components/ui/custom-select'
 import { Link } from '@tanstack/react-router'
 import { ChevronRight, SlidersHorizontal, X } from 'lucide-react'
@@ -106,7 +105,6 @@ export function ListingLayout({
           </aside>
 
           <section aria-label="Resultados" className="min-w-0 space-y-5 lg:col-start-2 lg:row-start-2">
-            <SearchRecommendationCard />
             <button
               ref={filterButtonRef}
               type="button"

@@ -21,10 +21,12 @@ export function ConditionsDialog({ open, onOpenChange, version }: { open: boolea
           <h2 id="conditions-title" className="text-xl font-bold text-navy">Condições das recomendações de emprego</h2>
         </DialogHeader>
         <ol id="conditions-list" className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-6 text-[#525252]">
-          <li>Ao dar o seu consentimento, o Utilizador autoriza o Oportunidades a tratar os dados do seu perfil com a finalidade de lhe recomendar ofertas de emprego, e entidades que têm publicado ofertas na sua área, quando o Utilizador as solicitar na plataforma.</li>
-          <li>Para efeitos de comparação com as ofertas de emprego, os dados do perfil, com exclusão do nome e do endereço de correio electrónico, são transmitidos a um prestador de serviços de inteligência artificial que actua por conta e sob instruções do Oportunidades.</li>
-          <li>Caso o Utilizador submeta o seu CV, este é processado pelo referido prestador exclusivamente para o preenchimento do formulário do perfil, não sendo conservado após esse processamento.</li>
-          <li>O Utilizador pode, a qualquer momento e na página do perfil, retirar o consentimento ou eliminar o perfil e as recomendações, sem prejuízo da licitude do tratamento efectuado com base no consentimento anteriormente dado.</li>
+          <li>Ao aceitar estas condições, o Utilizador autoriza o Oportunidades a tratar os dados do seu perfil para lhe recomendar, quando as solicitar na plataforma, ofertas de emprego e entidades que publicaram ofertas recentes na sua área.</li>
+          <li>Para comparar o perfil com as ofertas, os dados do perfil, sem o nome nem o endereço de correio electrónico, são transmitidos a um prestador de serviços de inteligência artificial que actua por conta e sob instruções do Oportunidades.</li>
+          <li>O CV que o Utilizador submeter é processado pelo mesmo prestador apenas para preencher o formulário do perfil, e não é conservado depois disso.</li>
+          <li>O Oportunidades regista a utilização das recomendações (pesquisas, ofertas abertas, guardadas e candidaturas iniciadas) para as melhorar e para apresentar números agregados, que não identificam o Utilizador.</li>
+          <li>A autorização para empresas parceiras é opcional e independente destas condições.</li>
+          <li>O Utilizador pode, a qualquer momento, na página do perfil, retirar o consentimento ou apagar o perfil e as recomendações. A retirada não afecta o tratamento já efectuado com base no consentimento anterior.</li>
         </ol>
         <p className="mt-3 text-sm text-[#525252]">
           Para mais informações, consulte a <Link to="/privacidade" className="font-semibold text-brand hover:underline">Política de Privacidade</Link>. Versão {version}.
@@ -36,4 +38,4 @@ export function ConditionsDialog({ open, onOpenChange, version }: { open: boolea
 
 // The optional partner consent sentence. Change CurrentPartnerConsentVersion in the API when it changes.
 export const PARTNER_CONSENT_TEXT =
-  'Aceito que empresas parceiras do Oportunidades vejam o meu perfil, o encontrem quando procuram candidatos e me contactem sobre oportunidades.'
+  'Autorizo que empresas parceiras do Oportunidades vejam o meu perfil, me encontrem quando procuram candidatos e me contactem sobre vagas. Posso retirar esta autorização a qualquer momento.'

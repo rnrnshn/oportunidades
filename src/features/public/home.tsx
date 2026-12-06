@@ -3,6 +3,7 @@ import { ArticlesSection } from './home/components/ArticlesSection'
 import { CategorySection } from './home/components/CategorySection'
 import { CommunitySection } from './home/components/CommunitySection'
 import { HeroSection } from './home/components/HeroSection'
+import { RecommendationSection } from './home/components/RecommendationSection'
 import { ScholarshipSection } from './home/components/ScholarshipSection'
 import { StepsSection } from './home/components/StepsSection'
 import { WorkOpportunitiesSection } from './home/components/WorkOpportunitiesSection'
@@ -18,6 +19,7 @@ export function PublicHomePage() {
       <CategorySection />
       <ScholarshipSection />
       <WorkOpportunitiesSection opportunities={opportunities} />
+      <RecommendationSection />
       <StepsSection />
       <ArticlesSection />
       <SiteFooter variant="home" />

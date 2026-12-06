@@ -1,10 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
-import { DashboardRedirect, redirectToDashboard } from '@/components/DashboardRedirect'
-import { DASHBOARD_PROFILE_URL } from '@/lib/site'
-
+// The student profile is built and edited in the guided flow on /vagas-para-ti.
 export const Route = createFileRoute('/perfil')({
-  beforeLoad: redirectToDashboard(DASHBOARD_PROFILE_URL),
-  component: () => <DashboardRedirect href={DASHBOARD_PROFILE_URL} />,
+  beforeLoad: () => {
+    throw redirect({ to: '/vagas-para-ti' })
+  },
   head: () => ({ meta: [{ name: 'robots', content: 'noindex' }] }),
 })

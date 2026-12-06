@@ -2,7 +2,7 @@ import { Bookmark, ChevronDown, LogOut, Sparkles, UserRound } from 'lucide-react
 import { useEffect, useRef, useState } from 'react'
 
 import type { CurrentUser } from '@/features/auth/api'
-import { DASHBOARD_ACCOUNT_URL, DASHBOARD_FOR_YOU_URL, DASHBOARD_SAVED_URL } from '@/lib/site'
+import { DASHBOARD_ACCOUNT_URL, DASHBOARD_SAVED_URL } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 interface AccountMenuProps {
@@ -10,11 +10,11 @@ interface AccountMenuProps {
   onLogout: () => Promise<void>
 }
 
-// Account pages live in the dashboard; these are plain links to it.
+// Account settings and Guardadas live in the dashboard; Vagas para ti is on this site.
 const accountLinks = [
+  { label: 'Vagas para ti', href: '/vagas-para-ti', Icon: Sparkles },
   { label: 'Minha conta', href: DASHBOARD_ACCOUNT_URL, Icon: UserRound },
   { label: 'Guardadas', href: DASHBOARD_SAVED_URL, Icon: Bookmark },
-  { label: 'Vagas para ti', href: DASHBOARD_FOR_YOU_URL, Icon: Sparkles },
 ]
 
 function getInitials(name: string) {

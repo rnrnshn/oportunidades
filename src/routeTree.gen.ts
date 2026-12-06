@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VagasParaTiRouteImport } from './routes/vagas-para-ti'
 import { Route as UniversidadesRouteImport } from './routes/universidades'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as StyleguideRouteImport } from './routes/styleguide'
@@ -45,6 +46,11 @@ import { Route as ArtigosSlugRouteImport } from './routes/artigos/$slug'
 import { Route as AccountSplatRouteImport } from './routes/account_.$'
 import { Route as MentoriaPedirSlugRouteImport } from './routes/mentoria/pedir.$slug'
 
+const VagasParaTiRoute = VagasParaTiRouteImport.update({
+  id: '/vagas-para-ti',
+  path: '/vagas-para-ti',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UniversidadesRoute = UniversidadesRouteImport.update({
   id: '/universidades',
   path: '/universidades',
@@ -241,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
   '/universidades': typeof UniversidadesRoute
+  '/vagas-para-ti': typeof VagasParaTiRoute
   '/account/$': typeof AccountSplatRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
@@ -273,6 +280,7 @@ export interface FileRoutesByTo {
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
   '/universidades': typeof UniversidadesRoute
+  '/vagas-para-ti': typeof VagasParaTiRoute
   '/account/$': typeof AccountSplatRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
@@ -311,6 +319,7 @@ export interface FileRoutesById {
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
   '/universidades': typeof UniversidadesRoute
+  '/vagas-para-ti': typeof VagasParaTiRoute
   '/account_/$': typeof AccountSplatRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
@@ -350,6 +359,7 @@ export interface FileRouteTypes {
     | '/styleguide'
     | '/termos'
     | '/universidades'
+    | '/vagas-para-ti'
     | '/account/$'
     | '/artigos/$slug'
     | '/auth/reset-password'
@@ -382,6 +392,7 @@ export interface FileRouteTypes {
     | '/styleguide'
     | '/termos'
     | '/universidades'
+    | '/vagas-para-ti'
     | '/account/$'
     | '/artigos/$slug'
     | '/auth/reset-password'
@@ -419,6 +430,7 @@ export interface FileRouteTypes {
     | '/styleguide'
     | '/termos'
     | '/universidades'
+    | '/vagas-para-ti'
     | '/account_/$'
     | '/artigos/$slug'
     | '/auth/reset-password'
@@ -457,6 +469,7 @@ export interface RootRouteChildren {
   StyleguideRoute: typeof StyleguideRoute
   TermosRoute: typeof TermosRoute
   UniversidadesRoute: typeof UniversidadesRoute
+  VagasParaTiRoute: typeof VagasParaTiRoute
   AccountSplatRoute: typeof AccountSplatRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthVerifyEmailRoute: typeof AuthVerifyEmailRoute
@@ -465,6 +478,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/vagas-para-ti': {
+      id: '/vagas-para-ti'
+      path: '/vagas-para-ti'
+      fullPath: '/vagas-para-ti'
+      preLoaderRoute: typeof VagasParaTiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/universidades': {
       id: '/universidades'
       path: '/universidades'
@@ -804,6 +824,7 @@ const rootRouteChildren: RootRouteChildren = {
   StyleguideRoute: StyleguideRoute,
   TermosRoute: TermosRoute,
   UniversidadesRoute: UniversidadesRoute,
+  VagasParaTiRoute: VagasParaTiRoute,
   AccountSplatRoute: AccountSplatRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthVerifyEmailRoute: AuthVerifyEmailRoute,

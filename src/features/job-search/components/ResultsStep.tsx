@@ -108,7 +108,7 @@ export function ResultsStep({ profile, firstName, onEditProfile }: ResultsStepPr
           <Button type="button" variant="outline" className="mt-4" onClick={() => void matches.refetch()}>Tentar novamente</Button>
         </div>
       ) : total === 0 && !search.isRunning ? (
-        <EmptyState filter={filter} searchesLeft={left} onEditProfile={onEditProfile} onShowActive={() => setFilter('active')} />
+        <EmptyState filter={filter} searchesLeft={left} onShowActive={() => setFilter('active')} />
       ) : (
         <div className="space-y-8">
           {vacancies.length > 0 ? (
@@ -167,7 +167,8 @@ export function ResultsStep({ profile, firstName, onEditProfile }: ResultsStepPr
   )
 }
 
-function EmptyState({ filter, searchesLeft, onEditProfile, onShowActive }: { filter: MatchFilter; searchesLeft: number; onEditProfile: () => void; onShowActive: () => void }) {
+// The profile is complete at this step, so an empty result is about the vacancies, not the student.
+function EmptyState({ filter, searchesLeft, onShowActive }: { filter: MatchFilter; searchesLeft: number; onShowActive: () => void }) {
   if (filter === 'dismissed') {
     return (
       <div className="rounded-xl border border-[var(--surface-border)] bg-[#f7f9fc] p-7 text-center">
@@ -179,11 +180,10 @@ function EmptyState({ filter, searchesLeft, onEditProfile, onShowActive }: { fil
   return (
     <div className="rounded-xl border border-[var(--surface-border)] bg-[#f7f9fc] p-7 text-center">
       <Sparkles className="mx-auto size-8 text-brand" aria-hidden="true" />
-      <p className="mt-4 text-sm leading-6 text-[#363636]">
-        Não há vagas abertas que combinem bem com o teu perfil neste momento. Juntar competências ou áreas ajuda a encontrar mais.
-        {searchesLeft === 0 ? ' Podes procurar de novo amanhã.' : null}
+      <p className="mt-4 font-semibold text-navy">O teu perfil está completo.</p>
+      <p className="mt-2 text-sm leading-6 text-[#363636]">
+        Neste momento não há vagas abertas que combinem bem com ele. Entram vagas novas todos os dias, por isso vale a pena voltar a procurar{searchesLeft === 0 ? ' amanhã' : ' mais tarde'}.
       </p>
-      <Button type="button" variant="outline" className="mt-5" onClick={onEditProfile}>Completar o perfil</Button>
     </div>
   )
 }

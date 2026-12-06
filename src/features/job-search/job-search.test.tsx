@@ -196,11 +196,13 @@ describe('/vagas-para-ti steps', () => {
     expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/matches/refresh'))).toBe(false)
   })
 
-  it('says plainly when nothing matched, with a way to improve the profile', async () => {
+  it('says plainly when nothing matched, without blaming a complete profile', async () => {
     mockApi(profile(), (url) => (url.includes('/v1/account/matches?') ? new Response(JSON.stringify(EMPTY_MATCHES), { status: 200 }) : undefined))
     renderPage()
     expect(await screen.findByRole('heading', { name: 'Ainda não encontrámos vagas para o teu perfil' })).toBeTruthy()
-    fireEvent.click(await screen.findByRole('button', { name: 'Completar o perfil' }))
+    expect(await screen.findByText('O teu perfil está completo.')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Completar o perfil' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Editar perfil' }))
     expect(await screen.findByRole('heading', { name: 'O teu perfil' })).toBeTruthy()
   })
 })

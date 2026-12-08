@@ -1,8 +1,8 @@
-import { Link } from '@tanstack/react-router'
 import { Bookmark, ChevronDown, LogOut, Sparkles, UserRound } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import type { CurrentUser } from '@/features/auth/api'
+import { DASHBOARD_ACCOUNT_URL, DASHBOARD_SAVED_URL } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 interface AccountMenuProps {
@@ -10,10 +10,11 @@ interface AccountMenuProps {
   onLogout: () => Promise<void>
 }
 
+// Account settings and Guardadas live in the dashboard; Vagas para ti is on this site.
 const accountLinks = [
-  { label: 'Minha conta', to: '/account' as const, Icon: UserRound },
-  { label: 'Guardadas', to: '/guardados' as const, Icon: Bookmark },
-  { label: 'Oportunidades para ti', to: '/oportunidades-para-ti' as const, Icon: Sparkles },
+  { label: 'Vagas para ti', href: '/vagas-para-ti', Icon: Sparkles },
+  { label: 'Minha conta', href: DASHBOARD_ACCOUNT_URL, Icon: UserRound },
+  { label: 'Guardadas', href: DASHBOARD_SAVED_URL, Icon: Bookmark },
 ]
 
 function getInitials(name: string) {
@@ -89,17 +90,17 @@ export function AccountMenu({ user, onLogout }: AccountMenuProps) {
             <p className="truncate text-xs text-[#525252]">{user.email}</p>
           </div>
           <div className="py-1">
-            {accountLinks.map(({ label, to, Icon }, index) => (
-              <Link
-                key={to}
+            {accountLinks.map(({ label, href, Icon }, index) => (
+              <a
+                key={href}
                 ref={index === 0 ? firstItemRef : undefined}
-                to={to}
+                href={href}
                 onClick={() => setOpen(false)}
                 className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-navy transition-colors hover:bg-[#f3f5f7] hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
               >
                 <Icon className="size-4" aria-hidden="true" />
                 {label}
-              </Link>
+              </a>
             ))}
           </div>
           <button

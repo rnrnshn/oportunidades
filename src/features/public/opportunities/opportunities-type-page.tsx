@@ -1,6 +1,7 @@
 import { ListingLayout, type ViewMode } from '@/components/layout/ListingLayout'
 import { SearchRecommendationCard } from '@/components/search/SearchRecommendationCard'
 import { Input } from '@/components/ui/input'
+import { cvFileAccept } from '@/features/public/job-matches/read-cv'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FilterDisclosure } from '@/components/ui/filter-disclosure'
@@ -65,7 +66,7 @@ export function OpportunitiesTypePage({ type, category, title }: Props) {
       ]}
       onSortChange={setSortBy}
       topSlot={isEmployment ? <EmploymentSearchBar search={search} location={locationSearch} onSearchChange={setSearch} onLocationChange={setLocationSearch} /> : undefined}
-      recommendationSlot={isEmployment ? <SearchRecommendationCard /> : undefined}
+      recommendationSlot={isEmployment && cvFileAccept ? <SearchRecommendationCard /> : undefined}
       filterSlot={
         <FilterPanel activeCount={activeFiltersCount} onClear={() => { setSearch(''); setLocationSearch(''); setLocations([]); setWorkModes([]); setContractTypes([]); setExperienceLevels([]) }}>
           {!isEmployment ? <label className="block space-y-2 pb-4 text-xs font-medium leading-[1.7] text-navy">

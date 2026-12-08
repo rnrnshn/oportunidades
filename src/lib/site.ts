@@ -11,6 +11,9 @@ export const SOCIAL_LINKS: Array<{ label: 'Facebook' | 'LinkedIn' | 'Instagram' 
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://oportunidades.social').replace(/\/$/, '')
 export const DASHBOARD_URL = (import.meta.env.VITE_DASHBOARD_URL ?? 'https://admin.oportunidades.social').replace(/\/$/, '')
+// Account settings and Guardadas are managed in the dashboard for every role; the profile and
+// job matches live on this site at /vagas-para-ti (see AGENTS.md §17).
 export const DASHBOARD_ACCOUNT_URL = `${DASHBOARD_URL}/account`
+export const DASHBOARD_SAVED_URL = `${DASHBOARD_URL}/saved`
 export const SITE_NAME = 'Oportunidades'
 export const DEFAULT_SHARE_IMAGE = '/hero-image.png'

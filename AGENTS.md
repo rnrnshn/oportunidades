@@ -183,6 +183,7 @@ Spec and per-component table: `docs/plans/motion.md`. Subtle: nothing moves unle
 *   Preserve existing behavior unless explicitly instructed.
 *   Prefer small, incremental chsanges.
 *   Ask before making architectural changes.
+*   No AI authorship attribution: do not add "Generated with Claude Code", `Co-Authored-By: Claude`, or similar lines to commits, pull requests, issues, or code comments.
 
 ## 16. Feature-Based Separation (UI vs Hooks vs API)
 
@@ -207,3 +208,12 @@ Spec and per-component table: `docs/plans/motion.md`. Subtle: nothing moves unle
   * Keep thin: assemble feature pieces.
   * Call feature hooks and render feature components.
 
+
+## 17. Account Settings Live in the Dashboard; the Job Search Lives Here
+
+* Account settings live in the dashboard (`DASHBOARD_URL`) for every role: name and photo, password, sessions, deactivation, and Guardadas. This site only links there (`DASHBOARD_ACCOUNT_URL`, `DASHBOARD_SAVED_URL` in `src/lib/site.ts`); `/account`, `/account/*` and `/guardados` redirect there.
+* The student profile, consent and job matches live on this site, in one guided flow at `/vagas-para-ti` (`src/features/job-search`). `/perfil` redirects to it. Do not rebuild them in the dashboard.
+* Login and sign-up keep the visitor on the page they were on.
+* Matching copy describes fit, never outcomes: "vagas que combinam com o teu perfil", never promises of being hired.
+* History: account pages moved to the dashboard on 2026-11-16 (`b7f37eb`), were undone by a merge, restored on 2026-12-05; the job search moved back here on 2026-12-06 (docs/plans/cv-job-search.md).
+* The `/recomendacoes` quiz is hidden (redirects home) since 2026-12-06.

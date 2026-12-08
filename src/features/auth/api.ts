@@ -9,6 +9,10 @@ const UserSchema = z.object({
   role: z.string(),
   name: z.string(),
   avatar_url: z.string().optional(),
+  saved_cv: z.object({
+    file_name: z.string().trim().min(1),
+    text: z.string().trim().min(10),
+  }).nullish(),
 })
 
 const AuthResponseSchema = z.object({

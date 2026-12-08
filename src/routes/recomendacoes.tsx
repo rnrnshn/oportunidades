@@ -1,8 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
-
-import { RecommendationsPage } from '@/features/public/recommendations-page'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/recomendacoes')({
-  component: RecommendationsPage,
-  head: () => ({ meta: [{ title: 'Recomendações | Oportunidades' }, { name: 'description', content: 'Encontra oportunidades adequadas aos teus objectivos.' }] }),
+  beforeLoad: () => {
+    throw redirect({ to: '/oportunidades-para-ti', replace: true })
+  },
 })

@@ -8,19 +8,16 @@ import { useCurrentUser } from '@/features/auth/use-current-user'
 interface NotificationPreferences {
   deadlines: boolean
   newOpportunities: boolean
-  recommendations: boolean
 }
 
 const DEFAULT_PREFERENCES: NotificationPreferences = {
   deadlines: true,
   newOpportunities: true,
-  recommendations: true,
 }
 
 const preferenceOptions = [
   { key: 'newOpportunities', label: 'Novas oportunidades' },
   { key: 'deadlines', label: 'Prazos a terminar' },
-  { key: 'recommendations', label: 'Recomendações' },
 ] as const
 
 export function NotificationsPage() {
@@ -32,7 +29,11 @@ export function NotificationsPage() {
     const stored = window.localStorage.getItem('oportunidades-notifications')
     if (!stored) return
     try {
-      setPreferences({ ...DEFAULT_PREFERENCES, ...JSON.parse(stored) as Partial<NotificationPreferences> })
+      const previous = JSON.parse(stored) as Partial<NotificationPreferences> | null
+      setPreferences({
+        deadlines: typeof previous?.deadlines === 'boolean' ? previous.deadlines : DEFAULT_PREFERENCES.deadlines,
+        newOpportunities: typeof previous?.newOpportunities === 'boolean' ? previous.newOpportunities : DEFAULT_PREFERENCES.newOpportunities,
+      })
     } catch {
       window.localStorage.removeItem('oportunidades-notifications')
     }

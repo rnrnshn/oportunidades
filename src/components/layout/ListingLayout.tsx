@@ -1,5 +1,4 @@
 import SiteFooter from '@/components/SiteFooter'
-import { SearchRecommendationCard } from '@/components/search/SearchRecommendationCard'
 import { CustomSelect, type CustomSelectOption } from '@/components/ui/custom-select'
 import { Link } from '@tanstack/react-router'
 import { ChevronRight, SlidersHorizontal, X } from 'lucide-react'
@@ -22,6 +21,7 @@ interface ListingLayoutProps {
   onSortChange?: (value: string) => void
   activeFiltersCount?: number
   topSlot?: ReactNode
+  recommendationSlot?: ReactNode
 }
 
 export function ListingLayout({
@@ -36,6 +36,7 @@ export function ListingLayout({
   onSortChange,
   activeFiltersCount = 0,
   topSlot,
+  recommendationSlot,
 }: ListingLayoutProps) {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const filterButtonRef = useRef<HTMLButtonElement>(null)
@@ -106,7 +107,7 @@ export function ListingLayout({
           </aside>
 
           <section aria-label="Resultados" className="min-w-0 space-y-5 lg:col-start-2 lg:row-start-2">
-            <SearchRecommendationCard />
+            {recommendationSlot}
             <button
               ref={filterButtonRef}
               type="button"

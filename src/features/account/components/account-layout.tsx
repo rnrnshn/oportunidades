@@ -23,7 +23,7 @@ const settingsLinks = [
 
 const accountLinks = [
   { label: 'Guardadas', to: '/guardados', Icon: Bookmark },
-  { label: 'Recomendações', to: '/recomendacoes', Icon: Sparkles },
+  { label: 'Oportunidades para ti', to: '/oportunidades-para-ti', Icon: Sparkles },
 ] as const
 
 function getInitials(name: string) {

@@ -13,7 +13,7 @@ interface AccountMenuProps {
 const accountLinks = [
   { label: 'Minha conta', to: '/account' as const, Icon: UserRound },
   { label: 'Guardadas', to: '/guardados' as const, Icon: Bookmark },
-  { label: 'Recomendações', to: '/recomendacoes' as const, Icon: Sparkles },
+  { label: 'Oportunidades para ti', to: '/oportunidades-para-ti' as const, Icon: Sparkles },
 ]
 
 function getInitials(name: string) {

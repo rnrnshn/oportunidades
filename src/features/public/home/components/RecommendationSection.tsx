@@ -1,12 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
-import { useLaunchInventory } from '@/features/public/launch-inventory'
 
 export function RecommendationSection() {
-  const { data: inventory } = useLaunchInventory()
   return (
     <section
-      id="recomendacoes"
+      id="oportunidades-para-ti"
       className="bg-white py-[50px]"
       aria-labelledby="recommendation-title"
     >
@@ -17,21 +15,14 @@ export function RecommendationSection() {
               id="recommendation-title"
               className="text-2xl font-semibold leading-tight text-navy"
             >
-              Não sabes por onde começar?
+              Oportunidades para ti
             </h2>
-            <p className="mt-3 max-w-lg text-sm leading-6 text-[#4f5c7c]">
-              Escolhe uma área para explorar {[
-                inventory?.courses !== false && 'cursos',
-                'empregos',
-                inventory?.mentors !== false && 'mentores',
-              ].filter(Boolean).join(', ')} publicados.
-            </p>
             <Link
-              to="/recomendacoes"
-              className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand transition-colors duration-150 ease-out"
+              to="/oportunidades-para-ti"
+              className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-blue px-5 text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-[#00398b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
-              Escolher uma área
-              <ArrowRight className="size-4" aria-hidden="true" />
+              Encontrar vagas com o meu CV
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
 

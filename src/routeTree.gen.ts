@@ -16,6 +16,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RecuperarPalavraPasseRouteImport } from './routes/recuperar-palavra-passe'
 import { Route as RecomendacoesRouteImport } from './routes/recomendacoes'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as OportunidadesParaTiRouteImport } from './routes/oportunidades-para-ti'
 import { Route as OportunidadesRouteImport } from './routes/oportunidades'
 import { Route as MentoriaRouteImport } from './routes/mentoria'
 import { Route as GuardadosRouteImport } from './routes/guardados'
@@ -41,6 +42,7 @@ import { Route as BolsasSlugRouteImport } from './routes/bolsas/$slug'
 import { Route as AuthVerifyEmailRouteImport } from './routes/auth/verify-email'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as ArtigosSlugRouteImport } from './routes/artigos/$slug'
+import { Route as ApiCvPdfRouteImport } from './routes/api.cv-pdf'
 import { Route as AccountPasswordRouteImport } from './routes/account_.password'
 import { Route as AccountNotificationsRouteImport } from './routes/account_.notifications'
 import { Route as MentoriaPedirSlugRouteImport } from './routes/mentoria/pedir.$slug'
@@ -78,6 +80,11 @@ const RecomendacoesRoute = RecomendacoesRouteImport.update({
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OportunidadesParaTiRoute = OportunidadesParaTiRouteImport.update({
+  id: '/oportunidades-para-ti',
+  path: '/oportunidades-para-ti',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OportunidadesRoute = OportunidadesRouteImport.update({
@@ -205,6 +212,11 @@ const ArtigosSlugRoute = ArtigosSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ArtigosRoute,
 } as any)
+const ApiCvPdfRoute = ApiCvPdfRouteImport.update({
+  id: '/api/cv-pdf',
+  path: '/api/cv-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountPasswordRoute = AccountPasswordRouteImport.update({
   id: '/account_/password',
   path: '/account/password',
@@ -233,6 +245,7 @@ export interface FileRoutesByFullPath {
   '/guardados': typeof GuardadosRoute
   '/mentoria': typeof MentoriaRouteWithChildren
   '/oportunidades': typeof OportunidadesRouteWithChildren
+  '/oportunidades-para-ti': typeof OportunidadesParaTiRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
@@ -242,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/universidades': typeof UniversidadesRoute
   '/account/notifications': typeof AccountNotificationsRoute
   '/account/password': typeof AccountPasswordRoute
+  '/api/cv-pdf': typeof ApiCvPdfRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -265,6 +279,7 @@ export interface FileRoutesByTo {
   '/empregos': typeof EmpregosRoute
   '/estagios': typeof EstagiosRoute
   '/guardados': typeof GuardadosRoute
+  '/oportunidades-para-ti': typeof OportunidadesParaTiRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
@@ -274,6 +289,7 @@ export interface FileRoutesByTo {
   '/universidades': typeof UniversidadesRoute
   '/account/notifications': typeof AccountNotificationsRoute
   '/account/password': typeof AccountPasswordRoute
+  '/api/cv-pdf': typeof ApiCvPdfRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -303,6 +319,7 @@ export interface FileRoutesById {
   '/guardados': typeof GuardadosRoute
   '/mentoria': typeof MentoriaRouteWithChildren
   '/oportunidades': typeof OportunidadesRouteWithChildren
+  '/oportunidades-para-ti': typeof OportunidadesParaTiRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
@@ -312,6 +329,7 @@ export interface FileRoutesById {
   '/universidades': typeof UniversidadesRoute
   '/account_/notifications': typeof AccountNotificationsRoute
   '/account_/password': typeof AccountPasswordRoute
+  '/api/cv-pdf': typeof ApiCvPdfRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -342,6 +360,7 @@ export interface FileRouteTypes {
     | '/guardados'
     | '/mentoria'
     | '/oportunidades'
+    | '/oportunidades-para-ti'
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
@@ -351,6 +370,7 @@ export interface FileRouteTypes {
     | '/universidades'
     | '/account/notifications'
     | '/account/password'
+    | '/api/cv-pdf'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -374,6 +394,7 @@ export interface FileRouteTypes {
     | '/empregos'
     | '/estagios'
     | '/guardados'
+    | '/oportunidades-para-ti'
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
@@ -383,6 +404,7 @@ export interface FileRouteTypes {
     | '/universidades'
     | '/account/notifications'
     | '/account/password'
+    | '/api/cv-pdf'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -411,6 +433,7 @@ export interface FileRouteTypes {
     | '/guardados'
     | '/mentoria'
     | '/oportunidades'
+    | '/oportunidades-para-ti'
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
@@ -420,6 +443,7 @@ export interface FileRouteTypes {
     | '/universidades'
     | '/account_/notifications'
     | '/account_/password'
+    | '/api/cv-pdf'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -449,6 +473,7 @@ export interface RootRouteChildren {
   GuardadosRoute: typeof GuardadosRoute
   MentoriaRoute: typeof MentoriaRouteWithChildren
   OportunidadesRoute: typeof OportunidadesRouteWithChildren
+  OportunidadesParaTiRoute: typeof OportunidadesParaTiRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   RecomendacoesRoute: typeof RecomendacoesRoute
   RecuperarPalavraPasseRoute: typeof RecuperarPalavraPasseRoute
@@ -458,6 +483,7 @@ export interface RootRouteChildren {
   UniversidadesRoute: typeof UniversidadesRoute
   AccountNotificationsRoute: typeof AccountNotificationsRoute
   AccountPasswordRoute: typeof AccountPasswordRoute
+  ApiCvPdfRoute: typeof ApiCvPdfRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthVerifyEmailRoute: typeof AuthVerifyEmailRoute
   UniversitiesSlugRoute: typeof UniversitiesSlugRoute
@@ -512,6 +538,13 @@ declare module '@tanstack/react-router' {
       path: '/privacidade'
       fullPath: '/privacidade'
       preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oportunidades-para-ti': {
+      id: '/oportunidades-para-ti'
+      path: '/oportunidades-para-ti'
+      fullPath: '/oportunidades-para-ti'
+      preLoaderRoute: typeof OportunidadesParaTiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oportunidades': {
@@ -689,6 +722,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtigosSlugRouteImport
       parentRoute: typeof ArtigosRoute
     }
+    '/api/cv-pdf': {
+      id: '/api/cv-pdf'
+      path: '/api/cv-pdf'
+      fullPath: '/api/cv-pdf'
+      preLoaderRoute: typeof ApiCvPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account_/password': {
       id: '/account_/password'
       path: '/account/password'
@@ -796,6 +836,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuardadosRoute: GuardadosRoute,
   MentoriaRoute: MentoriaRouteWithChildren,
   OportunidadesRoute: OportunidadesRouteWithChildren,
+  OportunidadesParaTiRoute: OportunidadesParaTiRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   RecomendacoesRoute: RecomendacoesRoute,
   RecuperarPalavraPasseRoute: RecuperarPalavraPasseRoute,
@@ -805,6 +846,7 @@ const rootRouteChildren: RootRouteChildren = {
   UniversidadesRoute: UniversidadesRoute,
   AccountNotificationsRoute: AccountNotificationsRoute,
   AccountPasswordRoute: AccountPasswordRoute,
+  ApiCvPdfRoute: ApiCvPdfRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthVerifyEmailRoute: AuthVerifyEmailRoute,
   UniversitiesSlugRoute: UniversitiesSlugRoute,

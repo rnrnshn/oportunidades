@@ -11,6 +11,7 @@ import { OpportunityCard } from '@/features/public/opportunities/components/Oppo
 import { getOpportunitiesByType } from '@/features/public/opportunities/api'
 import { ReportInformationDialog } from '@/features/public/shared/ReportInformationDialog'
 import { useBookmark } from '@/features/public/shared/use-bookmark'
+import { mockHomeWorkOpportunities } from '@/features/public/home/mock-data'
 import { parseDate } from '@/lib/utils'
 
 export function OpportunityDetailPage() {
@@ -32,7 +33,7 @@ export function OpportunityDetailPage() {
     { icon: <Laptop />, label: 'Modalidade', value: opportunity.coverage[1] },
     { icon: <GraduationCap />, label: 'Experiência', value: opportunity.coverage[2] },
   ].filter((item) => Boolean(item.value)) as Array<{ icon: ReactNode; label: string; value: string }> : []
-  const { data: jobs = [] } = useQuery({ queryKey: ['opportunities', 'emprego'], queryFn: () => getOpportunitiesByType('emprego'), enabled: opportunity.type === 'emprego' })
+  const { data: jobs = [] } = useQuery({ queryKey: ['opportunities', 'emprego'], queryFn: () => getOpportunitiesByType('emprego').catch(() => import.meta.env.DEV ? mockHomeWorkOpportunities.filter((item) => item.type === 'emprego') : []), enabled: opportunity.type === 'emprego' })
   const relatedJobs = opportunity.type === 'emprego'
     ? jobs.filter((item) => item.slug !== opportunity.slug).sort((a, b) => Number(b.area === opportunity.area) - Number(a.area === opportunity.area)).slice(0, 3)
     : []

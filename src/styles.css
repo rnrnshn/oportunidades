@@ -260,6 +260,15 @@ code {
   }
 }
 
+@keyframes job-logo-scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 /* Every <details> fades its content in when opened (no height animation). */
 details[open] > :not(summary) {
   animation: disclosure-in 150ms ease-out;

@@ -263,10 +263,7 @@ function JoinSection() {
             <h2 id="join-heading" className="text-2xl font-semibold text-[#0049af]">
               Começa hoje a explorar o teu futuro
             </h2>
-            <p className="mt-4 text-base leading-7 text-[#525252]">
-              Explora bolsas, cursos, empregos e estágios publicados e encontra o teu ponto de partida.
-            </p>
-            <Button asChild className="mt-6 h-12 w-fit rounded-xl bg-[#0049af] px-6 text-base font-semibold text-white hover:bg-[#00398b]">
+            <Button asChild className="mt-6 h-12 w-fit rounded-xl bg-brand-blue px-6 text-base font-semibold text-white hover:bg-[#00398b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
               <Link to="/oportunidades">Explorar oportunidades</Link>
             </Button>
           </div>

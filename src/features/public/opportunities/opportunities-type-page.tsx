@@ -1,5 +1,7 @@
 import { ListingLayout, type ViewMode } from '@/components/layout/ListingLayout'
+import { SearchRecommendationCard } from '@/components/search/SearchRecommendationCard'
 import { Input } from '@/components/ui/input'
+import { cvFileAccept } from '@/features/public/job-matches/read-cv'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FilterDisclosure } from '@/components/ui/filter-disclosure'
@@ -64,6 +66,7 @@ export function OpportunitiesTypePage({ type, category, title }: Props) {
       ]}
       onSortChange={setSortBy}
       topSlot={isEmployment ? <EmploymentSearchBar search={search} location={locationSearch} onSearchChange={setSearch} onLocationChange={setLocationSearch} /> : undefined}
+      recommendationSlot={isEmployment && cvFileAccept ? <SearchRecommendationCard /> : undefined}
       filterSlot={
         <FilterPanel activeCount={activeFiltersCount} onClear={() => { setSearch(''); setLocationSearch(''); setLocations([]); setWorkModes([]); setContractTypes([]); setExperienceLevels([]) }}>
           {!isEmployment ? <label className="block space-y-2 pb-4 text-xs font-medium leading-[1.7] text-navy">
@@ -100,14 +103,14 @@ function EmploymentSearchBar({ search, location, onSearchChange, onLocationChang
             Cargo, competência ou empresa
             <span className="relative mt-2 block">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-brand" aria-hidden="true" />
-              <Input type="search" value={search} onChange={(event) => onSearchChange(event.target.value)} className="border-[#767676] bg-white pl-10 font-normal" placeholder="Programador ou MozTech" />
+              <Input type="search" value={search} onChange={(event) => onSearchChange(event.target.value)} className="pl-10 font-normal" placeholder="Programador ou MozTech" />
             </span>
           </label>
           <label className="block text-xs font-medium leading-[1.7] text-navy">
             Cidade, distrito ou província
             <span className="relative mt-2 block">
               <MapPin className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-brand" aria-hidden="true" />
-              <Input type="search" value={location} onChange={(event) => onLocationChange(event.target.value)} className="border-[#767676] bg-white pl-10 font-normal" placeholder="Maputo" />
+              <Input type="search" value={location} onChange={(event) => onLocationChange(event.target.value)} className="pl-10 font-normal" placeholder="Maputo" />
             </span>
           </label>
           <Button type="submit" className="min-h-11 px-7">Pesquisar empregos</Button>

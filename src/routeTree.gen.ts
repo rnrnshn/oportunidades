@@ -18,6 +18,7 @@ import { Route as RecuperarPalavraPasseRouteImport } from './routes/recuperar-pa
 import { Route as RecomendacoesRouteImport } from './routes/recomendacoes'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as OportunidadesParaTiRouteImport } from './routes/oportunidades-para-ti'
 import { Route as OportunidadesRouteImport } from './routes/oportunidades'
 import { Route as MentoriaRouteImport } from './routes/mentoria'
 import { Route as GuardadosRouteImport } from './routes/guardados'
@@ -43,6 +44,7 @@ import { Route as BolsasSlugRouteImport } from './routes/bolsas/$slug'
 import { Route as AuthVerifyEmailRouteImport } from './routes/auth/verify-email'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as ArtigosSlugRouteImport } from './routes/artigos/$slug'
+import { Route as ApiCvPdfRouteImport } from './routes/api.cv-pdf'
 import { Route as AccountSplatRouteImport } from './routes/account_.$'
 import { Route as MentoriaPedirSlugRouteImport } from './routes/mentoria/pedir.$slug'
 
@@ -89,6 +91,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
 const PerfilRoute = PerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OportunidadesParaTiRoute = OportunidadesParaTiRouteImport.update({
+  id: '/oportunidades-para-ti',
+  path: '/oportunidades-para-ti',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OportunidadesRoute = OportunidadesRouteImport.update({
@@ -216,6 +223,11 @@ const ArtigosSlugRoute = ArtigosSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ArtigosRoute,
 } as any)
+const ApiCvPdfRoute = ApiCvPdfRouteImport.update({
+  id: '/api/cv-pdf',
+  path: '/api/cv-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountSplatRoute = AccountSplatRouteImport.update({
   id: '/account_/$',
   path: '/account/$',
@@ -239,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/guardados': typeof GuardadosRoute
   '/mentoria': typeof MentoriaRouteWithChildren
   '/oportunidades': typeof OportunidadesRouteWithChildren
+  '/oportunidades-para-ti': typeof OportunidadesParaTiRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
@@ -249,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/universidades': typeof UniversidadesRoute
   '/vagas-para-ti': typeof VagasParaTiRoute
   '/account/$': typeof AccountSplatRoute
+  '/api/cv-pdf': typeof ApiCvPdfRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -272,6 +286,7 @@ export interface FileRoutesByTo {
   '/empregos': typeof EmpregosRoute
   '/estagios': typeof EstagiosRoute
   '/guardados': typeof GuardadosRoute
+  '/oportunidades-para-ti': typeof OportunidadesParaTiRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
@@ -282,6 +297,7 @@ export interface FileRoutesByTo {
   '/universidades': typeof UniversidadesRoute
   '/vagas-para-ti': typeof VagasParaTiRoute
   '/account/$': typeof AccountSplatRoute
+  '/api/cv-pdf': typeof ApiCvPdfRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -311,6 +327,7 @@ export interface FileRoutesById {
   '/guardados': typeof GuardadosRoute
   '/mentoria': typeof MentoriaRouteWithChildren
   '/oportunidades': typeof OportunidadesRouteWithChildren
+  '/oportunidades-para-ti': typeof OportunidadesParaTiRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
@@ -321,6 +338,7 @@ export interface FileRoutesById {
   '/universidades': typeof UniversidadesRoute
   '/vagas-para-ti': typeof VagasParaTiRoute
   '/account_/$': typeof AccountSplatRoute
+  '/api/cv-pdf': typeof ApiCvPdfRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -351,6 +369,7 @@ export interface FileRouteTypes {
     | '/guardados'
     | '/mentoria'
     | '/oportunidades'
+    | '/oportunidades-para-ti'
     | '/perfil'
     | '/privacidade'
     | '/recomendacoes'
@@ -361,6 +380,7 @@ export interface FileRouteTypes {
     | '/universidades'
     | '/vagas-para-ti'
     | '/account/$'
+    | '/api/cv-pdf'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -384,6 +404,7 @@ export interface FileRouteTypes {
     | '/empregos'
     | '/estagios'
     | '/guardados'
+    | '/oportunidades-para-ti'
     | '/perfil'
     | '/privacidade'
     | '/recomendacoes'
@@ -394,6 +415,7 @@ export interface FileRouteTypes {
     | '/universidades'
     | '/vagas-para-ti'
     | '/account/$'
+    | '/api/cv-pdf'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -422,6 +444,7 @@ export interface FileRouteTypes {
     | '/guardados'
     | '/mentoria'
     | '/oportunidades'
+    | '/oportunidades-para-ti'
     | '/perfil'
     | '/privacidade'
     | '/recomendacoes'
@@ -432,6 +455,7 @@ export interface FileRouteTypes {
     | '/universidades'
     | '/vagas-para-ti'
     | '/account_/$'
+    | '/api/cv-pdf'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -461,6 +485,7 @@ export interface RootRouteChildren {
   GuardadosRoute: typeof GuardadosRoute
   MentoriaRoute: typeof MentoriaRouteWithChildren
   OportunidadesRoute: typeof OportunidadesRouteWithChildren
+  OportunidadesParaTiRoute: typeof OportunidadesParaTiRoute
   PerfilRoute: typeof PerfilRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   RecomendacoesRoute: typeof RecomendacoesRoute
@@ -471,6 +496,7 @@ export interface RootRouteChildren {
   UniversidadesRoute: typeof UniversidadesRoute
   VagasParaTiRoute: typeof VagasParaTiRoute
   AccountSplatRoute: typeof AccountSplatRoute
+  ApiCvPdfRoute: typeof ApiCvPdfRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthVerifyEmailRoute: typeof AuthVerifyEmailRoute
   UniversitiesSlugRoute: typeof UniversitiesSlugRoute
@@ -539,6 +565,13 @@ declare module '@tanstack/react-router' {
       path: '/perfil'
       fullPath: '/perfil'
       preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oportunidades-para-ti': {
+      id: '/oportunidades-para-ti'
+      path: '/oportunidades-para-ti'
+      fullPath: '/oportunidades-para-ti'
+      preLoaderRoute: typeof OportunidadesParaTiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oportunidades': {
@@ -716,6 +749,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtigosSlugRouteImport
       parentRoute: typeof ArtigosRoute
     }
+    '/api/cv-pdf': {
+      id: '/api/cv-pdf'
+      path: '/api/cv-pdf'
+      fullPath: '/api/cv-pdf'
+      preLoaderRoute: typeof ApiCvPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account_/$': {
       id: '/account_/$'
       path: '/account/$'
@@ -816,6 +856,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuardadosRoute: GuardadosRoute,
   MentoriaRoute: MentoriaRouteWithChildren,
   OportunidadesRoute: OportunidadesRouteWithChildren,
+  OportunidadesParaTiRoute: OportunidadesParaTiRoute,
   PerfilRoute: PerfilRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   RecomendacoesRoute: RecomendacoesRoute,
@@ -826,6 +867,7 @@ const rootRouteChildren: RootRouteChildren = {
   UniversidadesRoute: UniversidadesRoute,
   VagasParaTiRoute: VagasParaTiRoute,
   AccountSplatRoute: AccountSplatRoute,
+  ApiCvPdfRoute: ApiCvPdfRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthVerifyEmailRoute: AuthVerifyEmailRoute,
   UniversitiesSlugRoute: UniversitiesSlugRoute,

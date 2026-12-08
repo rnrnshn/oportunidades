@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { ArrowRight, BookOpen, CalendarDays, Check, ChevronRight, Clock3, Share2 } from 'lucide-react'
 
 import { getArticles } from '@/features/public/articles/api'
+import { mockHomeArticles } from '@/features/public/home/mock-data'
 
 export function ArticleDetailPage() {
   const article = useLoaderData({ from: '/artigos/$slug' })
@@ -13,7 +14,7 @@ export function ArticleDetailPage() {
     : null
   const readingMinutes = Math.max(3, Math.ceil(stripHtml(article.content).split(/\s+/).length / 180))
   // Related reading is optional: if the list fails, the section is simply hidden.
-  const { data: articles = [] } = useQuery({ queryKey: ['articles'], queryFn: async () => getArticles().catch(() => []) })
+  const { data: articles = [] } = useQuery({ queryKey: ['articles'], queryFn: async () => getArticles().catch(() => import.meta.env.DEV ? mockHomeArticles : []) })
   const relatedArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 3)
   const [shared, setShared] = useState(false)
 

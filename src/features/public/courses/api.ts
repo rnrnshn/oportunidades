@@ -2,6 +2,7 @@ import { notFound, rootRouteId } from '@tanstack/react-router'
 import { z } from 'zod'
 
 import { getCatalogUniversities, type CatalogUniversity } from '@/features/public/universities/api/get-universities'
+import { campusCoverSchema } from '@/features/universities/campus-cover'
 import type { Course, CourseDetail } from './types'
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
@@ -17,6 +18,8 @@ const CourseSchema = z.object({
   duration_years: z.number().optional(),
   annual_fee: z.string().optional(),
   entry_requirements: z.string().optional(),
+  description: z.string().optional(),
+  source_url: z.url({ protocol: /^https?$/ }).optional(),
 })
 
 const CoursesResponseSchema = z.object({ data: z.array(CourseSchema) })
@@ -41,6 +44,7 @@ function toCourse(item: CatalogCourse, university?: CatalogUniversity): Course {
     universityId: item.university_id,
     universitySlug: university?.slug,
     universityName: university?.name ?? 'Universidade por confirmar',
+    universityLogoUrl: university?.logo_url,
     location: university ? [university.city || university.province, university.country].filter(Boolean).join(', ') : undefined,
     deadline: university?.admissions_deadline,
     name: item.name,
@@ -72,5 +76,5 @@ export async function getCourseDetail(slug: string): Promise<CourseDetail> {
   const universities = await getCatalogUniversities()
   const university = universities.find((entry) => entry.id === item.university_id)
   if (!university) throw notFound({ routeId: rootRouteId })
-  return { ...toCourse(item, university), entryRequirements: item.entry_requirements }
+  return { ...toCourse(item, university), entryRequirements: item.entry_requirements, description: item.description, sourceUrl: item.source_url, campus: campusCoverSchema.parse(university) }
 }

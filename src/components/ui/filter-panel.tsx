@@ -1,19 +1,23 @@
 import type { ReactNode } from 'react'
 
+import { listingSurfaceClass } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
+
+export const filterOptionClass =
+  "flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-1 text-sm hover:bg-canvas-soft"
 
 type FilterPanelProps = {
   children: ReactNode
   activeCount: number
   onClear: () => void
-  bordered?: boolean
   className?: string
+  divided?: boolean
 }
 
-export function FilterPanel({ children, activeCount, onClear, bordered = true, className }: FilterPanelProps) {
+export function FilterPanel({ children, activeCount, onClear, className, divided = true }: FilterPanelProps) {
   return (
-    <section className={cn(bordered && 'overflow-hidden rounded-xl border border-[var(--surface-border)] bg-white px-4 py-3', className)}>
-      {children}
+    <section className={cn(listingSurfaceClass, 'px-4 py-2', className)}>
+      <div className={divided ? "divide-y divide-[var(--listing-border)]" : "space-y-2"}>{children}</div>
       <button
         type="button"
         onClick={onClear}

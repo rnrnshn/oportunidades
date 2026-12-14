@@ -1,3 +1,5 @@
+import { listingSurfaceClass } from '@/components/ui/card'
+import { listingFieldsClass } from '@/components/ui/input'
 import SiteFooter from '@/components/SiteFooter'
 import { CustomSelect, type CustomSelectOption } from '@/components/ui/custom-select'
 import { Link } from '@tanstack/react-router'
@@ -46,7 +48,7 @@ export function ListingLayout({
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const closeOnEscape = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') closeFilters()
+      if (event.key === 'Escape' && !event.defaultPrevented) closeFilters()
     }
     document.addEventListener('keydown', closeOnEscape)
     return () => {
@@ -61,8 +63,13 @@ export function ListingLayout({
   }
 
   function trapFilterFocus(event: KeyboardEvent<HTMLElement>) {
-    if (event.key !== 'Tab') return
-    const controls = filterDialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+    if (!filtersOpen || event.key !== 'Tab' || event.defaultPrevented) return
+    const candidates = filterDialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), summary, a[href], [tabindex]',
+    )
+    const controls = candidates && Array.from(candidates).filter(
+      (control) => control.tabIndex >= 0 && control.getClientRects().length > 0,
+    )
     if (!controls?.length) return
     const first = controls[0]
     const last = controls[controls.length - 1]
@@ -76,7 +83,7 @@ export function ListingLayout({
   }
 
   return (
-    <main className="bg-white text-navy">
+    <main className={`bg-[var(--search-canvas)] text-navy ${listingFieldsClass}`}>
       {topSlot}
       <div className="mx-auto max-w-6xl px-5 pb-20 pt-8 sm:px-6 lg:pt-12">
         <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start">
@@ -111,7 +118,7 @@ export function ListingLayout({
             <button
               ref={filterButtonRef}
               type="button"
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--field-radius)] border border-[var(--field-line)] bg-[var(--field-background)] px-4 font-semibold text-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0049af] lg:hidden"
+              className={`${listingSurfaceClass} flex min-h-11 w-full items-center justify-center gap-2 px-4 font-semibold text-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden`}
               aria-expanded={filtersOpen}
               aria-controls="search-filters"
               onClick={() => setFiltersOpen(true)}

@@ -1,4 +1,6 @@
 import { MIN_AMOUNT, MAX_AMOUNT, AMOUNT_STEP } from '../types'
+import { useId } from 'react'
+import { listingFieldLabelClass } from '@/components/ui/input'
 import { CustomSelect } from '@/components/ui/custom-select'
 
 export function formatCurrency(value: number) {
@@ -24,14 +26,16 @@ export function SelectField({
   formatOption?: (value: string) => string
   onChange: (value: string) => void
 }) {
+  const id = useId()
   return (
-    <div className="space-y-2">
-      <label className="block text-xs font-medium leading-[1.7] text-navy">{label}</label>
+    <div className={listingFieldLabelClass}>
+      <label htmlFor={id}>{label}</label>
       <CustomSelect
+        id={id}
         value={value}
         onChange={onChange}
         ariaLabel={label}
-        className="w-full"
+        className="font-normal"
         options={[
           { value: '', label: placeholder ?? 'Seleciona' },
           ...options.map((option) => ({ value: option, label: formatOption ? formatOption(option) : option })),

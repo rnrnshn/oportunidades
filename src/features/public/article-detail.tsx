@@ -52,8 +52,8 @@ export function ArticleDetailPage() {
             <div className="article-content" dangerouslySetInnerHTML={{ __html: article.content }} />
 
             <aside aria-labelledby="article-help-title" className="mt-10 rounded-xl bg-[#edf4ff] p-5 sm:p-6">
-              <h2 id="article-help-title" className="text-lg font-bold text-navy">Transforma a leitura em acção</h2>
-              <Link to="/oportunidades" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Encontrar oportunidades <ArrowRight className="size-4" aria-hidden="true" /></Link>
+              <h2 id="article-help-title" className="text-lg font-bold text-navy">Oportunidades académicas</h2>
+              <Link to="/oportunidades" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Ver oportunidades académicas <ArrowRight className="size-4" aria-hidden="true" /></Link>
             </aside>
 
             <section aria-labelledby="article-author" className="mt-10 border-y border-[var(--surface-border)] py-6">

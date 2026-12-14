@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent, listingSurfaceClass } from '@/components/ui/card'
 import { Scholarship } from '../types'
 import { ScholarshipCard } from './ScholarshipCard'
 import type { ViewMode } from '@/components/layout/ListingLayout'
@@ -19,10 +19,10 @@ export function ScholarshipsList({
     <section className="space-y-4">
       <div className={viewMode === 'grid' ? 'grid gap-4 md:grid-cols-2' : 'space-y-4'}>
         {filteredScholarships.map((scholarship) => (
-          <ScholarshipCard key={scholarship.id} scholarship={scholarship} compact={viewMode === 'grid'} />
+          <ScholarshipCard key={scholarship.id} scholarship={scholarship} />
         ))}
         {filteredScholarships.length === 0 && (
-          <Card className="border-soft bg-white shadow-none">
+          <Card className={listingSurfaceClass}>
             <CardContent className="flex flex-col items-start gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-lg font-semibold text-navy">

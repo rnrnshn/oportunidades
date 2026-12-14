@@ -3,7 +3,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel'
-import { Card, CardContent, CardDescription, cardImageZoomClass, cardLinkClass, CardTitle, interactiveCardClass } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, cardImageZoomClass, cardLinkClass, CardTitle, listingSurfaceClass, interactiveCardClass } from '@/components/ui/card'
 import { ArrowRight } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
@@ -15,11 +15,12 @@ import { mockHomeArticles } from '../mock-data'
 
 export function ArticlesSection() {
   const { data } = useQuery({ queryKey: ['articles'], queryFn: getArticles })
-  const articles = (data?.length ? data : mockHomeArticles).slice(0, 6)
+  const articles = (data ?? (import.meta.env.DEV ? mockHomeArticles : [])).slice(0, 6)
+  if (articles.length === 0) return null
 
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-[50px] sm:px-6 xl:px-0" aria-labelledby="articles-title">
-      <SectionHeading id="articles-title" title="Conteúdo para decidires melhor" />
+      <SectionHeading id="articles-title" title="Artigos e guias" />
 
       <Carousel
         className="mt-6"
@@ -31,7 +32,7 @@ export function ArticlesSection() {
               key={article.id}
               className="basis-[88%] sm:basis-1/2 lg:basis-1/3"
             >
-              <Card className={`h-full overflow-hidden rounded-xl border border-soft py-0 shadow-none ${interactiveCardClass}`}>
+              <Card className={`h-full overflow-hidden py-0 ${listingSurfaceClass} ${interactiveCardClass}`}>
                 <CardContent className="flex h-full flex-col p-0">
                   <img
                     src={article.cover_image_url || cardImages[index % cardImages.length]}

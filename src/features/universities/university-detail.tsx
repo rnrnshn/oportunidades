@@ -1,23 +1,40 @@
-import { useLoaderData } from '@tanstack/react-router'
-import { ArrowUpRight, CalendarDays, FileText, Mail, MapPin, Phone } from 'lucide-react'
-import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { Link, useLoaderData } from '@tanstack/react-router'
+import { ArrowUpRight, Building2, FileText, Mail, MapPin, Phone } from 'lucide-react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 
 import SiteFooter from '@/components/SiteFooter'
+import { OpportunityDetailLayout } from '@/components/layout/OpportunityDetailLayout'
+import { DetailSection } from '@/components/ui/detail-content'
+import { CompanyLogo } from '@/features/public/opportunities/components/CompanyLogo'
+import { CatalogueCard } from '@/features/public/shared/CatalogueCard'
+import { OpportunitySummaryCard } from '@/features/public/shared/OpportunityDetailContent'
+import { Button } from '@/components/ui/button'
+import { CampusCover } from '@/features/universities/components/CampusCover'
 import type { UniversityDetail } from '@/features/universities/api'
+import { UniversityCampusDirectory, UniversityFacultyDirectory, UniversityResources, UniversitySchedule } from '@/features/universities/components/UniversityProfileSections'
 import { UniversityCourseList } from '@/features/universities/components/UniversityCourseList'
 import { ReportInformationDialog } from '@/features/public/shared/ReportInformationDialog'
 import { parseDate } from '@/lib/utils'
 
-const tabs = [
+const TABS = [
   { id: 'overview', label: 'Visão geral' },
+  { id: 'faculties', label: 'Faculdades' },
   { id: 'academics', label: 'Cursos' },
+  { id: 'schedule', label: 'Horários' },
   { id: 'tuition', label: 'Propinas' },
 ] as const
-type TabId = (typeof tabs)[number]['id']
+type TabId = (typeof TABS)[number]['id']
 
 export function UniversityDetailPage() {
   const university = useLoaderData({ from: '/universities/$slug' })
-  const [activeTab, setActiveTab] = useState<TabId>('overview')
+  const { profile } = university
+  const tabs = TABS.filter((tab) => {
+    if (tab.id === 'faculties') return Boolean(profile?.faculties?.groups.length)
+    if (tab.id === 'schedule') return Boolean(profile?.study || profile?.serviceHours?.length)
+    return true
+  })
+  const [selectedTab, setActiveTab] = useState<TabId>('overview')
+  const activeTab = tabs.some((tab) => tab.id === selectedTab) ? selectedTab : 'overview'
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   function selectTab(index: number) {
@@ -40,106 +57,101 @@ export function UniversityDetailPage() {
     selectTab(destination)
   }
 
-  return (
-    <main className="bg-white text-[#262626]">
-      {university.campus_image_url ? (
-        <section aria-label={`Campus da ${university.name}`} className="overflow-hidden bg-[#eef1ea]">
-          <img src={university.campus_image_url} alt={`Campus da ${university.name}`} width="1440" height="720" className="h-[260px] w-full object-cover sm:h-[340px] lg:h-[450px]" />
-        </section>
-      ) : null}
-
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:px-6 lg:grid-cols-[minmax(0,705px)_minmax(280px,373px)] lg:gap-12 lg:py-12">
-        <div className="min-w-0">
-
-          <UniversityHeading university={university} />
-
-          <div role="tablist" aria-label="Secções da universidade" className="mt-8 flex gap-1 overflow-x-auto rounded-xl border border-[#8b93a1] bg-[#fcfcfc] p-1 sm:grid sm:grid-cols-3 sm:overflow-hidden">
-            {tabs.map((tab, index) => (
-              <button key={tab.id} ref={(node) => { tabRefs.current[index] = node }} id={`tab-${tab.id}`} type="button" role="tab" aria-selected={activeTab === tab.id} aria-controls={`panel-${tab.id}`} tabIndex={activeTab === tab.id ? 0 : -1} onClick={() => setActiveTab(tab.id)} onKeyDown={(event) => handleTabKeyDown(event, index)} className={`min-h-12 flex-1 shrink-0 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] ${activeTab === tab.id ? 'bg-[#0049af] text-white focus-visible:outline-white' : 'hover:bg-[#eff6ff] focus-visible:outline-[#0049af]'}`}>
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          <div id={`panel-${activeTab}`} role="tabpanel" aria-labelledby={`tab-${activeTab}`} tabIndex={0} className="mt-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0049af]">
-            {activeTab === 'overview' ? <OverviewContent university={university} /> : null}
-            {activeTab === 'academics' ? <AcademicsContent university={university} /> : null}
-            {activeTab === 'tuition' ? <CostsContent university={university} /> : null}
-          </div>
-        </div>
-
-        <UniversitySidebar university={university} />
-      </div>
-      <SiteFooter />
-    </main>
-  )
-}
-
-function UniversityHeading({ university }: { university: UniversityDetail }) {
   const address = university.address || [university.city, university.country].filter(Boolean).join(', ')
   const mapsUrl = university.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
-  const initials = university.name.split(/\s+/).filter((word) => word.length > 2).slice(0, 3).map((word) => word[0]).join('').toUpperCase()
+  const website = university.website || university.more_info_url
+  const deadline = university.admissions_deadline && parseDate(university.admissions_deadline).toLocaleDateString('pt-MZ', { day: 'numeric', month: 'long', year: 'numeric' })
+
   return (
-    <header className="mt-7 flex items-center gap-4">
-      <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#e5e5e5] bg-white sm:size-20">
-        {university.logo_url ? <img src={university.logo_url} alt={`Logótipo da ${university.name}`} width="80" height="80" className="h-full w-full object-contain p-1" /> : <span aria-hidden="true" className="text-sm font-bold tracking-[0.08em] text-[#0049af]">{initials}</span>}
-      </div>
-      <div className="min-w-0">
-        <h1 className="text-2xl md:text-4xl font-semibold leading-tight">{university.name}</h1>
-        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#525252]">
-          <span>{university.type}</span><span aria-hidden="true">·</span>
-          <a href={mapsUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-[#0049af] hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0049af]"><MapPin className="size-4" aria-hidden="true" />{address}</a>
+    <>
+      <OpportunityDetailLayout
+        backLink={<Link to="/universidades">Voltar às universidades</Link>}
+        title={university.name}
+        organisationLogo={<CompanyLogo name={university.name} src={university.logo_url} />}
+        cover={university.campus_image_url && <CampusCover {...university} />}
+        actions={(
+          <>
+            {website && <Button asChild className="focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"><a href={website} target="_blank" rel="noreferrer">Site da universidade <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (abre noutro separador)</span></a></Button>}
+            {university.admissions_url && <Button asChild variant="outline" className="text-brand-blue focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"><a href={university.admissions_url} target="_blank" rel="noreferrer">Consultar admissões <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (abre noutro separador)</span></a></Button>}
+          </>
+        )}
+        summary={university.description || 'Informação institucional em actualização.'}
+        summaryTitle="Sobre a instituição"
+        campusLayout
+        overview={(
+          <OpportunitySummaryCard title="Resumo da universidade" facts={[{ icon: <Building2 />, label: 'Tipo de instituição', value: university.type }]} location={address} deadline={deadline || undefined}>
+            <div className="flex flex-wrap items-center gap-x-5">
+              {address && <a href={mapsUrl} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2 text-sm font-medium text-brand-blue hover:underline"><MapPin className="size-4 shrink-0" aria-hidden="true" />Ver no mapa<span className="sr-only"> (abre noutro separador)</span></a>}
+              {university.email && <a href={`mailto:${university.email}`} className="flex min-h-11 items-center gap-2 text-sm text-brand-blue hover:underline"><Mail className="size-4 shrink-0" aria-hidden="true" /><span className="wrap-anywhere">{university.email}</span></a>}
+              {university.phone && <a href={`tel:${university.phone.replace(/\s/g, '')}`} className="flex min-h-11 items-center gap-2 text-sm text-brand-blue hover:underline"><Phone className="size-4 shrink-0" aria-hidden="true" />{university.phone}</a>}
+              {university.academic_calendar && (/^https?:\/\//.test(university.academic_calendar) ? (
+                <a href={university.academic_calendar} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2 text-sm text-brand-blue hover:underline"><FileText className="size-4 shrink-0" aria-hidden="true" />Calendário académico</a>
+              ) : <p className="py-2 text-sm">Calendário académico · {university.academic_calendar}</p>)}
+              <ReportInformationDialog entityName={university.name} entityType="esta instituição" reportEntity={{ type: 'university', id: university.id }} />
+            </div>
+          </OpportunitySummaryCard>
+        )}
+      >
+        <div role="tablist" aria-label="Secções da universidade" className="flex flex-wrap gap-x-4 border-b border-[var(--surface-border)]">
+          {tabs.map((tab, index) => (
+            <button key={tab.id} ref={(node) => { tabRefs.current[index] = node }} id={`tab-${tab.id}`} type="button" role="tab" aria-selected={activeTab === tab.id} aria-controls={`panel-${tab.id}`} tabIndex={activeTab === tab.id ? 0 : -1} onClick={() => setActiveTab(tab.id)} onKeyDown={(event) => handleTabKeyDown(event, index)} className={`min-h-11 border-b-2 px-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${activeTab === tab.id ? 'border-brand-blue text-brand-blue' : 'border-transparent text-navy hover:text-brand-blue'}`}>
+              {tab.label}
+            </button>
+          ))}
         </div>
-      </div>
-    </header>
+        {tabs.map((tab) => (
+          <div key={tab.id} id={`panel-${tab.id}`} role="tabpanel" aria-labelledby={`tab-${tab.id}`} tabIndex={0} hidden={activeTab !== tab.id} className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0 [&>div>section:first-child]:border-t-0 [&>div>section:first-child]:pt-0">
+            {activeTab === tab.id && (
+              <UniversityTabContent id={tab.id} university={university} />
+            )}
+          </div>
+        ))}
+      </OpportunityDetailLayout>
+      <SiteFooter />
+    </>
   )
 }
 
-function UniversitySidebar({ university }: { university: UniversityDetail }) {
-  const website = university.website || university.more_info_url
-  const deadline = university.admissions_deadline ? parseDate(university.admissions_deadline).toLocaleDateString('pt-MZ', { day: 'numeric', month: 'long', year: 'numeric' }) : null
-  return (
-    <aside aria-label="Informação essencial da instituição" className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
-      <section className="rounded-xl border border-[#e5e5e5] bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
-        <h2 className="text-lg font-semibold">Informação essencial</h2>
-        <ul className="mt-4 space-y-3 text-sm text-[#525252]">
-          {deadline ? <li className="flex gap-2"><CalendarDays className="mt-0.5 size-4 shrink-0 text-[#0049af]" aria-hidden="true" /><span>Admissões até {deadline}</span></li> : null}
-          {university.email ? <li><a href={`mailto:${university.email}`} className="flex min-h-11 items-center gap-2 text-[#0049af] hover:underline"><Mail className="size-4 shrink-0" aria-hidden="true" />{university.email}</a></li> : null}
-          {university.phone ? <li><a href={`tel:${university.phone.replace(/\s/g, '')}`} className="flex min-h-11 items-center gap-2 text-[#0049af] hover:underline"><Phone className="size-4 shrink-0" aria-hidden="true" />{university.phone}</a></li> : null}
-        </ul>
-        {website ? <a href={website} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0049af] px-4 text-center text-sm font-medium text-white hover:bg-[#003b8f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors duration-150 ease-out">Visitar website<ArrowUpRight className="size-4" aria-hidden="true" /></a> : null}
-        {university.academic_calendar ? (/^https?:\/\//.test(university.academic_calendar)
-          ? <a href={university.academic_calendar} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 w-full items-center gap-2 text-sm font-medium text-[#0049af] underline underline-offset-4"><FileText className="size-4" aria-hidden="true" />Calendário académico</a>
-          : <p className="mt-3 flex gap-2 text-sm text-[#525252]"><FileText className="mt-0.5 size-4 shrink-0 text-[#0049af]" aria-hidden="true" /><span>Calendário académico: {university.academic_calendar}</span></p>) : null}
-        <div className="mt-3 border-t border-[#e5e5e5] pt-3"><ReportInformationDialog entityName={university.name} entityType="esta instituição" reportEntity={{ type: 'university', id: university.id }} /></div>
-      </section>
-    </aside>
-  )
+function UniversityTabContent({ id, university }: { id: TabId; university: UniversityDetail }) {
+  const { profile } = university
+  switch (id) {
+    case 'faculties':
+      return profile?.faculties ? <UniversityFacultyDirectory faculties={profile.faculties} /> : null
+    case 'schedule':
+      return <UniversitySchedule study={profile?.study} serviceHours={profile?.serviceHours} />
+    case 'academics':
+      return <AcademicsContent university={university} />
+    case 'tuition':
+      return <CostsContent university={university} />
+    case 'overview':
+      return <OverviewContent university={university} />
+  }
 }
 
 function OverviewContent({ university }: { university: UniversityDetail }) {
   const courses = university.courses ?? []
+  const { campuses, resources } = university.profile ?? {}
   return (
     <div className="space-y-8">
-      <ContentSection title="Sobre a instituição">
-        <p className="leading-7 text-[#404040]">{university.description || 'Informação institucional em atualização.'}</p>
-        <h3 className="mt-7 font-semibold">Áreas de ensino</h3>
-        {university.fields?.length ? <ul className="mt-3 grid gap-x-8 gap-y-2 text-sm leading-6 text-[#525252] sm:grid-cols-2">{university.fields.map((field) => <li key={field} className="flex gap-2"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#0049af]" />{field}</li>)}</ul> : <p className="mt-3 text-sm text-[#525252]">Áreas por confirmar.</p>}
-      </ContentSection>
-      <ContentSection title="Cursos e programas"><UniversityCourseList courses={courses} /></ContentSection>
-      <ContentSection title="Propinas e taxas"><FeesList fees={university.fees ?? []} /></ContentSection>
-      {university.overview_admission ? <ContentSection title={university.overview_admission.title}><BulletList items={university.overview_admission.items} empty="Requisitos por confirmar." /></ContentSection> : null}
-      <ContentSection title="Bolsas disponíveis"><ScholarshipList scholarships={university.scholarships ?? []} /></ContentSection>
+      <DetailSection title="Áreas de ensino">
+        {university.fields?.length ? <BulletList items={university.fields} empty="Áreas por confirmar." /> : <p>Áreas por confirmar.</p>}
+      </DetailSection>
+      {campuses && campuses.places.length > 0 && <UniversityCampusDirectory campuses={campuses} />}
+      {resources && resources.length > 0 && <UniversityResources resources={resources} />}
+      <DetailSection title="Cursos e programas"><UniversityCourseList courses={courses} universityName={university.name} logo={university.logo_url} /></DetailSection>
+      <DetailSection title="Propinas e taxas"><FeesList fees={university.fees ?? []} /></DetailSection>
+      {university.overview_admission ? <DetailSection title={university.overview_admission.title}><BulletList items={university.overview_admission.items} empty="Requisitos por confirmar." /></DetailSection> : null}
+      <DetailSection title="Bolsas disponíveis"><ScholarshipList scholarships={university.scholarships ?? []} /></DetailSection>
     </div>
   )
 }
 
 function AcademicsContent({ university }: { university: UniversityDetail }) {
-  return <div className="space-y-8"><ContentSection title="Cursos e programas"><UniversityCourseList courses={university.courses ?? []} /></ContentSection></div>
+  return <div className="space-y-8"><DetailSection title="Cursos e programas"><UniversityCourseList courses={university.courses ?? []} universityName={university.name} logo={university.logo_url} /></DetailSection></div>
 }
 
 function CostsContent({ university }: { university: UniversityDetail }) {
-  return <div className="space-y-8"><ContentSection title="Propinas e taxas"><FeesList fees={university.fees ?? []} /></ContentSection><ContentSection title="Bolsas disponíveis"><ScholarshipList scholarships={university.scholarships ?? []} /></ContentSection></div>
+  return <div className="space-y-8"><DetailSection title="Propinas e taxas"><FeesList fees={university.fees ?? []} /></DetailSection><DetailSection title="Bolsas disponíveis"><ScholarshipList scholarships={university.scholarships ?? []} /></DetailSection></div>
 }
 
 function FeesList({ fees }: { fees: Array<{ label: string; value: string }> }) {
@@ -149,11 +161,15 @@ function FeesList({ fees }: { fees: Array<{ label: string; value: string }> }) {
 
 function ScholarshipList({ scholarships }: { scholarships: NonNullable<UniversityDetail['scholarships']> }) {
   if (!scholarships.length) return <p className="text-sm text-[#525252]">Bolsas por confirmar.</p>
-  return <ul className="divide-y divide-[#e5e5e5]">{scholarships.map((item, index) => <li key={item.id || index} className="flex flex-col gap-1 py-4 sm:flex-row sm:justify-between"><div><p className="font-semibold">{item.name}</p><p className="mt-1 text-sm text-[#525252]">{item.provider || item.provider_name || 'Entidade por confirmar'}</p></div>{item.amount ? <p className="text-sm font-semibold text-[#0049af]">{item.amount}</p> : null}</li>)}</ul>
-}
-
-function ContentSection({ title, children }: { title: string; children: ReactNode }) {
-  return <section className="border-b-[6px] border-[#e5e5e5] pb-8 last:border-0 last:pb-0"><h2 className="mb-5 text-lg font-semibold">{title}</h2>{children}</section>
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2">
+      {scholarships.map((item) => (
+        <li key={item.id ?? item.name}>
+          <CatalogueCard title={item.name} provider={item.provider || item.provider_name} deadline={item.deadline} footerNote={item.amount} />
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 function BulletList({ items, empty }: { items: string[]; empty: string }) {

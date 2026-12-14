@@ -47,7 +47,7 @@ async function fetchSaved() {
 async function resolveOpportunityId(value: string, saved: SavedOpportunity[]) {
   if (UUID.test(value)) return value
   const known = saved.find((item) => item.slug === value)
-  if (known) return known.id
+  if (known?.id) return known.id
   const response = await fetch(apiUrl(`/v1/opportunities/${encodeURIComponent(value)}`))
   if (!response.ok) throw new Error('Oportunidade não encontrada.')
   const body = z.object({ data: z.object({ id: z.string() }) }).parse(await response.json())

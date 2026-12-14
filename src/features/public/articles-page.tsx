@@ -8,7 +8,7 @@ import { mockHomeArticles } from './home/mock-data'
 export function ArticlesPage() {
   const { data: articles = [], isLoading, isError, refetch } = useQuery({ queryKey: ['articles'], queryFn: getArticles, retry: false })
   const visibleArticles = articles.length ? articles : mockHomeArticles
-  return <main className="bg-white text-navy">
+  return <main className="bg-[var(--search-canvas)] text-navy">
     <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 md:py-12">
       <h1 className="text-2xl font-bold leading-tight md:text-4xl">Artigos</h1>
       <section aria-label="Lista de artigos" className="mt-8">

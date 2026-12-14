@@ -1,31 +1,25 @@
 import SiteFooter from '@/components/SiteFooter'
+import { CONTACT_EMAIL } from '@/lib/site'
 import { Button } from '@/components/ui/button'
 import { Link } from '@tanstack/react-router'
-import { GraduationCap, LibraryBig, Sparkles } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 
 const steps = [
   {
-    title: 'Informação completa',
+    title: 'Pesquisa no catálogo',
     description:
-      'Reunimos universidades, cursos, bolsas, estágios e empregos num só lugar, com informação clara e fácil de comparar.',
+      'Pesquisa cursos, bolsas, estágios ou empregos por palavra-chave.',
   },
   {
-    title: 'Acesso às instituições',
+    title: 'Consulta os requisitos',
     description:
-      'Aproximamos estudantes das instituições e explicamos requisitos, prazos e formas de candidatura sem complicações.',
+      'Abre o anúncio para consultar os documentos pedidos e a data-limite.',
   },
   {
-    title: 'Oportunidades relevantes',
+    title: 'Segue as instruções de candidatura',
     description:
-      'Organizamos programas por perfil e objetivo para ajudar cada pessoa a encontrar o próximo passo certo.',
+      'Consulta no anúncio como enviar a candidatura à entidade responsável.',
   },
-]
-
-const highlightStats = [
-  { value: '+1 000', label: 'oportunidades registadas', Icon: Sparkles },
-  { value: '+1 000', label: 'universidades no catálogo', Icon: LibraryBig },
-  { value: '+1 000', label: 'jovens alcançados', Icon: GraduationCap },
 ]
 
 export function PublicAboutPage() {
@@ -84,16 +78,16 @@ function IntroSection({ headingRef }: { headingRef: React.RefObject<HTMLHeadingE
             tabIndex={-1}
             className="text-2xl md:text-4xl mt-7 text-balance font-semibold leading-tight text-[#262626] outline-none"
           >
-            Abrimos portas para futuros mais brilhantes e possibilidades sem limites
+            Sobre a Oportunidades
           </h1>
           <p className="mt-5 text-base leading-7 text-[#525252]">
-            A nossa missão é simples e ambiciosa: ajudar estudantes e jovens profissionais a compreender e aproveitar oportunidades de educação, capacitação e trabalho em Moçambique.
+            A Oportunidades reúne informação sobre cursos, bolsas, estágios e empregos para estudantes e jovens profissionais em Moçambique.
           </p>
 
           <div className="mt-7 border-l-2 border-[#d6e7ff] pl-5">
             <h2 className="text-lg font-semibold text-[#262626]">A nossa história</h2>
             <p className="mt-3 text-base leading-7 text-[#525252]">
-              A Oportunidades nasceu para responder à falta de informação clara enfrentada por milhares de jovens. Juntamos experiência em educação, tecnologia e impacto comunitário para tornar decisões importantes mais simples e informadas.
+              Criámos o catálogo para reduzir o tempo que os candidatos passam a procurar informação em sites diferentes.
             </p>
           </div>
         </div>
@@ -116,17 +110,17 @@ function VisionSection() {
     {
       title: 'Visão',
       description:
-        'Ser a plataforma mais confiável e dinâmica de Moçambique e da lusofonia africana para descobrir oportunidades de educação e carreira.',
+        'Facilitar a procura de informação sobre estudos e trabalho em Moçambique.',
     },
     {
       title: 'Missão',
       description:
-        'Empoderar jovens e profissionais através de informação acessível, orientação e ferramentas digitais que transformem oportunidades em carreiras.',
+        'Reunir anúncios, contactos e instruções de candidatura.',
     },
     {
       title: 'Propósito social',
       description:
-        'Reduzir a desigualdade no acesso a oportunidades e promover mobilidade social através da tecnologia, do design e da colaboração.',
+        'Ajudar quem tem dificuldade em encontrar informação para se candidatar.',
     },
   ]
 
@@ -168,11 +162,8 @@ function JourneySection() {
       <div className="pointer-events-none absolute inset-x-[-12%] bottom-[-110px] h-40 -rotate-2 bg-white" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-0">
         <h2 id="journey-heading" className="text-2xl font-semibold text-[#262626]">
-          Entra, descobre e cresce
+          Como usar o catálogo
         </h2>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-[#525252]">
-          Três passos simples para começares a usar a plataforma e transformares oportunidades em conquistas.
-        </p>
 
         <ol className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
           {steps.map((step, index) => (
@@ -202,25 +193,12 @@ function HighlightsSection() {
     <section id="impact" aria-labelledby="highlights-heading" className="scroll-mt-24 bg-white py-14 lg:py-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-0">
         <h2 id="highlights-heading" className="text-2xl font-semibold text-[#262626]">
-          Feita para jovens que querem mais
+          Antes de te candidatares
         </h2>
         <p className="mt-3 text-base leading-7 text-[#525252]">
-          A Oportunidades liga estudantes e jovens profissionais a programas que fazem a diferença.
+          Confirma os requisitos e o prazo no anúncio da entidade responsável.
         </p>
 
-        <dl className="mt-8 grid gap-5 sm:grid-cols-3">
-          {highlightStats.map(({ value, label, Icon }) => (
-            <div key={label} className="flex items-center gap-4 rounded-xl bg-[#f8faff] p-4 sm:bg-transparent sm:p-0">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#d6e7ff] text-[#0049af]" aria-hidden="true">
-                <Icon className="h-6 w-6" />
-              </span>
-              <div>
-                <dt className="text-sm font-medium text-[#525252]">{label}</dt>
-                <dd className="order-first text-3xl font-black text-[#d85e00]">{value}</dd>
-              </div>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   )
@@ -232,14 +210,12 @@ function PartnersSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-0">
         <div className="rounded-2xl bg-[#f5f7fb] p-6 sm:p-8">
           <h2 id="partners-heading" className="text-2xl font-semibold text-[#262626]">
-            Crescemos com os nossos parceiros
+            Parcerias
           </h2>
           <p className="mt-3 max-w-3xl text-base leading-7 text-[#525252]">
-            Trabalhamos com universidades, organizações educativas e comunidades para levar informação útil a mais jovens, em mais lugares.
+            As universidades e organizações interessadas em divulgar oportunidades podem contactar a nossa equipa.
           </p>
-          <p className="mt-6 text-sm font-semibold text-[#0049af]">
-            Parcerias institucionais e educativas
-          </p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand underline">Contactar a equipa</a>
         </div>
       </div>
     </section>
@@ -261,10 +237,10 @@ function JoinSection() {
           />
           <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-12">
             <h2 id="join-heading" className="text-2xl font-semibold text-[#0049af]">
-              Começa hoje a explorar o teu futuro
+              Oportunidades académicas
             </h2>
             <Button asChild className="mt-6 h-12 w-fit rounded-xl bg-brand-blue px-6 text-base font-semibold text-white hover:bg-[#00398b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
-              <Link to="/oportunidades">Explorar oportunidades</Link>
+              <Link to="/oportunidades">Ver oportunidades académicas</Link>
             </Button>
           </div>
         </div>

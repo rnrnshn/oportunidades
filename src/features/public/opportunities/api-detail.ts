@@ -23,7 +23,7 @@ const OpportunityDetailResponseSchema = z.object({
     language: z.string().optional(),
     area: z.string().optional(),
     hero_image_url: z.string().optional(),
-    provider_logo_url: z.string().optional(),
+    provider_logo_url: z.string().nullish().transform((value) => value ?? undefined).optional(),
     provider_description: z.string().nullish().transform((value) => value?.trim() || undefined).optional(),
     contact_name: z.string().nullish().transform((value) => value?.trim() || undefined).optional(),
     contact_email: z.string().nullish().transform((value) => {
@@ -47,9 +47,13 @@ export type OpportunityDetail = z.infer<typeof OpportunityDetailResponseSchema>[
 
 export async function fetchOpportunityDetail(slug: string): Promise<OpportunityDetail> {
   const mockOpportunity = mockOpportunityDetails.find((opportunity) => opportunity.slug === slug)
-  if (import.meta.env.DEV && mockOpportunity) return mockOpportunity
 
-  const response = await fetch(`${API_URL}/v1/opportunities/${encodeURIComponent(slug)}`)
+  const response = await fetch(`${API_URL}/v1/opportunities/${encodeURIComponent(slug)}`).catch((error: unknown) => {
+    if (!import.meta.env.DEV) throw error
+    return undefined
+  })
+  if (!response && import.meta.env.DEV && mockOpportunity) return mockOpportunity
+  if (!response) throw new Error('Não foi possível carregar o conteúdo.')
   if (response.status === 404) throw notFound({ routeId: rootRouteId })
   if (!response.ok) throw new Error('Não foi possível carregar a oportunidade.')
   const { data } = OpportunityDetailResponseSchema.parse(await response.json())

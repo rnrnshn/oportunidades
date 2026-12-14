@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent, listingSurfaceClass } from '@/components/ui/card'
 import { University } from '../types'
 import { UniversityCard } from './UniversityCard'
 import type { ViewMode } from '@/components/layout/ListingLayout'
@@ -19,10 +19,10 @@ export function UniversitiesList({
     <section className="space-y-4">
       <div className={viewMode === 'grid' ? 'grid gap-4 md:grid-cols-2' : 'space-y-4'}>
         {filteredUniversities.map((university) => (
-          <UniversityCard key={university.id} university={university} compact={viewMode === 'grid'} />
+          <UniversityCard key={university.id} university={university} />
         ))}
         {filteredUniversities.length === 0 && (
-          <Card className="border-soft bg-white shadow-none">
+          <Card className={listingSurfaceClass}>
             <CardContent className="flex flex-col items-start gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-lg font-semibold text-navy">Nenhuma universidade encontrada</p>

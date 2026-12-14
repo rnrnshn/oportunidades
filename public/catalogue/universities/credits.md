@@ -1,0 +1,11 @@
+# Fontes do catálogo universitário local
+
+Consultadas em 12 de Dezembro de 2026.
+
+| Instituição | Dados académicos | Imagens |
+| --- | --- | --- |
+| Universidade Eduardo Mondlane | [Contactos](https://uem.mz/contact/), [história](https://uem.mz/en/history/), [Informática](https://www.dmi.uem.mz/images/pdfs/Curso.dmi_inform.pdf), [Engenharia Informática](https://uem.mz/courses/curso-de-engenharia-informatica/), [Engenharia Civil](https://uem.mz/courses/curso-de-engenharia-civil/), [edital de graduação 2027](https://engenharia.uem.mz/wp-content/uploads/2026/10/Edital-de-Admissao-aos-Cursos-de-Graduacao-da-UEM_2027-Homologado.pdf) | [Logótipo oficial](https://uem.mz/wp-content/uploads/2022/05/Logo-UEM-A3-01-724x1024.png). A [fotografia da Biblioteca Central Brazão Mazula](https://commons.wikimedia.org/wiki/File:Biblioteca_Central_Braz%C3%A3o_Mazula_%E2%80%94_Universidade_Eduardo_Mondlane_02.jpg) é de Salazar Sérgio, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). A cópia local foi redimensionada e é recortada visualmente na página. |
+| Universidade Pedagógica de Maputo | [História](https://fep.up.ac.mz/universidade/sobre/historia), [cursos](https://candidaturas.up.ac.mz/cursos/up-maputo), [edital](https://candidaturas.up.ac.mz/edital) | [Emblema oficial](https://candidaturas.up.ac.mz/img/upm-heraldica.png) e [fotografia do Campus de Lhanguene](https://up.ac.mz/universidade/sobre/campi/campus-lhanguene). |
+| Universidade Lúrio | [Oferta de graduação](https://www.unilurio.ac.mz/unilurio/pt/ensino/cursos/graduacao), [Medicina](https://fcs.unilurio.ac.mz/licenciatura-em-medicina-geral/), [edital de admissão 2027](https://www.unilurio.ac.mz/unilurio/pt/noticias/1131-edital-exames-de-admissao-unilurio-2027) | Símbolo recortado do [logótipo oficial](https://www.unilurio.ac.mz/unilurio/images/LOGO-extendido-para-site-21.png) e [fotografia da visita ao Campus de Marrere](https://www.unilurio.ac.mz/unilurio/pt/noticias/1083-estudantes-da-escola-secundaria-de-teacane-a-visitam-unilurio-e-conhecem-a-oferta-formativa-da-instituicao). |
+
+As imagens institucionais estão identificadas pelas respectivas fontes. A autorização de reutilização das fotografias institucionais deve ser confirmada antes de as publicar.

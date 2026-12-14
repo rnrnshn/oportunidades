@@ -11,7 +11,7 @@ export function StepsSection() {
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 xl:px-0">
         <SectionHeading
           id="steps-title"
-          title="Entra, descobre e cresce"
+          title="Como usar a Oportunidades"
           className="mb-6"
           divider={false}
         />

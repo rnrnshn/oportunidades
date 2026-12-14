@@ -1,6 +1,7 @@
 import { ListingLayout, type ViewMode } from '@/components/layout/ListingLayout'
-import { Sparkles } from 'lucide-react'
+import { Search, Sparkles } from 'lucide-react'
 import { useState } from 'react'
+import { ListingSearchBar, ListingSearchField } from '@/components/layout/ListingSearchBar'
 import { ListingError, ListingLoading } from '@/components/ui/listing-state'
 import { ScholarshipsFilter } from './scholarships/components/ScholarshipsFilter'
 import { ScholarshipsList } from './scholarships/components/ScholarshipsList'
@@ -10,7 +11,6 @@ export function ScholarshipsPage() {
   const [viewMode, setViewMode] = useState<ViewMode>('list')
   const {
     filters,
-    setFilters,
     sortBy,
     setSortBy,
     filteredScholarships,
@@ -27,7 +27,7 @@ export function ScholarshipsPage() {
     <ListingLayout
       icon={<Sparkles className="h-4 w-4 text-brand" />}
       category="Bolsas de Estudo"
-      title="Explorar Bolsas de Estudo"
+      title="Bolsas de estudo"
       resultsCount={isLoading ? undefined : filteredScholarships.length}
       activeFiltersCount={activeFiltersCount}
       resultsLabel={filteredScholarships.length === 1 ? 'bolsa encontrada' : 'bolsas encontradas'}
@@ -41,13 +41,17 @@ export function ScholarshipsPage() {
         { value: 'coverage', label: 'Cobertura completa' },
       ]}
       onSortChange={(value) => setSortBy(value as typeof sortBy)}
+      topSlot={(
+        <ListingSearchBar label="Pesquisa de bolsas" submitLabel="Pesquisar bolsas">
+          <ListingSearchField label="Bolsa, área de estudo ou entidade" placeholder="Engenharia ou STEM" icon={<Search />} value={filters.search} onChange={(search) => updateFilters({ search })} />
+        </ListingSearchBar>
+      )}
       filterSlot={
         <ScholarshipsFilter
           filters={filters}
           activeFiltersCount={activeFiltersCount}
           updateFilters={updateFilters}
           resetFilters={resetFilters}
-          setFilters={setFilters}
           options={options}
         />
       }

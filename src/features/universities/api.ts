@@ -1,6 +1,8 @@
 import { notFound, rootRouteId } from '@tanstack/react-router'
 import { z } from 'zod'
 
+import { getUniversityProfile, universityProfileSchema } from '@/features/universities/university-profile'
+import { campusCoverFields } from '@/features/universities/campus-cover'
 import { displayUniversityType } from '@/features/public/universities/api/get-universities'
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
@@ -46,7 +48,9 @@ export const UniversityDetailSchema = z.object({
   country: z.string(),
   description: z.string().optional(),
   logo_url: z.string().optional(),
-  campus_image_url: z.string().optional(),
+  ...campusCoverFields,
+  profile: universityProfileSchema.nullish(),
+  admissions_url: z.url({ protocol: /^https?$/ }).optional(),
   website: z.string().optional(),
   email: z.string().optional(),
   phone: z.string().optional(),
@@ -109,6 +113,7 @@ export async function fetchUniversityDetail(slug: string): Promise<UniversityDet
   const university = UniversityDetailResponseSchema.parse(await response.json()).data
   return {
     ...university,
+    profile: university.profile ?? getUniversityProfile(university.slug),
     type: displayUniversityType(university.type),
     // The catalog has tags, not faculty names; they are the institution's teaching areas.
     fields: university.fields?.length ? university.fields : university.tags,

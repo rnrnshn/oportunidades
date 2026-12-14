@@ -6,6 +6,7 @@ export type University = {
   type: string
   fields: string[]
   deadline?: string
+  logoUrl?: string
   website?: string
   email?: string
   phone?: string

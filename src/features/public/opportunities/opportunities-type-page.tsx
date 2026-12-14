@@ -1,11 +1,9 @@
 import { ListingLayout, type ViewMode } from '@/components/layout/ListingLayout'
 import { SearchRecommendationCard } from '@/components/search/SearchRecommendationCard'
-import { Input } from '@/components/ui/input'
-import { cvFileAccept } from '@/features/public/job-matches/read-cv'
-import { Button } from '@/components/ui/button'
+import { ListingSearchBar, ListingSearchField } from '@/components/layout/ListingSearchBar'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FilterDisclosure } from '@/components/ui/filter-disclosure'
-import { FilterPanel } from '@/components/ui/filter-panel'
+import { FilterPanel, filterOptionClass } from '@/components/ui/filter-panel'
 import { ListingError, ListingLoading } from '@/components/ui/listing-state'
 import { useQuery } from '@tanstack/react-query'
 import { useSearch } from '@tanstack/react-router'
@@ -65,24 +63,15 @@ export function OpportunitiesTypePage({ type, category, title }: Props) {
         { value: 'title', label: 'Título de A–Z' },
       ]}
       onSortChange={setSortBy}
-      topSlot={isEmployment ? <EmploymentSearchBar search={search} location={locationSearch} onSearchChange={setSearch} onLocationChange={setLocationSearch} /> : undefined}
-      recommendationSlot={isEmployment && cvFileAccept ? <SearchRecommendationCard /> : undefined}
+      topSlot={<EmploymentSearchBar isEmployment={isEmployment} search={search} location={locationSearch} onSearchChange={setSearch} onLocationChange={setLocationSearch} />}
+      recommendationSlot={isEmployment ? <SearchRecommendationCard /> : undefined}
       filterSlot={
-        <FilterPanel activeCount={activeFiltersCount} onClear={() => { setSearch(''); setLocationSearch(''); setLocations([]); setWorkModes([]); setContractTypes([]); setExperienceLevels([]) }}>
-          {!isEmployment ? <label className="block space-y-2 pb-4 text-xs font-medium leading-[1.7] text-navy">
-            Pesquisa
-          <Input
-            type="search"
-            placeholder="Pesquisar..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          </label> : null}
+        <FilterPanel divided={false} activeCount={activeFiltersCount} onClear={() => { setSearch(''); setLocationSearch(''); setLocations([]); setWorkModes([]); setContractTypes([]); setExperienceLevels([]) }}>
+          <FilterDisclosure title="Localização" defaultOpen><FilterCheckboxes label="Localização" values={locations} options={locationOptions} onChange={setLocations} /></FilterDisclosure>
           {isEmployment && <>
-            <FilterDisclosure title="Localização" defaultOpen inset={false}><FilterCheckboxes label="Localização" values={locations} options={locationOptions} onChange={setLocations} /></FilterDisclosure>
-            <FilterDisclosure title="Modalidade" defaultOpen inset={false}><FilterCheckboxes label="Modalidade" values={workModes} options={[{ value: 'Presencial', label: 'Presencial' }, { value: 'Híbrido', label: 'Híbrido' }, { value: 'Remoto', label: 'Remoto' }]} onChange={setWorkModes} /></FilterDisclosure>
-            <FilterDisclosure title="Tipo de contrato" defaultOpen inset={false}><FilterCheckboxes label="Tipo de contrato" values={contractTypes} options={[{ value: 'Tempo inteiro', label: 'Tempo inteiro' }, { value: 'Contrato', label: 'Contrato' }, { value: 'Tempo parcial', label: 'Tempo parcial' }]} onChange={setContractTypes} /></FilterDisclosure>
-            <FilterDisclosure title="Experiência" defaultOpen inset={false}><FilterCheckboxes label="Experiência" values={experienceLevels} options={[{ value: 'Júnior', label: 'Júnior' }, { value: 'Intermédio', label: 'Intermédio' }, { value: 'Sénior', label: 'Sénior' }]} onChange={setExperienceLevels} /></FilterDisclosure>
+            <FilterDisclosure title="Modalidade" defaultOpen><FilterCheckboxes label="Modalidade" values={workModes} options={[{ value: 'Presencial', label: 'Presencial' }, { value: 'Híbrido', label: 'Híbrido' }, { value: 'Remoto', label: 'Remoto' }]} onChange={setWorkModes} /></FilterDisclosure>
+            <FilterDisclosure title="Tipo de contrato" defaultOpen><FilterCheckboxes label="Tipo de contrato" values={contractTypes} options={[{ value: 'Tempo inteiro', label: 'Tempo inteiro' }, { value: 'Contrato', label: 'Contrato' }, { value: 'Tempo parcial', label: 'Tempo parcial' }]} onChange={setContractTypes} /></FilterDisclosure>
+            <FilterDisclosure title="Experiência" defaultOpen><FilterCheckboxes label="Experiência" values={experienceLevels} options={[{ value: 'Júnior', label: 'Júnior' }, { value: 'Intermédio', label: 'Intermédio' }, { value: 'Sénior', label: 'Sénior' }]} onChange={setExperienceLevels} /></FilterDisclosure>
           </>}
         </FilterPanel>
       }
@@ -91,35 +80,15 @@ export function OpportunitiesTypePage({ type, category, title }: Props) {
   )
 }
 
-function EmploymentSearchBar({ search, location, onSearchChange, onLocationChange }: { search: string; location: string; onSearchChange: (value: string) => void; onLocationChange: (value: string) => void }) {
+function EmploymentSearchBar({ isEmployment, search, location, onSearchChange, onLocationChange }: { isEmployment: boolean; search: string; location: string; onSearchChange: (value: string) => void; onLocationChange: (value: string) => void }) {
   return (
-    <div className="bg-white pt-[50px]">
-      <section aria-label="Pesquisa de empregos" className="mx-auto w-full max-w-6xl px-5 sm:px-6">
-        <form
-          className="grid gap-3 rounded-xl bg-[#edf4ff] p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end"
-          onSubmit={(event) => event.preventDefault()}
-        >
-          <label className="block text-xs font-medium leading-[1.7] text-navy">
-            Cargo, competência ou empresa
-            <span className="relative mt-2 block">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-brand" aria-hidden="true" />
-              <Input type="search" value={search} onChange={(event) => onSearchChange(event.target.value)} className="pl-10 font-normal" placeholder="Programador ou MozTech" />
-            </span>
-          </label>
-          <label className="block text-xs font-medium leading-[1.7] text-navy">
-            Cidade, distrito ou província
-            <span className="relative mt-2 block">
-              <MapPin className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-brand" aria-hidden="true" />
-              <Input type="search" value={location} onChange={(event) => onLocationChange(event.target.value)} className="pl-10 font-normal" placeholder="Maputo" />
-            </span>
-          </label>
-          <Button type="submit" className="min-h-11 px-7">Pesquisar empregos</Button>
-        </form>
-      </section>
-    </div>
+    <ListingSearchBar label={isEmployment ? "Pesquisa de empregos" : "Pesquisa de estágios"} submitLabel={isEmployment ? "Pesquisar empregos" : "Pesquisar estágios"} twoFields>
+      <ListingSearchField label={isEmployment ? "Cargo, competência ou empresa" : "Área ou organização"} placeholder={isEmployment ? "Programador ou MozTech" : "Comunicação ou Informática"} icon={<Search />} value={search} onChange={onSearchChange} />
+      <ListingSearchField label="Cidade, distrito ou província" placeholder="Maputo" icon={<MapPin />} value={location} onChange={onLocationChange} />
+    </ListingSearchBar>
   )
 }
 
 function FilterCheckboxes({ label, values, options, onChange }: { label: string; values: string[]; options: Array<{ value: string; label: string }>; onChange: (values: string[]) => void }) {
-  return <fieldset><legend className="sr-only">{label}</legend><div className="space-y-1">{options.map((option) => <label key={option.value} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-1 text-sm hover:bg-[#f7f9fc] transition-colors duration-150 ease-out"><Checkbox checked={values.includes(option.value)} onCheckedChange={() => onChange(values.includes(option.value) ? values.filter((value) => value !== option.value) : [...values, option.value])} /><span>{option.label}</span></label>)}</div></fieldset>
+  return <fieldset><legend className="sr-only">{label}</legend><div className="space-y-1">{options.map((option) => <label key={option.value} className={filterOptionClass}><Checkbox checked={values.includes(option.value)} onCheckedChange={() => onChange(values.includes(option.value) ? values.filter((value) => value !== option.value) : [...values, option.value])} /><span>{option.label}</span></label>)}</div></fieldset>
 }

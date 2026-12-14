@@ -2,6 +2,9 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+export const listingSurfaceClass =
+  "rounded-xl border border-[var(--listing-border)] bg-white shadow-[var(--listing-shadow)]"
+
 // Hover for cards: lift 2px + soft shadow (transform/shadow only, 200ms ease-out). See docs/plans/motion.md.
 export const interactiveCardClass =
   "group/card relative transition-[translate,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0"

@@ -32,7 +32,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       },
       {
         name: 'description',
-        content: 'Plataforma moçambicana para descobrir bolsas, estágios e oportunidades académicas.',
+        content: 'Pesquisa empregos, estágios, cursos, universidades e bolsas de estudo em Moçambique.',
       },
       {
         name: 'theme-color',
@@ -132,9 +132,8 @@ function ErrorPage({ reset }: ErrorComponentProps) {
   return (
     <main className="bg-canvas-soft text-navy">
       <div role="alert" className="mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center gap-4 px-4 text-center">
-        <span className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-strong">Erro ao carregar</span>
         <h1 className="text-2xl md:text-4xl font-bold tracking-tight">Não foi possível carregar esta página</h1>
-        <p className="max-w-2xl text-base text-soft">Verifica a ligação à internet e tenta novamente.</p>
+        <p className="max-w-2xl text-base text-soft">Tenta novamente ou volta à página inicial.</p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <Button
             className="rounded-md bg-brand px-6 py-2 font-semibold text-white hover:bg-brand-dark"
@@ -156,15 +155,11 @@ function NotFoundPage() {
   return (
     <main className="bg-canvas-soft text-navy">
       <div className="mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center gap-4 px-4 text-center">
-        <span className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-strong">
-          Página não encontrada
-        </span>
         <h1 className="text-2xl md:text-4xl font-bold tracking-tight">
           Não encontrámos essa página
         </h1>
         <p className="max-w-2xl text-base text-soft">
-          O endereço que procuras pode ter sido removido ou está temporariamente
-          indisponível. Verifica o URL ou regressa à página inicial.
+          Confirma o endereço ou volta à página inicial.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <Button

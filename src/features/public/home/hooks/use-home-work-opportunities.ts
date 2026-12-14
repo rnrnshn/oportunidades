@@ -23,6 +23,6 @@ export function useHomeWorkOpportunities() {
   })
 
   return {
-    opportunities: query.data?.length ? query.data : mockHomeWorkOpportunities,
+    opportunities: query.data ?? (import.meta.env.DEV ? mockHomeWorkOpportunities : []),
   }
 }

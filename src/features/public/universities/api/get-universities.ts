@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { campusCoverFields } from '@/features/universities/campus-cover'
+
 import type { University } from '../types'
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
@@ -13,6 +15,8 @@ const CatalogUniversitySchema = z.object({
   city: z.string().optional(),
   country: z.string(),
   website: z.string().optional(),
+  logo_url: z.string().optional(),
+  ...campusCoverFields,
   email: z.string().optional(),
   phone: z.string().optional(),
   admissions_deadline: z.string().optional(),
@@ -48,6 +52,7 @@ export async function getUniversities(): Promise<University[]> {
     fields: university.tags,
     deadline: university.admissions_deadline,
     website: university.website,
+    logoUrl: university.logo_url,
     email: university.email,
     phone: university.phone,
     tags: university.tags,

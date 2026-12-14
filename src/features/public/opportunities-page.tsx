@@ -1,12 +1,12 @@
 import { ListingLayout, type ViewMode } from '@/components/layout/ListingLayout'
 import { CustomSelect } from '@/components/ui/custom-select'
-import { Input } from '@/components/ui/input'
+import { ListingSearchBar, ListingSearchField } from '@/components/layout/ListingSearchBar'
 import { FilterDisclosure } from '@/components/ui/filter-disclosure'
 import { FilterPanel } from '@/components/ui/filter-panel'
 import { ListingError, ListingLoading } from '@/components/ui/listing-state'
 import { useQuery } from '@tanstack/react-query'
 import { useSearch } from '@tanstack/react-router'
-import { Briefcase } from 'lucide-react'
+import { Briefcase, Search } from 'lucide-react'
 import { useState } from 'react'
 import { getOpportunities } from './opportunities/api'
 import { OpportunitiesList } from './opportunities/components/OpportunitiesList'
@@ -49,7 +49,7 @@ export function OpportunitiesPage() {
     <ListingLayout
       icon={<Briefcase className="h-4 w-4 text-brand" />}
       category="Oportunidades"
-      title="Explorar Oportunidades"
+      title="Oportunidades académicas"
       resultsCount={isLoading ? undefined : filtered.length}
       activeFiltersCount={activeFiltersCount}
       resultsLabel="oportunidades encontradas"
@@ -62,18 +62,14 @@ export function OpportunitiesPage() {
         { value: 'title', label: 'Título de A–Z' },
       ]}
       onSortChange={setSortBy}
+      topSlot={(
+        <ListingSearchBar label="Pesquisa de oportunidades" submitLabel="Pesquisar oportunidades">
+          <ListingSearchField label="Título ou organização" placeholder="Programa ou instituição" icon={<Search />} value={search} onChange={setSearch} />
+        </ListingSearchBar>
+      )}
       filterSlot={
-        <FilterPanel activeCount={activeFiltersCount} onClear={() => { setSearch(''); setTypeFilter('') }}>
-          <label className="block space-y-2 pb-5 text-xs font-medium leading-[1.7] text-navy">
-            Pesquisar oportunidades
-            <Input
-              type="search"
-              placeholder="Título ou organização"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </label>
-          <FilterDisclosure title="Tipo de oportunidade" defaultOpen inset={false}><div className="space-y-2">
+        <FilterPanel divided={false} activeCount={activeFiltersCount} onClear={() => { setSearch(''); setTypeFilter('') }}>
+          <FilterDisclosure title="Tipo de oportunidade" defaultOpen><div className="space-y-2">
             <p className="text-sm font-semibold text-navy">Tipo de oportunidade</p>
             <CustomSelect value={typeFilter} options={typeOptions} onChange={setTypeFilter} ariaLabel="Tipo de oportunidade" className="w-full" />
           </div></FilterDisclosure>

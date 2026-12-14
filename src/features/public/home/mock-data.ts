@@ -11,6 +11,7 @@ export const mockCatalogueStats = [
 export const mockHomeScholarships: Scholarship[] = [
   {
     id: 'bolsa-mulheres-em-stem-2027',
+    coverUrl: '/home-v2/asset-08.png',
     title: 'Bolsa Mulheres em STEM 2027',
     provider: 'Fundação Horizonte',
     location: 'Moçambique',
@@ -27,6 +28,7 @@ export const mockHomeScholarships: Scholarship[] = [
   },
   {
     id: 'programa-lideres-africanos',
+    coverUrl: '/home-v2/asset-15.png',
     title: 'Programa Jovens Líderes Africanos',
     provider: 'Instituto Futuro',
     location: 'África Austral',
@@ -143,7 +145,7 @@ export const mockHomeArticles: Article[] = [
     id: 'preparar-candidatura-bolsa',
     slug: 'como-preparar-uma-candidatura-a-bolsa',
     title: 'Como preparar uma candidatura a uma bolsa',
-    excerpt: 'Um guia simples para organizar documentos, escrever a motivação e cumprir os prazos.',
+    excerpt: 'Documentos, carta de motivação e prazos.',
     type: 'Guia',
     cover_image_url: '/home-v2/asset-08.png',
     author_name: 'Equipa Oportunidades',
@@ -151,7 +153,7 @@ export const mockHomeArticles: Article[] = [
   {
     id: 'escolher-curso',
     slug: 'como-escolher-o-curso-certo',
-    title: 'Como escolher o curso certo para ti',
+    title: 'Como comparar cursos antes de te inscreveres',
     excerpt: 'Compara interesses, saídas profissionais, custos e modalidades antes de decidir.',
     type: 'Orientação',
     cover_image_url: '/home-v2/asset-15.png',
@@ -161,7 +163,7 @@ export const mockHomeArticles: Article[] = [
     id: 'primeiro-cv',
     slug: 'primeiro-cv-sem-experiencia',
     title: 'O teu primeiro CV, mesmo sem experiência',
-    excerpt: 'Aprende a apresentar projetos, competências e atividades de forma clara para recrutadores.',
+    excerpt: 'Como incluir trabalhos escolares e voluntariado no primeiro CV.',
     type: 'Carreira',
     cover_image_url: '/home-v2/asset-19.png',
     author_name: 'Equipa Oportunidades',
@@ -169,8 +171,8 @@ export const mockHomeArticles: Article[] = [
   {
     id: 'entrevista-online',
     slug: 'preparar-entrevista-online',
-    title: 'Preparação prática para entrevistas online',
-    excerpt: 'O que testar, como responder e como causar uma boa primeira impressão à distância.',
+    title: 'Como te preparar para uma entrevista online',
+    excerpt: 'O que testar antes da chamada e que exemplos preparar.',
     type: 'Carreira',
     cover_image_url: '/home-v2/asset-18.png',
     author_name: 'Equipa Oportunidades',

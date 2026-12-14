@@ -1,14 +1,14 @@
 export const journeys = [
   {
     title: 'Quero estudar',
-    description: 'Explora cursos e instituições com informação disponível no catálogo.',
+    description: 'Consulta cursos, universidades e requisitos de admissão.',
     image: '/home-v2/asset-15.png',
     imageAlt: 'Estudante a ler no campus',
     to: '/cursos',
   },
   {
     title: 'Quero trabalhar',
-    description: 'Consulta as vagas de emprego actualmente publicadas.',
+    description: 'Consulta o prazo e os requisitos de cada vaga.',
     image: '/home-v2/asset-19.png',
     imageAlt: 'Profissional da construção a trabalhar com um tablet',
     to: '/empregos',
@@ -17,15 +17,15 @@ export const journeys = [
 
 export const steps = [
   {
-    title: 'Pesquisa o que te interessa',
-    description: 'Explora as oportunidades e os cursos disponíveis no catálogo.',
+    title: 'Pesquisa no catálogo',
+    description: 'Escolhe o tipo de oportunidade que procuras.',
   },
   {
-    title: 'Guarda e acompanha',
-    description: 'Marca as tuas oportunidades favoritas e volta quando quiseres.',
+    title: 'Guarda oportunidades',
+    description: 'Acede aos favoritos em «Guardadas».',
   },
   {
-    title: 'Candidata-te e evolui',
+    title: 'Candidata-te',
     description: 'Segue as instruções de candidatura indicadas por cada entidade.',
   },
 ]

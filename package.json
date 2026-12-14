@@ -5,6 +5,7 @@
   "scripts": {
     "start": "vite",
     "dev": "vite dev --port 3000",
+    "dev:api": "node scripts/mock-api.mjs",
     "build": "vite build",
     "serve": "vite preview",
     "test": "vitest run",

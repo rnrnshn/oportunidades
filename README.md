@@ -9,6 +9,21 @@ pnpm install
 pnpm start
 ```
 
+## Trabalhar com dados locais
+
+Com Node 22.18 ou superior, abre dois terminais na raiz do site:
+
+```bash
+pnpm dev:api
+pnpm dev --port 3001 --strictPort
+```
+
+Abre o site em [localhost:3001](http://localhost:3001/). Para trabalhar também no painel, abre um terceiro terminal no repositório Oportunidades Admin e executa `pnpm dev --port 3011 --strictPort`.
+
+Os dois projectos usam a API em `localhost:8080` por defeito. Arranca esta API apenas quando estiveres a trabalhar com conteúdo local. Se já estiveres a usar outro serviço nessa porta, define `OPORTUNIDADES_LOCAL_API_PORT` na API e `VITE_API_URL` em ambos os projectos. Caso uses `API_INTERNAL_URL` para SSR, aponta essa variável para a mesma API local.
+
+A primeira visita abre com a conta de Amélia Mucavele. Para testar a entrada após terminar sessão, usa `amelia@example.test` e `Oportunidades2026!`. O código de recuperação e de confirmação é `123456`. As alterações ficam na memória durante a sessão da API e o conteúdo inicial volta ao reiniciar. A API local serve os fluxos de interface sem enviar emails ou processar pagamentos.
+
 # Building For Production
 
 To build this application for production:

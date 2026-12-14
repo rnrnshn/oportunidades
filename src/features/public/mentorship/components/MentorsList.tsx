@@ -1,18 +1,26 @@
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent, listingSurfaceClass } from '@/components/ui/card'
 import type { Mentor } from '../api'
 import { MentorCard } from './MentorCard'
 import type { ViewMode } from '@/components/layout/ListingLayout'
 
-export function MentorsList({ mentors, viewMode = 'grid' }: { mentors: Mentor[]; viewMode?: ViewMode }) {
+export function MentorsList({
+  mentors,
+  viewMode = 'grid',
+  emptyDescription = 'De momento não existem mentores disponíveis.',
+}: {
+  mentors: Mentor[]
+  viewMode?: ViewMode
+  emptyDescription?: string
+}) {
   if (mentors.length === 0) {
     return (
-      <Card className="border-soft bg-white shadow-none">
+      <Card className={listingSurfaceClass}>
         <CardContent className="p-6">
           <p className="text-lg font-semibold text-navy">
             Nenhum mentor encontrado
           </p>
           <p className="text-sm text-muted">
-            De momento não existem mentores disponíveis.
+            {emptyDescription}
           </p>
         </CardContent>
       </Card>

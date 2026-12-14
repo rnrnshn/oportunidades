@@ -70,7 +70,7 @@ const sections: LegalSection[] = [
     title: 'Os teus direitos',
     body: (
       <p>
-        Podes consultar e corrigir o teu nome na <a href={DASHBOARD_ACCOUNT_URL} className="font-semibold text-brand hover:underline">página da tua conta</a>, desactivar a conta a qualquer momento e pedir-nos o acesso, a correcção ou a eliminação dos teus dados através de {email}. No teu <Link to="/vagas-para-ti" className="font-semibold text-brand hover:underline">perfil</Link> podes retirar o consentimento para as recomendações, retirar a autorização para empresas parceiras ou apagar o perfil e as recomendações.
+        Podes consultar e corrigir o teu nome na <a href={DASHBOARD_ACCOUNT_URL} className="font-semibold text-brand hover:underline">página da tua conta</a>, desactivar a conta a qualquer momento e pedir-nos o acesso, a correcção ou a eliminação dos teus dados através de {email}. No teu <Link to="/oportunidades-para-ti" className="font-semibold text-brand hover:underline">perfil</Link> podes retirar o consentimento para as recomendações, retirar a autorização para empresas parceiras ou apagar o perfil e as recomendações.
       </p>
     ),
   },

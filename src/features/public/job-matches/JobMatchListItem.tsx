@@ -1,6 +1,7 @@
 import { CalendarDays, ChevronRight, MapPin } from 'lucide-react'
-import { useState, type Ref } from 'react'
+import type { Ref } from 'react'
 
+import { CompanyLogo } from '@/features/public/opportunities/components/CompanyLogo'
 import { cn } from '@/lib/utils'
 import type { JobMatch } from '@/features/public/job-matches/match'
 
@@ -14,18 +15,6 @@ interface JobMatchListItemProps {
 
 const DEADLINE_FORMAT = new Intl.DateTimeFormat('pt-MZ', { dateStyle: 'long', timeZone: 'UTC' })
 const COMPACT_DEADLINE_FORMAT = new Intl.DateTimeFormat('pt-MZ', { day: 'numeric', month: 'short', timeZone: 'UTC' })
-const COMPANY_LOGOS: ReadonlyMap<string, string> = new Map([
-  ['bci', 'bci.svg'],
-  ['cervejas de moçambique', 'cdm.svg'],
-  ['millennium bim', 'millennium-bim-wordmark.svg'],
-  ['movitel', 'movitel.svg'],
-  ['paytek', 'paytek.png'],
-  ['prodata', 'prodata.svg'],
-  ['standard bank', 'standard-wordmark.svg'],
-  ['ux', 'ux.png'],
-  ['vodacom moçambique', 'vodacom.svg'],
-])
-
 export function JobMatchListItem({ match, active, panelId, buttonRef, onOpen }: JobMatchListItemProps) {
   const { job } = match
 
@@ -41,7 +30,7 @@ export function JobMatchListItem({ match, active, panelId, buttonRef, onOpen }: 
         active ? 'bg-[#edf4ff] text-brand-blue' : 'bg-white text-navy hover:bg-neutral-50',
       )}
     >
-      <CompanyMark name={job.entity_name} src={job.provider_logo_url} />
+      <CompanyLogo name={job.entity_name} src={job.provider_logo_url} />
       <span className="min-w-0">
         <span className="block wrap-anywhere text-base font-semibold leading-tight">{job.title}</span>
         <span className="mt-1 block wrap-anywhere text-sm text-[#525252]">{job.entity_name}</span>
@@ -72,24 +61,6 @@ export function JobMatchMetadata({ job, compact = false }: { job: JobMatch['job'
           ? <span>Até <time dateTime={deadlineDay}>{formatter.format(deadline)}</time></span>
           : <span>{compact ? 'Prazo a confirmar' : 'Prazo a confirmar no anúncio'}</span>}
       </span>
-    </span>
-  )
-}
-
-function CompanyMark({ name, src }: { name: string; src?: string }) {
-  const [failed, setFailed] = useState<string[]>([])
-  const supplied = src?.trim()
-  const localAsset = COMPANY_LOGOS.get(name.trim().replace(/\s+/g, ' ').toLowerCase())
-  const local = localAsset && `/recommendations/companies/${localAsset}`
-  const candidates = [supplied && /^(https?:\/\/|\/(?!\/))/i.test(supplied) ? supplied : undefined, local]
-  const image = candidates.find((candidate) => candidate && !failed.includes(candidate))
-  const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part.slice(0, 1)).join('').toUpperCase()
-
-  return (
-    <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--surface-border)] bg-white text-sm font-semibold text-navy">
-      {image
-        ? <img src={image} alt="" width={44} height={44} loading="lazy" referrerPolicy="no-referrer" className={cn('size-full object-contain p-1', localAsset === 'standard-wordmark.svg' && image === local && 'invert')} onError={() => setFailed((previous) => [...previous, image])} />
-        : initials}
     </span>
   )
 }

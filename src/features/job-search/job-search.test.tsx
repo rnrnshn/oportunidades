@@ -83,7 +83,7 @@ afterEach(() => {
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
 })
 
-describe('/vagas-para-ti steps', () => {
+describe('/oportunidades-para-ti steps', () => {
   it('asks a visitor to create an account first', () => {
     state.user = null
     mockApi(profile())
@@ -163,16 +163,43 @@ describe('/vagas-para-ti steps', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Guardar e ver vagas' })).toHaveProperty('disabled', false))
   })
 
+  it('keeps manual edits when an existing account imports a CV', async () => {
+    const current = profile({ ready: false, missing: ['skills'], skills: [], last_matched_at: null })
+    const fetchMock = mockApi(current, (url) => {
+      if (url.endsWith('/profile/cv/parse')) {
+        return Response.json({ data: { ...profile(), course: 'Engenharia' } })
+      }
+    })
+    renderPage()
+    const course = await screen.findByLabelText<HTMLInputElement>('Curso', { exact: true })
+    fireEvent.change(course, { target: { value: 'Gestão' } })
+    fireEvent.change(screen.getByLabelText('CV em PDF para preencher o perfil'), {
+      target: { files: [new File(['%PDF-1.4'], 'cv.pdf', { type: 'application/pdf' })] },
+    })
+    await screen.findByText('Revê os dados preenchidos a partir do CV.')
+    expect(course.value).toBe('Gestão')
+    expect(screen.getByRole('button', { name: 'Guardar e ver vagas' })).toHaveProperty('disabled', false)
+    expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/matches/refresh'))).toBe(false)
+  })
+
   it('starts the first search on its own and shows vacancies and companies', async () => {
     let resolveSearch: (value: Response) => void = () => {}
+    let resolveMatches: (value: Response) => void = () => {}
+    let hasRanked = false
     mockApi(profile({ last_matched_at: null, searches_left: 3 }), (url, init) => {
       if (url.endsWith('/matches/refresh') && init?.method === 'POST') return new Promise<Response>((resolve) => { resolveSearch = resolve })
+      if (hasRanked && url.includes('/v1/account/matches?')) return new Promise<Response>((resolve) => { resolveMatches = resolve })
       return undefined
     })
     renderPage()
     expect(await screen.findByText(/Pode demorar até um minuto/)).toBeTruthy()
-    resolveSearch(new Response(JSON.stringify({ data: { ranked: 2, pending: 0, companies: 1 } }), { status: 200 }))
-    expect(await screen.findByRole('heading', { name: 'Ana, encontrámos 2 vagas e 1 empresa que combinam com o teu perfil' })).toBeTruthy()
+    expect(screen.queryByText('Analista Financeiro')).toBeNull()
+    hasRanked = true
+    resolveSearch(Response.json({ data: { ranked: 2, pending: 0, companies: 1 } }))
+    expect(await screen.findByText('A carregar as recomendações')).toBeTruthy()
+    expect(screen.queryByText('Analista Financeiro')).toBeNull()
+    resolveMatches(Response.json(MATCHES))
+    expect(await screen.findByText('Encontrámos 2 vagas e 1 empresa para o teu perfil.')).toBeTruthy()
     expect(screen.getByText('Verificada · parceiro')).toBeTruthy()
     expect(screen.getByText('Agência de recrutamento')).toBeTruthy()
   })
@@ -191,8 +218,8 @@ describe('/vagas-para-ti steps', () => {
     const fetchMock = mockApi(profile({ match_pending: true, searches_left: 0, next_search_at: '2026-12-06T22:00:00Z' }))
     renderPage()
     expect(await screen.findByText(/O teu perfil mudou/)).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: 'Procurar de novo' })[0]).toHaveProperty('disabled', true)
-    expect(screen.getByText(/Nova pesquisa/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Nova pesquisa' })).toHaveProperty('disabled', true)
+    expect(screen.getByText(/Disponível novamente/)).toBeTruthy()
     expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/matches/refresh'))).toBe(false)
   })
 
@@ -206,9 +233,9 @@ describe('/vagas-para-ti steps', () => {
     }
     mockApi(profile(), (url) => (url.includes('/v1/account/matches?') ? new Response(JSON.stringify(closeOnly), { status: 200 }) : undefined))
     renderPage()
-    expect(await screen.findByRole('heading', { name: 'Ainda não encontrámos vagas que combinem bem com o teu perfil' })).toBeTruthy()
+    expect(await screen.findByText('Encontrámos algumas opções que correspondem em parte ao teu perfil.')).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Também podem interessar-te' })).toBeTruthy()
-    expect(screen.getByText(/Encaixe parcial/)).toBeTruthy()
+    expect(screen.getByText(/Vê em cada cartão o que combina com o teu perfil/)).toBeTruthy()
     expect(screen.getByText('Pede Python, que não tens, mas a área é a tua.')).toBeTruthy()
     expect(screen.getByText('Fundação Exemplo')).toBeTruthy()
     expect(screen.queryByText('O teu perfil está completo.')).toBeNull()
@@ -217,7 +244,7 @@ describe('/vagas-para-ti steps', () => {
   it('says plainly when nothing matched, without blaming a complete profile', async () => {
     mockApi(profile(), (url) => (url.includes('/v1/account/matches?') ? new Response(JSON.stringify(EMPTY_MATCHES), { status: 200 }) : undefined))
     renderPage()
-    expect(await screen.findByRole('heading', { name: 'Ainda não encontrámos vagas para o teu perfil' })).toBeTruthy()
+    expect(await screen.findByText('Ainda não encontrámos vagas nem empresas para o teu perfil.')).toBeTruthy()
     expect(await screen.findByText('O teu perfil está completo.')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Completar o perfil' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Editar perfil' }))

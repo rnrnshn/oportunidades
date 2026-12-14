@@ -23,9 +23,9 @@ export async function getJobMatchCatalogue(onProgress?: (progress: CatalogueProg
     }))
     const jobs = details.flatMap((detail) => detail.status === 'fulfilled' ? [detail.value] : [])
     if (listings.length && !jobs.length) throw new Error('Não foi possível consultar os detalhes das vagas.')
-    return { jobs, demo: false }
+    return jobs
   } catch (error) {
     if (!import.meta.env.DEV) throw error
-    return { jobs: mockOpportunityDetails, demo: true }
+    return mockOpportunityDetails
   }
 }

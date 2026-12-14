@@ -4,7 +4,6 @@ export const JOB_MATCH_RESULTS_KEY = ['opportunities', 'cv-results'] as const
 
 export interface JobMatchResultsData {
   matches: readonly JobMatch[]
-  demo: boolean
 }
 
 export interface JobMatchResultsSnapshot extends JobMatchResultsData {

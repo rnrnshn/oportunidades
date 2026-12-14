@@ -143,7 +143,7 @@ function getSupportedReasons(candidate: ReturnType<typeof cvSignals>, advert: Ma
     accepted.add(skill)
     reasons.push({
       evidence: label,
-      reason: `O teu CV refere «${label}» e a vaga destaca «${advertExcerpt(need.part, need.label)}».`,
+      reason: `O teu CV menciona «${label}». No anúncio, a vaga inclui «${advertExcerpt(need.part, need.label)}».`,
       score: (exact ? 8 : 6) + need.part.weight,
     })
   }
@@ -156,7 +156,7 @@ function getSupportedReasons(candidate: ReturnType<typeof cvSignals>, advert: Ma
     accepted.add(related)
     reasons.push({
       evidence: label,
-      reason: `O teu CV refere «${label}», que pode ser relevante para «${advertExcerpt(need.part, need.label)}».`,
+      reason: `A experiência descrita no CV em «${label}» pode ajudar nesta parte da vaga: «${advertExcerpt(need.part, need.label)}».`,
       score: 4 + need.part.weight,
     })
   }
@@ -172,7 +172,7 @@ function fallbackReason(parts: AdvertPart[], candidateWords: Set<string>): Suppo
     const evidence = terms.slice(0, 2).join(' e ')
     return {
       evidence,
-      reason: `O teu CV menciona «${evidence}», informação relevante para «${advertExcerpt(part, evidence)}» no anúncio.`,
+      reason: `O CV e o anúncio mencionam «${evidence}». No anúncio: «${advertExcerpt(part, evidence)}».`,
       score: Math.min(terms.length, 3) + part.weight,
     }
   }

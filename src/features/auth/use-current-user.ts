@@ -14,12 +14,19 @@ export function useCurrentUser() {
   const [isLocalDemo, setIsLocalDemo] = useState(false)
 
   useEffect(() => {
-    setIsLocalDemo(['localhost', '127.0.0.1'].includes(window.location.hostname))
+    setIsLocalDemo(import.meta.env.DEV && ['localhost', '127.0.0.1'].includes(window.location.hostname))
   }, [])
 
   return useQuery({
     queryKey: ['auth', 'current-user', isLocalDemo ? 'demo' : 'live'],
-    queryFn: isLocalDemo ? async () => DEMO_USER : fetchCurrentUser,
+    queryFn: async () => {
+      try {
+        return await fetchCurrentUser()
+      } catch (error) {
+        if (isLocalDemo && error instanceof TypeError) return DEMO_USER
+        throw error
+      }
+    },
     retry: false,
   })
 }

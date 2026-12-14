@@ -12,7 +12,6 @@ import { cn } from '@/lib/utils'
 
 interface JobMatchResultsProps {
   matches: readonly JobMatch[]
-  demo: boolean
 }
 
 type View = 'list' | 'details' | 'message'
@@ -21,7 +20,7 @@ type FocusTarget = 'row' | 'details' | 'prepare' | 'message'
 const FOCUS_CLASS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue'
 const NAV_LINK = `inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-brand-blue underline-offset-4 hover:underline ${FOCUS_CLASS}`
 
-export function JobMatchResults({ matches, demo }: JobMatchResultsProps) {
+export function JobMatchResults({ matches }: JobMatchResultsProps) {
   const rankedMatches = matches.slice(0, 6)
   const [activeId, setActiveId] = useState(rankedMatches[0]?.job.id)
   const [view, setView] = useState<View>('list')
@@ -91,7 +90,6 @@ export function JobMatchResults({ matches, demo }: JobMatchResultsProps) {
             </h1>
             <div className={cn('mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[#525252]', !isList && 'max-lg:hidden')}>
               <p>{rankedMatches.length} {rankedMatches.length === 1 ? 'vaga encontrada' : 'vagas encontradas'}</p>
-              {demo && <span className="rounded-md bg-neutral-100 px-2 py-1 font-medium">Vagas de exemplo</span>}
             </div>
           </header>
 

@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 const STEPS = [
-  { title: 'Usa o teu CV', text: 'Anexa um ficheiro ou usa o CV guardado na tua conta.', iconPosition: 'left-0' },
+  { title: 'Completa o teu perfil', text: 'Entra na tua conta e anexa o CV ou descreve a tua experiência.', iconPosition: 'left-0' },
   { title: 'Encontramos vagas compatíveis', text: 'Comparamos a tua experiência com os requisitos das vagas activas.', iconPosition: '-left-full' },
   { title: 'Vê as recomendações', text: 'Descobre por que cada vaga combina contigo e onde te podes candidatar.', iconPosition: '-left-[200%]' },
 ] as const

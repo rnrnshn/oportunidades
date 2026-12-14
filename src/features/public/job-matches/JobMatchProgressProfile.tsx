@@ -1,5 +1,6 @@
-import { Building2, ChevronDown, type LucideIcon } from 'lucide-react'
+import { ChevronDown, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { CompanyLogo } from '@/features/public/opportunities/components/CompanyLogo'
 import { cn } from '@/lib/utils'
 
 const ACTION_FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue focus-visible:ring-0'
@@ -66,13 +67,9 @@ export function ProfileHighlights({ highlights }: { highlights: readonly string[
 }
 
 export function CompanyLabel({ company, logo }: { company: string; logo?: string }) {
-  const [failedLogo, setFailedLogo] = useState<string>()
-
   return (
     <p className="mt-1 flex items-center gap-2 wrap-anywhere text-sm text-[#525252]">
-      {logo && failedLogo !== logo ? (
-        <img src={logo} alt="" width={20} height={20} className="size-5 shrink-0 rounded-sm object-contain" onError={() => setFailedLogo(logo)} />
-      ) : <Building2 aria-hidden="true" className="size-5 shrink-0 text-brand-blue" />}
+      <CompanyLogo name={company} src={logo} className="size-6 rounded-sm [&>img]:p-0.5" />
       <span>Última consultada: {company}</span>
     </p>
   )

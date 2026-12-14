@@ -1,20 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import SiteFooter from '@/components/SiteFooter'
-import { JobMatches } from '@/features/public/job-matches/JobMatches'
+
+import { JobSearchPage } from '@/features/job-search/job-search-page'
 
 export const Route = createFileRoute('/oportunidades-para-ti')({
-  component: JobMatchesPage,
-  head: () => ({ meta: [
-    { title: 'Oportunidades para ti | Oportunidades' },
-    { name: 'description', content: 'Encontra vagas de emprego com base na tua experiência e nas tuas preferências.' },
-  ] }),
+  component: JobSearchPage,
+  head: () => ({
+    meta: [
+      { title: 'Oportunidades para ti | Oportunidades' },
+      { name: 'description', content: 'Usa o teu CV ou preenche o teu perfil para encontrares vagas e empresas que combinam com a tua experiência.' },
+    ],
+  }),
 })
-
-function JobMatchesPage() {
-  return (
-    <>
-      <JobMatches />
-      <SiteFooter />
-    </>
-  )
-}

@@ -15,7 +15,8 @@ const JOB_PORTALS = [
 
 export function JobSearchSources() {
   return (
-    <section aria-label="Portais de emprego" className="mx-auto mt-6 max-w-5xl text-center sm:mt-8">
+    <section aria-labelledby="job-portals-title" className="mx-auto mt-6 max-w-5xl text-center sm:mt-8">
+      <h2 id="job-portals-title" className="mb-2 text-sm text-[#525252]">A pesquisa por CV usa apenas as vagas da Oportunidades.</h2>
       <LogoTicker>
         {JOB_PORTALS.map(({ name, src, className }) => (
           <li key={name} className="grid h-12 w-20 shrink-0 place-items-center">

@@ -5,6 +5,7 @@ import type { Ref } from 'react'
 import { Button } from '@/components/ui/button'
 import { JobMatchMetadata } from '@/features/public/job-matches/JobMatchListItem'
 import type { JobMatch } from '@/features/public/job-matches/match'
+import { CompanyLogo } from '@/features/public/opportunities/components/CompanyLogo'
 import { cn } from '@/lib/utils'
 
 interface JobMatchDetailsProps {
@@ -34,7 +35,10 @@ export function JobMatchDetails({ match, headingId, prepareRef, onBack, onPrepar
         <h2 id={headingId} tabIndex={-1} className="scroll-mt-24 wrap-anywhere text-2xl font-bold tracking-tight text-navy outline-none">
           {job.title}
         </h2>
-        <p className="mt-1 wrap-anywhere font-medium text-[#525252]">{job.entity_name}</p>
+        <p className="mt-2 flex items-center gap-2 font-medium text-[#525252]">
+          <CompanyLogo name={job.entity_name} src={job.provider_logo_url} className="size-8" />
+          <span className="min-w-0 wrap-anywhere">{job.entity_name}</span>
+        </p>
         <div className="mt-3">
           <JobMatchMetadata job={job} />
         </div>

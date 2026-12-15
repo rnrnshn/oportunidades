@@ -23,7 +23,7 @@ export function NewsletterSignup() {
           <img src="/newsletter-envelope-3d.png" alt="" width={96} height={96} loading="lazy" className="size-16 shrink-0 object-contain sm:size-24" />
           <div>
             <h2 id={id} className="text-xl font-bold leading-tight text-navy sm:text-2xl">Newsletter da Oportunidades</h2>
-            <p className="mt-2 text-sm leading-5 text-[#525252]">Recebe novidades sobre empregos, estágios e bolsas.</p>
+            <p className="mt-2 text-sm leading-5 text-[#525252]">Recebe novidades por email sobre empregos, estágios e bolsas.</p>
           </div>
         </div>
 
@@ -49,8 +49,8 @@ export function NewsletterSignup() {
                 {isPending ? 'A inscrever…' : 'Inscrever-me'}
               </Button>
               {isError && <p role="alert" className="text-sm text-[#b42318] sm:col-span-3">Não foi possível registar a inscrição. Tenta novamente.</p>}
-              <Link to="/privacidade" className="inline-flex min-h-11 w-fit items-center text-xs sm:col-span-3 text-[#525252] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand">
-                Política de privacidade
+              <Link to="/privacidade" hash="pedidos-de-privacidade" className="inline-flex min-h-11 w-fit items-center text-xs sm:col-span-3 text-[#525252] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand">
+                Privacidade e cancelamento da inscrição
               </Link>
             </form>
           )}

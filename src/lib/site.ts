@@ -1,4 +1,6 @@
 export const CONTACT_EMAIL = 'geral@oportunidades.social'
+export const LEGAL_OPERATOR_NAME = import.meta.env.VITE_LEGAL_OPERATOR_NAME?.trim()
+export const LEGAL_OPERATOR_ADDRESS = import.meta.env.VITE_LEGAL_OPERATOR_ADDRESS?.trim()
 
 // Links without an href are hidden, so the social section only appears once real profiles exist.
 export const SOCIAL_LINKS: Array<{ label: 'Facebook' | 'LinkedIn' | 'Instagram' | 'X' | 'YouTube'; href: string }> = [

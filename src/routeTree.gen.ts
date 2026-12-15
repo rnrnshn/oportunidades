@@ -25,6 +25,7 @@ import { Route as GuardadosRouteImport } from './routes/guardados'
 import { Route as EstagiosRouteImport } from './routes/estagios'
 import { Route as EmpregosRouteImport } from './routes/empregos'
 import { Route as CursosRouteImport } from './routes/cursos'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as BolsasRouteImport } from './routes/bolsas'
 import { Route as ArtigosRouteImport } from './routes/artigos'
 import { Route as AccountRouteImport } from './routes/account'
@@ -126,6 +127,11 @@ const EmpregosRoute = EmpregosRouteImport.update({
 const CursosRoute = CursosRouteImport.update({
   id: '/cursos',
   path: '/cursos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BolsasRoute = BolsasRouteImport.update({
@@ -245,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRoute
   '/artigos': typeof ArtigosRouteWithChildren
   '/bolsas': typeof BolsasRouteWithChildren
+  '/cookies': typeof CookiesRoute
   '/cursos': typeof CursosRouteWithChildren
   '/empregos': typeof EmpregosRoute
   '/estagios': typeof EstagiosRoute
@@ -283,6 +290,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/cookies': typeof CookiesRoute
   '/empregos': typeof EmpregosRoute
   '/estagios': typeof EstagiosRoute
   '/guardados': typeof GuardadosRoute
@@ -321,6 +329,7 @@ export interface FileRoutesById {
   '/account': typeof AccountRoute
   '/artigos': typeof ArtigosRouteWithChildren
   '/bolsas': typeof BolsasRouteWithChildren
+  '/cookies': typeof CookiesRoute
   '/cursos': typeof CursosRouteWithChildren
   '/empregos': typeof EmpregosRoute
   '/estagios': typeof EstagiosRoute
@@ -363,6 +372,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/artigos'
     | '/bolsas'
+    | '/cookies'
     | '/cursos'
     | '/empregos'
     | '/estagios'
@@ -401,6 +411,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/cookies'
     | '/empregos'
     | '/estagios'
     | '/guardados'
@@ -438,6 +449,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/artigos'
     | '/bolsas'
+    | '/cookies'
     | '/cursos'
     | '/empregos'
     | '/estagios'
@@ -479,6 +491,7 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   ArtigosRoute: typeof ArtigosRouteWithChildren
   BolsasRoute: typeof BolsasRouteWithChildren
+  CookiesRoute: typeof CookiesRoute
   CursosRoute: typeof CursosRouteWithChildren
   EmpregosRoute: typeof EmpregosRoute
   EstagiosRoute: typeof EstagiosRoute
@@ -614,6 +627,13 @@ declare module '@tanstack/react-router' {
       path: '/cursos'
       fullPath: '/cursos'
       preLoaderRoute: typeof CursosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bolsas': {
@@ -850,6 +870,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRoute,
   ArtigosRoute: ArtigosRouteWithChildren,
   BolsasRoute: BolsasRouteWithChildren,
+  CookiesRoute: CookiesRoute,
   CursosRoute: CursosRouteWithChildren,
   EmpregosRoute: EmpregosRoute,
   EstagiosRoute: EstagiosRoute,

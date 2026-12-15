@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { useId } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 
@@ -5,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { fieldClass, listingFieldsClass } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { legalLinkClass } from '@/features/legal/LegalPage'
 import { mentorErrorMessage, type Mentor } from '@/features/public/mentorship/api'
 import type { useMentorRequest } from '@/features/public/mentorship/hooks/use-mentor-request'
 
@@ -64,6 +66,7 @@ export function MentorRequestContent({
       <Field label="Sobre o que queres conversar?" htmlFor={`${id}-message`}>
         <Textarea id={`${id}-message`} required rows={4} value={request.message} onChange={(event) => request.setMessage(event.target.value)} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" />
       </Field>
+      <p className="text-sm leading-6 text-[#525252]">Usamos os dados deste pedido para organizar a sessão com o mentor. <Link to="/privacidade" target="_blank" rel="noopener" className={legalLinkClass}>Política de Privacidade</Link>.</p>
       {request.error && <p role="alert" className="text-sm text-[#b42318]">{mentorErrorMessage(request.error)}</p>}
       <Button type="submit" disabled={request.isPending || !request.message.trim()} className="w-full sm:w-auto">
         {request.isPending ? 'A enviar…' : 'Enviar pedido'}

@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router'
 import Header from '../components/Header'
 import { Button } from '@/components/ui/button'
+import { CookieNotice } from '@/features/legal/CookieNotice'
 
 import appCss from '../styles.css?url'
 
@@ -81,19 +82,6 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         rel: 'stylesheet',
         href: appCss,
       },
-      {
-        rel: 'preconnect',
-        href: 'https://fonts.googleapis.com',
-      },
-      {
-        rel: 'preconnect',
-        href: 'https://fonts.gstatic.com',
-        crossOrigin: 'anonymous',
-      },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
-      },
     ],
   }),
 
@@ -121,6 +109,7 @@ function BodyLayout({ children }: { children: React.ReactNode }) {
     <>
       <a href="#main-content" className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-brand px-4 py-3 font-semibold text-white focus:translate-y-0">Saltar para o conteúdo principal</a>
       <Header />
+      <CookieNotice />
       <div id="main-content" tabIndex={-1}>{children}</div>
     </>
   )

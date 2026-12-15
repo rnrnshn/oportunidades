@@ -113,15 +113,14 @@ export function SignupCard({ onSwitchMode, onClose }: SignupCardProps) {
             {...form.register('password')}
           />
         </Field>
-        <label className="flex items-center gap-2 text-sm text-muted">
-          <input type="checkbox" aria-invalid={Boolean(form.formState.errors.terms)} aria-describedby={form.formState.errors.terms ? 'signup-terms-error' : undefined} {...form.register('terms')} className="size-5 shrink-0 rounded border border-[#767676] accent-[var(--field-focus)] focus-visible:ring-2 focus-visible:ring-[var(--field-focus)] focus-visible:ring-offset-2" />
-          <span>
-            Li e aceito os{' '}
-            <a href="/termos" target="_blank" rel="noopener" className="font-semibold text-brand hover:underline">termos de utilização</a>
-            {' '}e a{' '}
-            <a href="/privacidade" target="_blank" rel="noopener" className="font-semibold text-brand hover:underline">política de privacidade</a>
-          </span>
-        </label>
+        <div className="flex items-center gap-2 text-sm text-muted">
+          <input id="signup-terms" type="checkbox" aria-invalid={Boolean(form.formState.errors.terms)} aria-describedby={form.formState.errors.terms ? 'signup-terms-error' : undefined} {...form.register('terms')} className="size-5 shrink-0 rounded border border-[#767676] accent-[var(--field-focus)] focus-visible:ring-2 focus-visible:ring-[var(--field-focus)] focus-visible:ring-offset-2" />
+          <label htmlFor="signup-terms" className="flex min-h-11 cursor-pointer items-center">Aceito os termos de utilização.</label>
+        </div>
+        <p className="text-sm text-muted">
+          Consulta os <a href="/termos" target="_blank" rel="noopener" className="font-semibold text-brand underline">termos de utilização</a>
+          {' '}e a <a href="/privacidade" target="_blank" rel="noopener" className="font-semibold text-brand underline">política de privacidade</a>.
+        </p>
         {form.formState.errors.terms ? (
           <p id="signup-terms-error" className="text-xs text-danger">{form.formState.errors.terms.message}</p>
         ) : null}

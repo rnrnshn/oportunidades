@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { useEffect, useId, useRef } from 'react'
 import { CalendarDays, CheckCircle2, Users, X } from 'lucide-react'
 
@@ -6,6 +7,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Field } from '@/components/ui/field'
 import { Input, listingFieldsClass } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { legalLinkClass } from '@/features/legal/LegalPage'
 import type { GroupSession } from '@/features/public/mentorship/group-sessions'
 import { useMentorshipIntake } from '@/features/public/mentorship/hooks/use-mentorship-intake'
 
@@ -78,6 +80,7 @@ export function MentorshipIntakeDialog({ intake, onClose }: { intake: Mentorship
                   </Field>
                 </>
               )}
+              <p className="text-sm leading-6 text-[#525252]">{session ? 'Usamos os teus dados para gerir a inscrição.' : 'Usamos os teus dados para avaliar a candidatura e entrar em contacto.'} <Link to="/privacidade" target="_blank" rel="noopener" className={legalLinkClass}>Política de Privacidade</Link>.</p>
               {mutation.isError && <p role="alert" className="text-sm text-[#b42318]">Não foi possível enviar o pedido. Tenta novamente.</p>}
               <Button type="submit" disabled={mutation.isPending} className={`w-full sm:w-auto ${FIELD_FOCUS}`}>
                 {mutation.isPending ? 'A enviar…' : session ? 'Enviar pedido' : 'Enviar candidatura'}

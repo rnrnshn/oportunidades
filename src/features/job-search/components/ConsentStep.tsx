@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { useRef, useState, type DragEvent } from 'react'
 import { FileText, PenLine } from 'lucide-react'
 
@@ -5,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { validateProfileCv, useGiveConsent, useGivePartnerConsent, useParseCV, type Profile, type ProfileFields } from '@/features/job-search/api'
 import { ConditionsDialog, PARTNER_CONSENT_TEXT } from '@/features/job-search/components/Conditions'
+import { legalLinkClass } from '@/features/legal/LegalPage'
 import { ApiError } from '@/lib/api-client'
 import { cn } from '@/lib/utils'
 
@@ -79,7 +81,7 @@ export function ConsentStep({ profile, onStart, onDone }: ConsentStepProps) {
     <section aria-labelledby="consent-step-title" className="space-y-6">
       <div>
         <h2 id="consent-step-title" tabIndex={-1} className="outline-none text-xl font-bold text-navy">Condições</h2>
-        <p className="mt-2 text-sm leading-6 text-[#525252]">Usamos o teu perfil para comparar com as vagas publicadas. O CV é lido uma vez e não fica guardado.</p>
+        <p className="mt-2 text-sm leading-6 text-[#525252]">Usamos o teu perfil para comparar com as vagas publicadas. Se anexares um CV, o serviço de leitura usa-o para preencher um rascunho. Podes preencher o perfil à mão. Consulta a <Link to="/privacidade" target="_blank" rel="noopener" className={legalLinkClass}>Política de Privacidade</Link>.</p>
       </div>
 
       <div className="space-y-4 rounded-xl border border-[var(--surface-border)] p-4 sm:p-5">

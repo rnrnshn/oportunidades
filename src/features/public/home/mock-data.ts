@@ -11,7 +11,7 @@ export const mockCatalogueStats = [
 export const mockHomeScholarships: Scholarship[] = [
   {
     id: 'bolsa-mulheres-em-stem-2027',
-    coverUrl: '/home-v2/asset-08.png',
+    coverUrl: '/home-v2/asset-08.webp',
     title: 'Bolsa Mulheres em STEM 2027',
     provider: 'Fundação Horizonte',
     location: 'Moçambique',
@@ -28,7 +28,7 @@ export const mockHomeScholarships: Scholarship[] = [
   },
   {
     id: 'programa-lideres-africanos',
-    coverUrl: '/home-v2/asset-15.png',
+    coverUrl: '/home-v2/asset-15.webp',
     title: 'Programa Jovens Líderes Africanos',
     provider: 'Instituto Futuro',
     location: 'África Austral',
@@ -147,7 +147,7 @@ export const mockHomeArticles: Article[] = [
     title: 'Como preparar uma candidatura a uma bolsa',
     excerpt: 'Documentos, carta de motivação e prazos.',
     type: 'Guia',
-    cover_image_url: '/home-v2/asset-08.png',
+    cover_image_url: '/home-v2/asset-08.webp',
     author_name: 'Equipa Oportunidades',
   },
   {
@@ -156,7 +156,7 @@ export const mockHomeArticles: Article[] = [
     title: 'Como comparar cursos antes de te inscreveres',
     excerpt: 'Compara interesses, saídas profissionais, custos e modalidades antes de decidir.',
     type: 'Orientação',
-    cover_image_url: '/home-v2/asset-15.png',
+    cover_image_url: '/home-v2/asset-15.webp',
     author_name: 'Equipa Oportunidades',
   },
   {
@@ -165,7 +165,7 @@ export const mockHomeArticles: Article[] = [
     title: 'O teu primeiro CV, mesmo sem experiência',
     excerpt: 'Como incluir trabalhos escolares e voluntariado no primeiro CV.',
     type: 'Carreira',
-    cover_image_url: '/home-v2/asset-19.png',
+    cover_image_url: '/home-v2/asset-19.webp',
     author_name: 'Equipa Oportunidades',
   },
   {
@@ -174,7 +174,7 @@ export const mockHomeArticles: Article[] = [
     title: 'Como te preparar para uma entrevista online',
     excerpt: 'O que testar antes da chamada e que exemplos preparar.',
     type: 'Carreira',
-    cover_image_url: '/home-v2/asset-18.png',
+    cover_image_url: '/home-v2/asset-18.webp',
     author_name: 'Equipa Oportunidades',
   },
 ]

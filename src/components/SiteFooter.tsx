@@ -49,7 +49,7 @@ export default function SiteFooter({ variant = 'default' }: SiteFooterProps) {
   return (
     <>
       <NewsletterSignup />
-      <footer className="bg-[#f5f5f5]">
+      <footer role="contentinfo" className="bg-[#f5f5f5]">
         <div className={`mx-auto w-full max-w-6xl px-5 sm:px-6 xl:px-0 ${isHome ? 'py-12 lg:py-[70px]' : 'py-8 lg:py-10'}`}>
           <div className="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4 md:items-start">
             {footerSections.map((section) => (

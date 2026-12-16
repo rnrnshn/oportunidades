@@ -62,7 +62,7 @@ export function JobSearchPage() {
   }
 
   return (
-    <main id="main-content" className={`text-navy ${showingResults ? 'bg-[var(--search-canvas)]' : 'bg-white'}`}>
+    <main className={`text-navy ${showingResults ? 'bg-[var(--search-canvas)]' : 'bg-white'}`}>
       {!showingResults && !showingLanding && (
         <header className="bg-info">
           <div className={showingProfile

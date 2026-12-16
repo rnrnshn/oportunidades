@@ -7,7 +7,7 @@ export const mockArticleDetails: ArticleDetail[] = [
     title: 'Como preparar uma candidatura a uma bolsa',
     excerpt: 'Organiza os documentos, escreve uma motivação clara e envia tudo dentro do prazo.',
     type: 'Bolsas de estudo',
-    cover_image_url: '/home-v2/asset-08.png',
+    cover_image_url: '/home-v2/asset-08.webp',
     published_at: '2026-11-12',
     author_name: 'Equipa Oportunidades',
     content: `<p>Antes de preencheres o formulário, confirma se cumpres os critérios da bolsa e anota a data-limite.</p>
@@ -25,7 +25,7 @@ export const mockArticleDetails: ArticleDetail[] = [
     title: 'Como comparar cursos antes de te inscreveres',
     excerpt: 'Compara os teus interesses, as saídas profissionais, os custos e a modalidade de estudo.',
     type: 'Estudos',
-    cover_image_url: '/home-v2/asset-15.png',
+    cover_image_url: '/home-v2/asset-15.webp',
     published_at: '2026-11-08',
     author_name: 'Equipa Oportunidades',
     content: `<p>Escolhe dois ou três cursos e compara as disciplinas do primeiro ano, o custo anual e os horários.</p>
@@ -39,7 +39,7 @@ export const mockArticleDetails: ArticleDetail[] = [
     title: 'O teu primeiro CV, mesmo sem experiência',
     excerpt: 'Como incluir trabalhos escolares e voluntariado no primeiro CV.',
     type: 'Carreira',
-    cover_image_url: '/home-v2/asset-19.png',
+    cover_image_url: '/home-v2/asset-19.webp',
     published_at: '2026-11-03',
     author_name: 'Equipa Oportunidades',
     content: `<p>Inclui trabalhos escolares, voluntariado ou actividades comunitárias em que tenhas assumido responsabilidades.</p>
@@ -53,7 +53,7 @@ export const mockArticleDetails: ArticleDetail[] = [
     title: 'Como te preparar para uma entrevista online',
     excerpt: 'O que testar antes da chamada e que exemplos preparar.',
     type: 'Carreira',
-    cover_image_url: '/home-v2/asset-18.png',
+    cover_image_url: '/home-v2/asset-18.webp',
     published_at: '2026-10-28',
     author_name: 'Equipa Oportunidades',
     content: `<p>Abre a ligação da entrevista com antecedência e confirma se precisas de instalar uma aplicação.</p>

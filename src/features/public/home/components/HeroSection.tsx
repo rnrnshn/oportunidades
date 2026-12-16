@@ -95,7 +95,7 @@ export function HeroSection() {
         </div>
 
         <div className="relative w-full max-w-[524px] justify-self-center">
-          <img src="/home-v2/asset-05.png" alt="Dois jovens recém-graduados" width={524} height={350} className="h-auto w-full rounded-2xl object-cover" />
+          <img src="/home-v2/asset-05.webp" alt="Dois jovens recém-graduados" width={524} height={350} fetchPriority="high" className="h-auto w-full rounded-2xl object-cover" />
         </div>
       </div>
     </section>

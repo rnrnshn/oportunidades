@@ -7,7 +7,7 @@ export function ArticleCard({ article }: { article: Article }) {
   return (
     <Card className={`h-full overflow-hidden py-0 ${listingSurfaceClass} ${interactiveCardClass}`}>
       <CardContent className="flex h-full flex-col p-0">
-        <img src={article.cover_image_url || '/graduation.png'} alt="" width="416" height="220" loading="lazy" className={`h-44 w-full shrink-0 object-cover ${cardImageZoomClass}`} />
+        <img src={article.cover_image_url || '/graduation.webp'} alt="" width="416" height="220" loading="lazy" className={`h-44 w-full shrink-0 object-cover ${cardImageZoomClass}`} />
         <div className="flex flex-1 flex-col gap-2.5 p-5">
           <CardTitle className="text-base font-semibold leading-snug text-[#262626]">{article.title}</CardTitle>
           {article.excerpt ? <CardDescription className="line-clamp-3 text-sm leading-6 text-[#525252]">{article.excerpt}</CardDescription> : null}

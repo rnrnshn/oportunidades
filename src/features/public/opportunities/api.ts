@@ -51,8 +51,8 @@ function toOpportunity(item: ApiOpportunity): Opportunity {
   }
 }
 
-async function fetchOpportunities(query: string): Promise<Opportunity[]> {
-  const response = await fetch(`${API_URL}/v1/opportunities?${query}active=true&verified=true&per_page=50`)
+async function fetchOpportunities(query: string, limit = 50): Promise<Opportunity[]> {
+  const response = await fetch(`${API_URL}/v1/opportunities?${query}active=true&verified=true&per_page=${limit}`)
   if (!response.ok) throw new Error('Não foi possível carregar oportunidades.')
   return OpportunitiesResponseSchema.parse(await response.json()).data.map(toOpportunity)
 }
@@ -61,6 +61,6 @@ export function getOpportunities(): Promise<Opportunity[]> {
   return fetchOpportunities('')
 }
 
-export function getOpportunitiesByType(type: string): Promise<Opportunity[]> {
-  return fetchOpportunities(`type=${encodeURIComponent(type)}&`)
+export function getOpportunitiesByType(type: string, limit?: number): Promise<Opportunity[]> {
+  return fetchOpportunities(`type=${encodeURIComponent(type)}&`, limit)
 }

@@ -51,13 +51,13 @@ function opportunity(slug, title, type, entity_name, location, area, description
     application_process: 'Envia o CV e indica o cargo ou programa no assunto da candidatura.',
   }
 }
-const editorialOpportunities = editorialCatalogue.opportunities.map(({ slug, source_published_at, cms }) => ({
+const editorialOpportunities = editorialCatalogue.opportunities.map(({ slug, source_published_at, on_hold, cms }) => ({
   ...baseOpportunity,
   ...cms,
   id: slug,
   slug,
   source_published_at,
-  is_active: Date.parse(cms.deadline) >= Date.now(),
+  is_active: !on_hold && Date.parse(cms.deadline) >= Date.now(),
   is_remote: false,
   coverage: cms.coverage ?? [],
 }))

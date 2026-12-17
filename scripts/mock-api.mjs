@@ -239,6 +239,7 @@ async function handleCollection(request, response, path, query, prefix, records,
       author_id: creator, published_by: creator, created_by: creator, reporter_id: creator, requester_id: creator,
       ...body,
     }
+    if (prefix === '/v1/cms/opportunities') Object.assign(newRecord, { is_active: false, verified: false })
     if (records === sessions || records === reports) newRecord.status = 'pending'
     records.unshift(newRecord)
     return success(response, serialize(newRecord), 201)

@@ -28,6 +28,10 @@ A primeira visita abre com a conta de Amélia Mucavele. Para testar a entrada ap
 
 A API local também disponibiliza as [oportunidades confirmadas em fontes oficiais](scripts/catalogue/opportunities-2026-12-17.json) enquanto as candidaturas estiverem abertas. O objecto `cms` contém os campos para criar um rascunho no painel. A fonte e a data original, quando confirmada, acompanham cada registo para revisão editorial. Quando a fonte indica apenas o dia, `deadline_precision` assinala que a hora de fim de dia serve para fechar a listagem.
 
+Valida os dados e vê quais os registos elegíveis com `node scripts/import-catalogue.mjs scripts/catalogue/opportunities-2026-12-17.json`. Esta pré-visualização funciona sem ligação à API.
+
+Para criar os rascunhos, usa a mesma chamada com `--create-drafts --api-url <origem-da-api>` e disponibiliza `OPORTUNIDADES_CMS_TOKEN` no ambiente. Usa uma credencial de editor com visibilidade sobre os registos a importar. O importador ignora os registos já existentes, expirados ou em espera. O CMS atribui o identificador e conserva os rascunhos inactivos até à revisão. A origem e a data de publicação original continuam no ficheiro editorial para consulta no momento da revisão.
+
 # Building For Production
 
 To build this application for production:

@@ -41,6 +41,7 @@
     },
     {
       "slug": "academia-first-2027",
+      "on_hold": true,
       "editorial_note": "O formulário indicado pelo banco devolveu HTTP 401 numa visita anónima. Confirmar o acesso de candidatos externos antes de publicar.",
       "source_url": "https://pt.linkedin.com/posts/first-capital-bank-mocambique_academia-first-2027-activity-7528076085784342528-QXAk",
       "deadline_precision": "date",

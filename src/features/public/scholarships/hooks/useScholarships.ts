@@ -165,6 +165,7 @@ export function useScholarships() {
     sortBy,
     setSortBy,
     filteredScholarships,
+    hasScholarships: allScholarships.length > 0,
     activeFiltersCount,
     resetFilters,
     updateFilters,

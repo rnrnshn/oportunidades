@@ -15,6 +15,7 @@ export function UniversitiesPage() {
     sortBy,
     setSortBy,
     filteredUniversities,
+    hasUniversities,
     activeFiltersCount,
     resetFilters,
     updateFilters,
@@ -29,7 +30,7 @@ export function UniversitiesPage() {
       icon={<Building2 className="h-4 w-4 text-brand" />}
       category="Universidades"
       title="Universidades"
-      resultsCount={isLoading ? undefined : filteredUniversities.length}
+      resultsCount={isLoading || isError ? undefined : filteredUniversities.length}
       activeFiltersCount={activeFiltersCount}
       resultsLabel="universidades encontradas"
       viewMode={viewMode}
@@ -60,7 +61,7 @@ export function UniversitiesPage() {
       listSlot={isLoading ? <ListingLoading label="universidades" /> : isError ? <ListingError onRetry={() => void refetch()} /> : (
         <UniversitiesList
           filteredUniversities={filteredUniversities}
-          resetFilters={resetFilters}
+          resetFilters={hasUniversities && activeFiltersCount > 0 ? resetFilters : undefined}
           viewMode={viewMode}
         />
       )}

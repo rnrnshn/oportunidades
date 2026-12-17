@@ -14,6 +14,7 @@ export function ScholarshipsPage() {
     sortBy,
     setSortBy,
     filteredScholarships,
+    hasScholarships,
     activeFiltersCount,
     resetFilters,
     updateFilters,
@@ -28,7 +29,7 @@ export function ScholarshipsPage() {
       icon={<Sparkles className="h-4 w-4 text-brand" />}
       category="Bolsas de Estudo"
       title="Bolsas de estudo"
-      resultsCount={isLoading ? undefined : filteredScholarships.length}
+      resultsCount={isLoading || isError ? undefined : filteredScholarships.length}
       activeFiltersCount={activeFiltersCount}
       resultsLabel={filteredScholarships.length === 1 ? 'bolsa encontrada' : 'bolsas encontradas'}
       viewMode={viewMode}
@@ -58,7 +59,7 @@ export function ScholarshipsPage() {
       listSlot={isLoading ? <ListingLoading label="bolsas" /> : isError ? <ListingError onRetry={() => void refetch()} /> : (
         <ScholarshipsList
           filteredScholarships={filteredScholarships}
-          resetFilters={resetFilters}
+          resetFilters={hasScholarships && activeFiltersCount > 0 ? resetFilters : undefined}
           viewMode={viewMode}
         />
       )}

@@ -51,7 +51,7 @@ export function CoursesPage() {
     <ListingLayout
       category="Cursos e Programas"
       title="Cursos e programas"
-      resultsCount={isLoading ? undefined : filtered.length}
+      resultsCount={isLoading || isError ? undefined : filtered.length}
       resultsLabel="cursos encontrados"
       activeFiltersCount={activeCount}
       sortValue={sortBy}
@@ -83,7 +83,7 @@ export function CoursesPage() {
           onReset={resetFilters}
         />
       }
-      listSlot={isLoading ? <ListingLoading label="cursos" /> : isError ? <ListingError onRetry={() => void refetch()} /> : <CoursesList courses={filtered} onReset={resetFilters} />}
+      listSlot={isLoading ? <ListingLoading label="cursos" /> : isError ? <ListingError onRetry={() => void refetch()} /> : <CoursesList courses={filtered} onReset={courses.length > 0 && activeCount > 0 ? resetFilters : undefined} />}
     />
   )
 }

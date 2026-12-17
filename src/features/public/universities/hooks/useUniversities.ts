@@ -61,6 +61,7 @@ export function useUniversities() {
     sortBy,
     setSortBy,
     filteredUniversities,
+    hasUniversities: allUniversities.length > 0,
     activeFiltersCount,
     resetFilters,
     updateFilters,

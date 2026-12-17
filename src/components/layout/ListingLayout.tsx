@@ -113,7 +113,7 @@ export function ListingLayout({
             {filtersOpen && <div className="sticky bottom-0 -mx-5 mt-5 border-t border-[var(--surface-border)] bg-white px-5 py-4 lg:hidden"><button type="button" onClick={closeFilters} className="min-h-12 w-full rounded-xl bg-brand px-4 font-semibold text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand transition-colors duration-150 ease-out">Ver {resultsCount ?? 0} {resultsCount === 1 ? 'resultado' : 'resultados'}</button></div>}
           </aside>
 
-          <section aria-label="Resultados" className="min-w-0 space-y-5 lg:col-start-2 lg:row-start-2">
+          <section data-listing-results aria-label="Resultados" className="min-w-0 space-y-5 lg:col-start-2 lg:row-start-2">
             {recommendationSlot}
             <button
               ref={filterButtonRef}
@@ -128,7 +128,7 @@ export function ListingLayout({
             </button>
             {resultsCount !== undefined && (
               <div className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm font-medium text-[#262626]" aria-live="polite">
+                <p data-listing-summary tabIndex={-1} className="rounded-sm text-sm font-medium text-[#262626] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" aria-live="polite">
                   {resultsCount} {resultsLabel}
                 </p>
                 {sortValue !== undefined && sortOptions && onSortChange && (

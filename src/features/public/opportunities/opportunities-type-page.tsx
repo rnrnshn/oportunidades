@@ -70,7 +70,7 @@ export function OpportunitiesTypePage({ type, category, title, search, onSearchC
         </FilterPanel>
       }
       listSlot={isLoading ? <ListingLoading label="oportunidades" /> : isError ? <ListingError onRetry={() => void refetch()} /> : <>
-        <OpportunitiesList opportunities={items} viewMode={viewMode} onClear={activeFiltersCount ? () => onSearchChange({}) : undefined} />
+        <OpportunitiesList opportunities={items} viewMode={viewMode} onClear={opportunities.length > 0 && activeFiltersCount > 0 ? () => onSearchChange({}) : undefined} emptyTitle={isEmployment ? 'Sem empregos disponíveis' : 'Sem estágios disponíveis'} />
         {totalPages > 1 && (
           <nav aria-label="Páginas de resultados" className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
             {page > 1 && <Link className={paginationLinkClass} to={route} search={{ ...search, pagina: page > 2 ? page - 1 : undefined }}>Anterior</Link>}

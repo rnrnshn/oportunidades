@@ -42,12 +42,17 @@ export function OpportunitiesPage() {
     return 0
   })
 
+  function resetFilters() {
+    setSearch('')
+    setTypeFilter('')
+  }
+
   return (
     <ListingLayout
       icon={<Briefcase className="h-4 w-4 text-brand" />}
       category="Oportunidades"
       title="Oportunidades académicas"
-      resultsCount={isLoading ? undefined : filtered.length}
+      resultsCount={isLoading || isError ? undefined : filtered.length}
       activeFiltersCount={activeFiltersCount}
       resultsLabel="oportunidades encontradas"
       viewMode={viewMode}
@@ -65,14 +70,14 @@ export function OpportunitiesPage() {
         </ListingSearchBar>
       )}
       filterSlot={
-        <FilterPanel divided={false} activeCount={activeFiltersCount} onClear={() => { setSearch(''); setTypeFilter('') }}>
+        <FilterPanel divided={false} activeCount={activeFiltersCount} onClear={resetFilters}>
           <FilterDisclosure title="Tipo de oportunidade" defaultOpen><div className="space-y-2">
             <p className="text-sm font-semibold text-navy">Tipo de oportunidade</p>
             <CustomSelect value={typeFilter} options={typeOptions} onChange={setTypeFilter} ariaLabel="Tipo de oportunidade" className="w-full" />
           </div></FilterDisclosure>
         </FilterPanel>
       }
-      listSlot={isLoading ? <ListingLoading label="oportunidades" /> : isError ? <ListingError onRetry={() => void refetch()} /> : <OpportunitiesList opportunities={filtered} viewMode={viewMode} />}
+      listSlot={isLoading ? <ListingLoading label="oportunidades" /> : isError ? <ListingError onRetry={() => void refetch()} /> : <OpportunitiesList opportunities={filtered} viewMode={viewMode} onClear={opportunities.length > 0 && activeFiltersCount > 0 ? resetFilters : undefined} />}
     />
   )
 }

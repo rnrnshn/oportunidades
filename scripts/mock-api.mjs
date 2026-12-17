@@ -1,6 +1,5 @@
 import { createServer } from 'node:http'
 import { randomUUID } from 'node:crypto'
-import { GROUP_SESSIONS } from '../src/features/public/mentorship/group-sessions.ts'
 import { groupRegistrationSchema, mentorApplicationSchema } from '../src/features/public/mentorship/schemas/intake.ts'
 import { newsletterSubscriptionSchema } from '../src/features/newsletter/schemas/subscription.ts'
 import {
@@ -22,6 +21,20 @@ const uploads = new Map()
 const newsletterSubscriptions = new Map()
 const mentorApplications = new Map()
 const groupRegistrations = new Map()
+const groupSessions = [
+  { id: 'ingles-marketing', title: 'Inglês para Marketing', topic: 'Marketing e comunicação', level: 'Intermédio', days: 5, time: '10:00', capacity: 8 },
+  { id: 'ingles-tecnologia', title: 'Inglês para Tecnologia', topic: 'Produto e programação', level: 'Básico–intermédio', days: 9, time: '18:00', capacity: 10 },
+  { id: 'ingles-entrevistas', title: 'Inglês para Entrevistas', topic: 'Carreira e recrutamento', level: 'Intermédio', days: 12, time: '17:30', capacity: 0 },
+].map(({ days, time, ...session }) => ({ ...session, starts_at: `${dateAt(days)}T${time}:00+02:00` }))
+
+function groupAvailability(sessionId) {
+  const session = groupSessions.find(({ id }) => id === sessionId)
+  if (!session) return undefined
+  const { capacity, ...details } = session
+  const requests = [...groupRegistrations.values()].filter(({ session_id }) => session_id === sessionId)
+  return { ...details, registration_open: Date.parse(session.starts_at) > Date.now(), available_places: Math.max(0, capacity - requests.length) }
+}
+
 const externalAffiliation = {
   id: 'cooperativa-ponte-sul', name: 'Cooperativa Ponte Sul', agency: false, score: 78, status: 'new', computed_at: dateAt(-1),
   reason: 'A equipa trabalha com relatórios de operações e recolha de dados.',
@@ -302,8 +315,12 @@ async function registerMentorshipGroup(request, response) {
   if (!parsed.success) return problem(response, 400, 'INVALID_INPUT', 'Verifica os dados e tenta novamente.')
 
   const { session_id: sessionId, email } = parsed.data
-  if (!GROUP_SESSIONS.some(({ id }) => id === sessionId)) return missing(response)
-  return registerPending(response, groupRegistrations, `${sessionId}:${email}`, parsed.data)
+  const session = groupAvailability(sessionId)
+  if (!session) return missing(response)
+  const key = `${sessionId}:${email}`
+  if (groupRegistrations.has(key)) return success(response, { status: 'pending' })
+  if (!session.registration_open || session.available_places === 0) return problem(response, 409, 'GROUP_UNAVAILABLE', 'As inscrições para esta sessão estão fechadas.')
+  return registerPending(response, groupRegistrations, key, parsed.data)
 }
 
 const server = createServer(async (request, response) => {
@@ -322,6 +339,7 @@ const server = createServer(async (request, response) => {
   try {
     if (path === '/v1/newsletter/subscriptions' && request.method === 'POST') return await subscribeToNewsletter(request, response)
     if (path === '/v1/mentorship/applications' && request.method === 'POST') return await registerMentorApplication(request, response)
+    if (path === '/v1/mentorship/group-sessions' && request.method === 'GET') return success(response, groupSessions.map(({ id }) => groupAvailability(id)))
     if (path === '/v1/mentorship/group-registrations' && request.method === 'POST') return await registerMentorshipGroup(request, response)
     if (path === '/health') return success(response, { status: 'ok' })
     if (path.startsWith('/local-files/') || path.startsWith('/v1/uploads/')) return await handleUpload(request, response, path)

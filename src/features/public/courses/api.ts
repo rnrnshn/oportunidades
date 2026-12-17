@@ -5,7 +5,7 @@ import { getCatalogUniversities, type CatalogUniversity } from '@/features/publi
 import { campusCoverSchema } from '@/features/universities/campus-cover'
 import type { Course, CourseDetail } from './types'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const API_URL = (import.meta.env.SSR && process.env.API_INTERNAL_URL) || import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const CourseSchema = z.object({
   id: z.string(),
@@ -77,4 +77,11 @@ export async function getCourseDetail(slug: string): Promise<CourseDetail> {
   const university = universities.find((entry) => entry.id === item.university_id)
   if (!university) throw notFound({ routeId: rootRouteId })
   return { ...toCourse(item, university), entryRequirements: item.entry_requirements, description: item.description, sourceUrl: item.source_url, campus: campusCoverSchema.parse(university) }
+}
+
+export const coursesListOptions = {
+  queryKey: ['courses', 'list'],
+  queryFn: getCourses,
+  staleTime: 60_000,
+  retry: false,
 }

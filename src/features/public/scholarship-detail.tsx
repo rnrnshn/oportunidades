@@ -1,3 +1,4 @@
+import { isOpportunityOpen } from '@/features/public/opportunities/indexability'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useLoaderData } from '@tanstack/react-router'
 import { CheckCircle2, CircleDollarSign, Clock3, ExternalLink, GraduationCap, Languages, BookOpen } from 'lucide-react'
@@ -20,7 +21,7 @@ export function ScholarshipDetailPage() {
   const deadline = scholarship.deadline ? parseDate(scholarship.deadline, '23:59:59') : null
   const now = Date.now()
   const daysRemaining = deadline ? Math.floor((deadline.getTime() - now) / 86_400_000) : null
-  const isClosed = !scholarship.is_active || (daysRemaining !== null && daysRemaining < 0)
+  const isClosed = !isOpportunityOpen(scholarship)
   const deadlineLabel = deadline?.toLocaleDateString('pt-MZ', { day: 'numeric', month: 'long', year: 'numeric' })
   const location = scholarship.location?.toLowerCase().includes(scholarship.country.toLowerCase())
     ? scholarship.location

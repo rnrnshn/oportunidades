@@ -14,6 +14,7 @@ import { Route as UniversidadesRouteImport } from './routes/universidades'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as StyleguideRouteImport } from './routes/styleguide'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as RecuperarPalavraPasseRouteImport } from './routes/recuperar-palavra-passe'
 import { Route as RecomendacoesRouteImport } from './routes/recomendacoes'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
@@ -26,6 +27,7 @@ import { Route as EstagiosRouteImport } from './routes/estagios'
 import { Route as EmpregosRouteImport } from './routes/empregos'
 import { Route as CursosRouteImport } from './routes/cursos'
 import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as ContactosRouteImport } from './routes/contactos'
 import { Route as BolsasRouteImport } from './routes/bolsas'
 import { Route as ArtigosRouteImport } from './routes/artigos'
 import { Route as AccountRouteImport } from './routes/account'
@@ -72,6 +74,11 @@ const StyleguideRoute = StyleguideRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecuperarPalavraPasseRoute = RecuperarPalavraPasseRouteImport.update({
@@ -132,6 +139,11 @@ const CursosRoute = CursosRouteImport.update({
 const CookiesRoute = CookiesRouteImport.update({
   id: '/cookies',
   path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactosRoute = ContactosRouteImport.update({
+  id: '/contactos',
+  path: '/contactos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BolsasRoute = BolsasRouteImport.update({
@@ -251,6 +263,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRoute
   '/artigos': typeof ArtigosRouteWithChildren
   '/bolsas': typeof BolsasRouteWithChildren
+  '/contactos': typeof ContactosRoute
   '/cookies': typeof CookiesRoute
   '/cursos': typeof CursosRouteWithChildren
   '/empregos': typeof EmpregosRoute
@@ -263,6 +276,7 @@ export interface FileRoutesByFullPath {
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
@@ -290,6 +304,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/contactos': typeof ContactosRoute
   '/cookies': typeof CookiesRoute
   '/empregos': typeof EmpregosRoute
   '/estagios': typeof EstagiosRoute
@@ -299,6 +314,7 @@ export interface FileRoutesByTo {
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
@@ -329,6 +345,7 @@ export interface FileRoutesById {
   '/account': typeof AccountRoute
   '/artigos': typeof ArtigosRouteWithChildren
   '/bolsas': typeof BolsasRouteWithChildren
+  '/contactos': typeof ContactosRoute
   '/cookies': typeof CookiesRoute
   '/cursos': typeof CursosRouteWithChildren
   '/empregos': typeof EmpregosRoute
@@ -341,6 +358,7 @@ export interface FileRoutesById {
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
@@ -372,6 +390,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/artigos'
     | '/bolsas'
+    | '/contactos'
     | '/cookies'
     | '/cursos'
     | '/empregos'
@@ -384,6 +403,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/styleguide'
     | '/termos'
@@ -411,6 +431,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/contactos'
     | '/cookies'
     | '/empregos'
     | '/estagios'
@@ -420,6 +441,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/styleguide'
     | '/termos'
@@ -449,6 +471,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/artigos'
     | '/bolsas'
+    | '/contactos'
     | '/cookies'
     | '/cursos'
     | '/empregos'
@@ -461,6 +484,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/styleguide'
     | '/termos'
@@ -491,6 +515,7 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   ArtigosRoute: typeof ArtigosRouteWithChildren
   BolsasRoute: typeof BolsasRouteWithChildren
+  ContactosRoute: typeof ContactosRoute
   CookiesRoute: typeof CookiesRoute
   CursosRoute: typeof CursosRouteWithChildren
   EmpregosRoute: typeof EmpregosRoute
@@ -503,6 +528,7 @@ export interface RootRouteChildren {
   PrivacidadeRoute: typeof PrivacidadeRoute
   RecomendacoesRoute: typeof RecomendacoesRoute
   RecuperarPalavraPasseRoute: typeof RecuperarPalavraPasseRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StyleguideRoute: typeof StyleguideRoute
   TermosRoute: typeof TermosRoute
@@ -550,6 +576,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/recuperar-palavra-passe': {
@@ -634,6 +667,13 @@ declare module '@tanstack/react-router' {
       path: '/cookies'
       fullPath: '/cookies'
       preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contactos': {
+      id: '/contactos'
+      path: '/contactos'
+      fullPath: '/contactos'
+      preLoaderRoute: typeof ContactosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bolsas': {
@@ -870,6 +910,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRoute,
   ArtigosRoute: ArtigosRouteWithChildren,
   BolsasRoute: BolsasRouteWithChildren,
+  ContactosRoute: ContactosRoute,
   CookiesRoute: CookiesRoute,
   CursosRoute: CursosRouteWithChildren,
   EmpregosRoute: EmpregosRoute,
@@ -882,6 +923,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacidadeRoute: PrivacidadeRoute,
   RecomendacoesRoute: RecomendacoesRoute,
   RecuperarPalavraPasseRoute: RecuperarPalavraPasseRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StyleguideRoute: StyleguideRoute,
   TermosRoute: TermosRoute,

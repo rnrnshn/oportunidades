@@ -11,13 +11,13 @@ import { FilterPanel, filterOptionClass } from '@/components/ui/filter-panel'
 import { ListingError, ListingLoading } from '@/components/ui/listing-state'
 import { SearchableSelect } from '@/components/ui/searchable-select'
 
-import { getCourses } from './courses/api'
+import { coursesListOptions } from './courses/api'
 import { CoursesList } from './courses/components/CoursesList'
 
 const allOption = { value: '', label: 'Todas' }
 
 export function CoursesPage() {
-  const { data: courses = [], isLoading, isError, refetch } = useQuery({ queryKey: ['courses', 'list'], queryFn: getCourses })
+  const { data: courses = [], isLoading, isError, refetch } = useQuery(coursesListOptions)
   const [search, setSearch] = useState('')
   const [universityQuery, setUniversityQuery] = useState('')
   const [university, setUniversity] = useState('')

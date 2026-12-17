@@ -1,3 +1,6 @@
+import { breadcrumbData, seo, summarize } from '@/lib/seo'
+import { isOpportunityOpen } from '@/features/public/opportunities/indexability'
+import { jobPostingData } from '@/features/public/opportunities/job-posting'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 
 import { fetchOpportunityDetail } from '@/features/public/opportunities/api-detail'
@@ -10,5 +13,20 @@ export const Route = createFileRoute('/oportunidades/$slug')({
     return opportunity
   },
   component: OpportunityDetailPage,
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.title ?? 'Oportunidade'} | Oportunidades` }, { name: 'description', content: loaderData?.description ?? 'Consulta os detalhes da oportunidade.' }] }),
+  head: ({ loaderData: item, params }) => {
+    const title = item?.title ?? 'Oportunidade'
+    const path = `/oportunidades/${encodeURIComponent(item?.slug ?? params.slug)}`
+    const parent = item?.type === 'emprego' ? { name: 'Empregos', path: '/empregos' }
+      : item?.type === 'estagio' ? { name: 'Estágios', path: '/estagios' }
+      : { name: 'Oportunidades', path: '/oportunidades' }
+    const job = item && jobPostingData(item)
+    return seo({
+      title,
+      path,
+      description: summarize(item?.description, 'Consulta os detalhes da oportunidade.'),
+      image: item?.hero_image_url,
+      noIndex: Boolean(item && (!item.verified || !isOpportunityOpen(item))),
+      structuredData: [breadcrumbData([parent, { name: title, path }]), ...(job ? [job] : [])],
+    })
+  },
 })

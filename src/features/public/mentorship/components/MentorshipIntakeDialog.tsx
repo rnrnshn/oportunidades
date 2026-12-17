@@ -8,7 +8,7 @@ import { Field } from '@/components/ui/field'
 import { Input, listingFieldsClass } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { legalLinkClass } from '@/features/legal/LegalPage'
-import type { GroupSession } from '@/features/public/mentorship/group-sessions'
+import { formatGroupSchedule, type GroupSession } from '@/features/public/mentorship/group-sessions'
 import { useMentorshipIntake } from '@/features/public/mentorship/hooks/use-mentorship-intake'
 
 const FIELD_FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue'
@@ -56,7 +56,7 @@ export function MentorshipIntakeDialog({ intake, onClose }: { intake: Mentorship
               <div className="mb-5 rounded-xl bg-info p-4">
                 <p className="font-semibold text-navy">{session.title}</p>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#525252]">
-                  <span className="flex items-center gap-1.5"><CalendarDays className="size-4 shrink-0 text-brand" aria-hidden="true" />{session.schedule}</span>
+                  <span className="flex items-center gap-1.5"><CalendarDays className="size-4 shrink-0 text-brand" aria-hidden="true" /><time dateTime={session.starts_at}>{formatGroupSchedule(session)}</time></span>
                   <span className="flex items-center gap-1.5"><Users className="size-4 shrink-0 text-brand" aria-hidden="true" />{session.level}</span>
                 </div>
               </div>

@@ -93,3 +93,10 @@ export function mentorErrorMessage(error: unknown) {
   if (error instanceof ApiError) return error.message
   return 'Não foi possível enviar o pedido. Verifica a ligação e tenta novamente.'
 }
+
+export const mentorsListOptions = {
+  queryKey: ['mentors'],
+  queryFn: getMentors,
+  staleTime: 60_000,
+  retry: false,
+}

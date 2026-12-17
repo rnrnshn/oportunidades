@@ -29,3 +29,10 @@ export async function getArticles(): Promise<Article[]> {
   const body = await response.json()
   return ArticlesResponseSchema.parse(body).data
 }
+
+export const articlesListOptions = {
+  queryKey: ['articles'],
+  queryFn: getArticles,
+  staleTime: 60_000,
+  retry: false,
+}

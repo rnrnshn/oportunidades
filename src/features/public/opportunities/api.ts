@@ -1,8 +1,9 @@
 import { z } from 'zod'
 
+import { isOpportunityOpen } from './indexability'
 import type { Opportunity } from './types'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const API_URL = (import.meta.env.SSR && process.env.API_INTERNAL_URL) || import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const OpportunitySchema = z.object({
   id: z.string(),
@@ -11,7 +12,8 @@ const OpportunitySchema = z.object({
   type: z.string(),
   entity_name: z.string(),
   provider_logo_url: z.string().nullish(),
-  deadline: z.string().optional(),
+  deadline: z.string().nullish(),
+  is_active: z.boolean().optional(),
   country: z.string(),
   location: z.string().optional(),
   is_remote: z.boolean(),
@@ -26,6 +28,7 @@ const OpportunitySchema = z.object({
 
 const OpportunitiesResponseSchema = z.object({
   data: z.array(OpportunitySchema),
+  meta: z.object({ total_pages: z.number().int().nonnegative() }).optional(),
 })
 
 type ApiOpportunity = z.infer<typeof OpportunitySchema>
@@ -38,7 +41,7 @@ function toOpportunity(item: ApiOpportunity): Opportunity {
     type: item.type,
     entityName: item.entity_name,
     providerLogoUrl: item.provider_logo_url ?? undefined,
-    deadline: item.deadline,
+    deadline: item.deadline ?? undefined,
     country: item.country,
     location: item.location,
     isRemote: item.is_remote,
@@ -51,16 +54,47 @@ function toOpportunity(item: ApiOpportunity): Opportunity {
   }
 }
 
-async function fetchOpportunities(query: string, limit = 50): Promise<Opportunity[]> {
-  const response = await fetch(`${API_URL}/v1/opportunities?${query}active=true&verified=true&per_page=${limit}`)
+async function fetchOpportunityPage(query: string, limit = 50, page = 1) {
+  const response = await fetch(`${API_URL}/v1/opportunities?${query}active=true&verified=true&per_page=${limit}&page=${page}`, { signal: AbortSignal.timeout(5000) })
   if (!response.ok) throw new Error('Não foi possível carregar oportunidades.')
-  return OpportunitiesResponseSchema.parse(await response.json()).data.map(toOpportunity)
+  const result = OpportunitiesResponseSchema.parse(await response.json())
+  return { items: result.data.filter((item) => isOpportunityOpen(item)).map(toOpportunity), pages: result.meta?.total_pages ?? 1 }
 }
 
-export function getOpportunities(): Promise<Opportunity[]> {
-  return fetchOpportunities('')
+export async function getOpportunities(): Promise<Opportunity[]> {
+  return (await fetchOpportunityPage('')).items
 }
 
-export function getOpportunitiesByType(type: string, limit?: number): Promise<Opportunity[]> {
-  return fetchOpportunities(`type=${encodeURIComponent(type)}&`, limit)
+export async function getOpportunitiesByType(type: string, limit?: number): Promise<Opportunity[]> {
+  return (await fetchOpportunityPage(`type=${encodeURIComponent(type)}&`, limit)).items
+}
+
+export const opportunitiesListOptions = {
+  queryKey: ['opportunities'],
+  queryFn: getOpportunities,
+  staleTime: 60_000,
+  retry: false,
+}
+
+
+async function getWorkCatalogue(type: string) {
+  const query = `type=${encodeURIComponent(type)}&`
+  const { items, pages } = await fetchOpportunityPage(query, 100)
+  for (let page = 2; page <= pages; page += 4) {
+    const batch = Array.from({ length: Math.min(4, pages - page + 1) }, (_, index) => (
+      fetchOpportunityPage(query, 100, page + index)
+    ))
+    const results = await Promise.all(batch)
+    for (const result of results) items.push(...result.items)
+  }
+  return [...new Map(items.map((item) => [item.id, item])).values()]
+}
+
+export function workCatalogueOptions(type: string) {
+  return {
+    queryKey: ['opportunities', 'work-catalogue', type],
+    queryFn: () => getWorkCatalogue(type),
+    staleTime: 60_000,
+    retry: false,
+  }
 }

@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import type { Scholarship } from '../types'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const API_URL = (import.meta.env.SSR && process.env.API_INTERNAL_URL) || import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const OpportunitySchema = z.object({
   id: z.string(),
@@ -67,4 +67,11 @@ function formatAmountRange(min: string | undefined, max: string | undefined, cur
   if (max) return `Até ${currency} ${formatAmount(max)}`
   if (min) return `${currency} ${formatAmount(min)}`
   return 'Valor por confirmar'
+}
+
+export const scholarshipsListOptions = {
+  queryKey: ['scholarships', 'list'],
+  queryFn: getScholarships,
+  staleTime: 60_000,
+  retry: false,
 }

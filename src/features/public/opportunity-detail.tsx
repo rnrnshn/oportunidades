@@ -1,3 +1,4 @@
+import { isOpportunityOpen } from '@/features/public/opportunities/indexability'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useLoaderData } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
@@ -22,7 +23,7 @@ export function OpportunityDetailPage() {
   const deadline = opportunity.deadline ? parseDate(opportunity.deadline) : null
   const formattedDeadline = deadline?.toLocaleDateString('pt-MZ', { day: 'numeric', month: 'long', year: 'numeric' })
   const daysRemaining = deadline ? Math.ceil((deadline.getTime() - Date.now()) / 86_400_000) : null
-  const isClosed = opportunity.is_active === false || (daysRemaining !== null && daysRemaining < 0)
+  const isClosed = !isOpportunityOpen(opportunity)
   const location = [opportunity.location, opportunity.country, opportunity.is_remote ? 'Remoto' : null].filter(Boolean).join(' · ')
   const backPath = opportunity.type === 'emprego' ? '/empregos' : opportunity.type === 'estagio' ? '/estagios' : '/oportunidades'
   const backLabels = { '/empregos': 'Voltar aos empregos', '/estagios': 'Voltar aos estágios', '/oportunidades': 'Voltar às oportunidades' }

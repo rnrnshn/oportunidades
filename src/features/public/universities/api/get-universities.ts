@@ -4,7 +4,7 @@ import { campusCoverFields } from '@/features/universities/campus-cover'
 
 import type { University } from '../types'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const API_URL = (import.meta.env.SSR && process.env.API_INTERNAL_URL) || import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const CatalogUniversitySchema = z.object({
   id: z.string(),
@@ -57,4 +57,11 @@ export async function getUniversities(): Promise<University[]> {
     phone: university.phone,
     tags: university.tags,
   }))
+}
+
+export const universitiesListOptions = {
+  queryKey: ['universities', 'list'],
+  queryFn: getUniversities,
+  staleTime: 60_000,
+  retry: false,
 }

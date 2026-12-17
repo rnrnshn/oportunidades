@@ -7,9 +7,10 @@ interface ListingSearchBarProps {
   submitLabel: string
   children: ReactNode
   twoFields?: boolean
+  onSearch?: () => void
 }
 
-export function ListingSearchBar({ label, submitLabel, children, twoFields }: ListingSearchBarProps) {
+export function ListingSearchBar({ label, submitLabel, children, twoFields, onSearch }: ListingSearchBarProps) {
   const columns = twoFields ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]' : 'md:grid-cols-[minmax(0,1fr)_auto]'
 
   return (
@@ -23,7 +24,10 @@ export function ListingSearchBar({ label, submitLabel, children, twoFields }: Li
           role="search"
           aria-label={label}
           className={`grid gap-3 rounded-xl bg-info p-5 shadow-[var(--listing-shadow)] sm:p-6 md:items-end ${columns}`}
-          onSubmit={(event) => event.preventDefault()}
+          onSubmit={(event) => {
+            event.preventDefault()
+            onSearch?.()
+          }}
         >
           {children}
           <Button type="submit" className="min-h-11 px-7">{submitLabel}</Button>

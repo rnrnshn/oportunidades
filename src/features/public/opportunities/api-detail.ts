@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 import { mockOpportunityDetails } from './mock-details'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const API_URL = (import.meta.env.SSR && process.env.API_INTERNAL_URL) || import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const OpportunityDetailResponseSchema = z.object({
   data: z.object({
@@ -14,7 +14,8 @@ const OpportunityDetailResponseSchema = z.object({
     entity_name: z.string(),
     description: z.string(),
     requirements: z.string().optional(),
-    deadline: z.string().optional(),
+    deadline: z.string().nullish().transform((value) => value ?? undefined).optional(),
+    source_published_at: z.string().nullish(),
     apply_url: z.string().optional(),
     external_url_label: z.string().optional(),
     country: z.string(),

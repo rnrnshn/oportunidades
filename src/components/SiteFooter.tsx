@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { NewsletterSignup } from '@/features/newsletter/components/NewsletterSignup'
 import { useLaunchInventory } from '@/features/public/launch-inventory'
-type FooterRoute = '/about' | '/artigos' | '/bolsas' | '/cursos' | '/cookies' | '/empregos' | '/estagios' | '/mentoria' | '/oportunidades' | '/privacidade' | '/termos' | '/universidades'
+type FooterRoute = '/about' | '/artigos' | '/bolsas' | '/cursos' | '/contactos' | '/cookies' | '/empregos' | '/estagios' | '/mentoria' | '/oportunidades' | '/privacidade' | '/termos' | '/universidades'
 type FooterLink = { label: string; to: FooterRoute; hash?: string }
 type FooterSection = { title: string; links: FooterLink[] }
 
@@ -29,6 +29,7 @@ const footerSections: FooterSection[] = [
   {
     title: 'Recursos e apoio',
     links: [
+      { label: 'Contactos', to: '/contactos' },
       { label: 'Artigos e guias', to: '/artigos' },
       { label: 'Mentoria', to: '/mentoria' },
       { label: 'Termos de utilização', to: '/termos' },

@@ -8,7 +8,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useSearch } from '@tanstack/react-router'
 import { Briefcase, Search } from 'lucide-react'
 import { useState } from 'react'
-import { getOpportunities } from './opportunities/api'
+import { opportunitiesListOptions } from './opportunities/api'
 import { OpportunitiesList } from './opportunities/components/OpportunitiesList'
 
 const typeOptions = [
@@ -25,10 +25,7 @@ export function OpportunitiesPage() {
   const routeSearch = useSearch({ strict: false }) as { q?: unknown; type?: unknown }
   const initialSearch = typeof routeSearch.q === 'string' ? routeSearch.q : ''
   const initialType = typeof routeSearch.type === 'string' ? routeSearch.type : ''
-  const { data: opportunities = [], isLoading, isError, refetch } = useQuery({
-    queryKey: ['opportunities'],
-    queryFn: getOpportunities,
-  })
+  const { data: opportunities = [], isLoading, isError, refetch } = useQuery(opportunitiesListOptions)
   const [search, setSearch] = useState(initialSearch)
   const [typeFilter, setTypeFilter] = useState(initialType)
   const [sortBy, setSortBy] = useState('relevance')

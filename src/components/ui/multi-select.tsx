@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Checkbox } from '@/components/ui/checkbox'
-import { fieldClass } from '@/components/ui/input'
+import { fieldClass, listingFieldLabelClass } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 
 interface MultiSelectProps {
@@ -23,6 +23,7 @@ export function MultiSelect({
   onChange,
   placeholder = 'Select items',
 }: MultiSelectProps) {
+  const triggerId = React.useId()
   const [open, setOpen] = React.useState(false)
 
   const handleSelect = (option: string, checked: boolean) => {
@@ -36,11 +37,12 @@ export function MultiSelect({
   const activeCount = value.length
 
   return (
-    <div className="space-y-2">
-      {label && <label className="block text-xs font-medium leading-[1.7] text-navy">{label}</label>}
+    <div className={listingFieldLabelClass}>
+      {label && <label htmlFor={triggerId}>{label}</label>}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
+            id={triggerId}
             variant="outline"
             role="combobox"
             aria-expanded={open}

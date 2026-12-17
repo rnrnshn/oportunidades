@@ -1,6 +1,8 @@
 import { notFound, rootRouteId } from '@tanstack/react-router'
 import { z } from 'zod'
 
+import { mockArticleDetails } from './mock-details'
+
 const API_URL = (import.meta.env.SSR && process.env.API_INTERNAL_URL) || import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const ArticleDetailSchema = z.object({
@@ -24,7 +26,14 @@ const ArticleDetailResponseSchema = z.object({
 export type ArticleDetail = z.infer<typeof ArticleDetailSchema>
 
 export async function fetchArticleDetail(slug: string): Promise<ArticleDetail> {
-  const response = await fetch(`${API_URL}/v1/articles/${encodeURIComponent(slug)}`)
+  const mockArticle = mockArticleDetails.find((article) => article.slug === slug)
+
+  const response = await fetch(`${API_URL}/v1/articles/${encodeURIComponent(slug)}`).catch((error: unknown) => {
+    if (!import.meta.env.DEV) throw error
+    return undefined
+  })
+  if (!response && import.meta.env.DEV && mockArticle) return mockArticle
+  if (!response) throw new Error('Não foi possível carregar o conteúdo.')
   if (response.status === 404) throw notFound({ routeId: rootRouteId })
   if (!response.ok) throw new Error('Não foi possível carregar o artigo.')
   return ArticleDetailResponseSchema.parse(await response.json()).data

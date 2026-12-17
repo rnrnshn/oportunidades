@@ -20,6 +20,22 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter/InterVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter/InterVariable-Italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 body {
   @apply m-0;
   font-size: 1rem;
@@ -85,6 +101,9 @@ code {
   --field-invalid: #ff5e5e;
   --search-canvas: #f3f5f7;
   --surface-border: #dedede;
+  --listing-border: #e7e9ed;
+  --listing-shadow: 0 1px 2px rgb(29 35 48 / 7%), 0 2px 5px rgb(29 35 48 / 4%);
+  --listing-field-border: #8a8a8a;
   --border-blue: #d4d4d4;
   --border-gold: #efdcb7;
   --sand-border: #f2e5c2;
@@ -257,6 +276,15 @@ code {
 @keyframes disclosure-in {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes job-logo-scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 

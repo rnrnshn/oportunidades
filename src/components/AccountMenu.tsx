@@ -12,7 +12,7 @@ interface AccountMenuProps {
 
 // Account settings and Guardadas live in the dashboard; Vagas para ti is on this site.
 const accountLinks = [
-  { label: 'Vagas para ti', href: '/vagas-para-ti', Icon: Sparkles },
+  { label: 'Oportunidades para ti', href: '/oportunidades-para-ti', Icon: Sparkles },
   { label: 'Minha conta', href: DASHBOARD_ACCOUNT_URL, Icon: UserRound },
   { label: 'Guardadas', href: DASHBOARD_SAVED_URL, Icon: Bookmark },
 ]

@@ -1,4 +1,4 @@
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent, listingSurfaceClass } from '@/components/ui/card'
 import type { Article } from '../api'
 import { ArticleCard } from './ArticleCard'
 import type { ViewMode } from '@/components/layout/ListingLayout'
@@ -6,7 +6,7 @@ import type { ViewMode } from '@/components/layout/ListingLayout'
 export function ArticlesList({ articles, viewMode = 'grid' }: { articles: Article[]; viewMode?: ViewMode }) {
   if (articles.length === 0) {
     return (
-      <Card className="border-soft bg-white shadow-none">
+      <Card className={listingSurfaceClass}>
         <CardContent className="p-6">
           <p className="text-lg font-semibold text-navy">
             Nenhum artigo encontrado

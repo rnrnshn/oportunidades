@@ -1,3 +1,5 @@
+import { listingSurfaceClass } from '@/components/ui/card'
+import { listingFieldsClass } from '@/components/ui/input'
 import SiteFooter from '@/components/SiteFooter'
 import { CustomSelect, type CustomSelectOption } from '@/components/ui/custom-select'
 import { Link } from '@tanstack/react-router'
@@ -21,6 +23,7 @@ interface ListingLayoutProps {
   onSortChange?: (value: string) => void
   activeFiltersCount?: number
   topSlot?: ReactNode
+  recommendationSlot?: ReactNode
 }
 
 export function ListingLayout({
@@ -35,6 +38,7 @@ export function ListingLayout({
   onSortChange,
   activeFiltersCount = 0,
   topSlot,
+  recommendationSlot,
 }: ListingLayoutProps) {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const filterButtonRef = useRef<HTMLButtonElement>(null)
@@ -44,7 +48,7 @@ export function ListingLayout({
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const closeOnEscape = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') closeFilters()
+      if (event.key === 'Escape' && !event.defaultPrevented) closeFilters()
     }
     document.addEventListener('keydown', closeOnEscape)
     return () => {
@@ -59,8 +63,13 @@ export function ListingLayout({
   }
 
   function trapFilterFocus(event: KeyboardEvent<HTMLElement>) {
-    if (event.key !== 'Tab') return
-    const controls = filterDialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+    if (!filtersOpen || event.key !== 'Tab' || event.defaultPrevented) return
+    const candidates = filterDialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), summary, a[href], [tabindex]',
+    )
+    const controls = candidates && Array.from(candidates).filter(
+      (control) => control.tabIndex >= 0 && control.getClientRects().length > 0,
+    )
     if (!controls?.length) return
     const first = controls[0]
     const last = controls[controls.length - 1]
@@ -74,7 +83,7 @@ export function ListingLayout({
   }
 
   return (
-    <main className="bg-white text-navy">
+    <main className={`bg-[var(--search-canvas)] text-navy ${listingFieldsClass}`}>
       {topSlot}
       <div className="mx-auto max-w-6xl px-5 pb-20 pt-8 sm:px-6 lg:pt-12">
         <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start">
@@ -104,11 +113,12 @@ export function ListingLayout({
             {filtersOpen && <div className="sticky bottom-0 -mx-5 mt-5 border-t border-[var(--surface-border)] bg-white px-5 py-4 lg:hidden"><button type="button" onClick={closeFilters} className="min-h-12 w-full rounded-xl bg-brand px-4 font-semibold text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand transition-colors duration-150 ease-out">Ver {resultsCount ?? 0} {resultsCount === 1 ? 'resultado' : 'resultados'}</button></div>}
           </aside>
 
-          <section aria-label="Resultados" className="min-w-0 space-y-5 lg:col-start-2 lg:row-start-2">
+          <section data-listing-results aria-label="Resultados" className="min-w-0 space-y-5 lg:col-start-2 lg:row-start-2">
+            {recommendationSlot}
             <button
               ref={filterButtonRef}
               type="button"
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--field-radius)] border border-[var(--field-line)] bg-[var(--field-background)] px-4 font-semibold text-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0049af] lg:hidden"
+              className={`${listingSurfaceClass} flex min-h-11 w-full items-center justify-center gap-2 px-4 font-semibold text-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden`}
               aria-expanded={filtersOpen}
               aria-controls="search-filters"
               onClick={() => setFiltersOpen(true)}
@@ -118,7 +128,7 @@ export function ListingLayout({
             </button>
             {resultsCount !== undefined && (
               <div className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm font-medium text-[#262626]" aria-live="polite">
+                <p data-listing-summary tabIndex={-1} className="rounded-sm text-sm font-medium text-[#262626] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" aria-live="polite">
                   {resultsCount} {resultsLabel}
                 </p>
                 {sortValue !== undefined && sortOptions && onSortChange && (

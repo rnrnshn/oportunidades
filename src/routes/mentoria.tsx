@@ -1,17 +1,9 @@
+import { seo } from '@/lib/seo'
 import { Outlet, createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/mentoria')({
   component: MentoriaLayout,
-  head: () => ({
-    meta: [
-      { title: 'Encontrar um Mentor | Oportunidades' },
-      {
-        name: 'description',
-        content:
-          'Conecta-te com profissionais experientes que te podem guiar na tua carreira em Moçambique.',
-      },
-    ],
-  }),
+  head: () => seo({ title: 'Mentoria em Moçambique', description: 'Encontra mentores para conversar sobre estudos, trabalho e desenvolvimento profissional.', path: '/mentoria' }),
 })
 
 function MentoriaLayout() {

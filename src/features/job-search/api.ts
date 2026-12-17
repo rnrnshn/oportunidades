@@ -1,17 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
 
 import { useCurrentUser } from '@/features/auth/use-current-user'
 import { apiRequest, apiRequestEnvelope } from '@/lib/api-client'
 
-// The guided job search on /vagas-para-ti: profile, consent, matches, companies and events.
+// The guided job search on /oportunidades-para-ti: profile, consent, matches, companies and events.
 // See docs/plans/cv-job-search.md. The API decides readiness (ready, missing) and the daily quota.
 
-export const profileQueryKey = ['job-search', 'profile'] as const
-const matchesQueryKey = ['job-search', 'matches'] as const
+const profileQueryKey = (userId?: string) => ['job-search', userId, 'profile'] as const
+const matchesQueryKey = (userId?: string) => ['job-search', userId, 'matches'] as const
 
-export const MAX_CV_BYTES = 5 * 1024 * 1024
+const MAX_CV_BYTES = 5 * 1024 * 1024
+
+export function validateProfileCv(file: File) {
+  if (!file.size) return 'O ficheiro está vazio. Escolhe outro CV.'
+  if (file.size > MAX_CV_BYTES) return 'O CV pode ter no máximo 5 MB.'
+  if (!/\.pdf$/i.test(file.name)) return 'O CV tem de ser um ficheiro PDF.'
+  return null
+}
 
 const ExperienceSchema = z.object({
   title: z.string(),
@@ -65,7 +72,7 @@ export type ProfileUpdate = ProfileFields & { matching_enabled: boolean; notify_
 export function useProfile() {
   const { data: user, isLoading: userLoading } = useCurrentUser()
   const query = useQuery({
-    queryKey: profileQueryKey,
+    queryKey: profileQueryKey(user?.id),
     queryFn: async () => ProfileSchema.parse(await apiRequest<unknown>('/v1/account/profile')),
     enabled: Boolean(user),
   })
@@ -73,6 +80,7 @@ export function useProfile() {
 }
 
 function useProfileMutation<TInput>(request: (input: TInput) => Promise<unknown>) {
+  const { data: user } = useCurrentUser()
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (input: TInput) => {
@@ -80,9 +88,9 @@ function useProfileMutation<TInput>(request: (input: TInput) => Promise<unknown>
       return data === null || data === undefined ? undefined : ProfileSchema.parse(data)
     },
     onSuccess: (profile) => {
-      if (profile) queryClient.setQueryData(profileQueryKey, profile)
+      if (profile) queryClient.setQueryData(profileQueryKey(user?.id), profile)
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: profileQueryKey }),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: profileQueryKey(user?.id) }),
   })
 }
 
@@ -107,12 +115,13 @@ export function useWithdrawPartnerConsent() {
 }
 
 export function useDeleteProfile() {
+  const { data: user } = useCurrentUser()
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: () => apiRequest<unknown>('/v1/account/profile', { method: 'DELETE' }),
     onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey: profileQueryKey })
-      void queryClient.invalidateQueries({ queryKey: matchesQueryKey })
+      void queryClient.invalidateQueries({ queryKey: profileQueryKey(user?.id) })
+      void queryClient.invalidateQueries({ queryKey: matchesQueryKey(user?.id) })
     },
   })
 }
@@ -142,6 +151,7 @@ const MatchSchema = z.object({
     source: z.string().optional(),
     title: z.string(),
     organization: z.string(),
+    provider_logo_url: z.string().nullish(),
     location: z.string(),
     is_remote: z.boolean(),
     deadline: z.string().nullable(),
@@ -173,32 +183,34 @@ export type CompanyMatch = z.infer<typeof CompanySchema>
 export type MatchFilter = 'active' | 'dismissed'
 
 export function useMatches(filter: MatchFilter, enabled: boolean) {
+  const { data: user } = useCurrentUser()
   return useQuery({
-    queryKey: [...matchesQueryKey, filter],
+    queryKey: [...matchesQueryKey(user?.id), filter],
     queryFn: async () => MatchesResponseSchema.parse(await apiRequestEnvelope<unknown>(`/v1/account/matches?status=${filter}&per_page=50`)),
-    enabled,
-    placeholderData: keepPreviousData,
+    enabled: enabled && Boolean(user),
   })
 }
 
 export function useUpdateMatchStatus() {
+  const { data: user } = useCurrentUser()
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({ id, status }: { id: string; status: Match['status'] }) =>
       apiRequest<unknown>(`/v1/account/matches/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ status }) }),
     onSettled: (_data, _error, variables) => {
-      if (variables.status !== 'seen') void queryClient.invalidateQueries({ queryKey: matchesQueryKey })
+      if (variables.status !== 'seen') void queryClient.invalidateQueries({ queryKey: matchesQueryKey(user?.id) })
     },
   })
 }
 
 export function useUpdateCompanyStatus() {
+  const { data: user } = useCurrentUser()
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({ id, status }: { id: string; status: CompanyMatch['status'] }) =>
       apiRequest<unknown>(`/v1/account/company-matches/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ status }) }),
     onSettled: (_data, _error, variables) => {
-      if (variables.status !== 'seen') void queryClient.invalidateQueries({ queryKey: matchesQueryKey })
+      if (variables.status !== 'seen') void queryClient.invalidateQueries({ queryKey: matchesQueryKey(user?.id) })
     },
   })
 }
@@ -207,33 +219,36 @@ const SearchResultSchema = z.object({ ranked: z.number(), pending: z.number(), c
 
 export type SearchResult = z.infer<typeof SearchResultSchema>
 
-type SearchState = { status: 'idle' | 'running' | 'done' | 'error'; result?: SearchResult; error?: unknown }
+type SearchState = { status: 'idle' | 'running' | 'loading-results' | 'done' | 'error'; result?: SearchResult; error?: unknown }
 
-// Runs a search while the student waits (up to about a minute). The in-flight promise is kept in a
-// ref so a remount (React re-mounts components in development) neither loses the result nor starts a
-// second search. autoStart runs one search on mount, used once for the first search.
+// Start at most one automatic search while the results step is open. Keep the loader
+// visible until the server finishes ranking and the refreshed results are available.
 export function useJobSearch(autoStart: boolean) {
+  const { data: user } = useCurrentUser()
   const queryClient = useQueryClient()
   const [state, setState] = useState<SearchState>({ status: 'idle' })
-  const inFlight = useRef<Promise<SearchResult> | null>(null)
+  const inFlight = useRef(false)
   const autoStarted = useRef(false)
 
-  const run = useCallback(() => {
+  const run = useCallback(async () => {
     if (inFlight.current) return
-    const promise = apiRequest<unknown>('/v1/account/matches/refresh', { method: 'POST' }).then((data) => SearchResultSchema.parse(data))
-    inFlight.current = promise
+    inFlight.current = true
     setState({ status: 'running' })
-    promise
-      .then(
-        (result) => setState({ status: 'done', result }),
-        (error: unknown) => setState({ status: 'error', error }),
-      )
-      .finally(() => {
-        inFlight.current = null
-        void queryClient.invalidateQueries({ queryKey: matchesQueryKey })
-        void queryClient.invalidateQueries({ queryKey: profileQueryKey })
-      })
-  }, [queryClient])
+    try {
+      const result = SearchResultSchema.parse(await apiRequest<unknown>('/v1/account/matches/refresh', { method: 'POST' }))
+      setState({ status: 'loading-results' })
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: matchesQueryKey(user?.id) }),
+        queryClient.invalidateQueries({ queryKey: profileQueryKey(user?.id) }),
+      ])
+      setState({ status: 'done', result })
+    } catch (error: unknown) {
+      setState({ status: 'error', error })
+      void queryClient.invalidateQueries({ queryKey: profileQueryKey(user?.id) })
+    } finally {
+      inFlight.current = false
+    }
+  }, [queryClient, user?.id])
 
   useEffect(() => {
     if (autoStart && !autoStarted.current) {
@@ -242,7 +257,7 @@ export function useJobSearch(autoStart: boolean) {
     }
   }, [autoStart, run])
 
-  return { ...state, isRunning: state.status === 'running', run }
+  return { ...state, isRunning: state.status === 'running' || state.status === 'loading-results', run }
 }
 
 export type TrackedEvent = 'result_opened' | 'apply_clicked'

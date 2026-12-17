@@ -4,6 +4,7 @@ export type Course = {
   universityId: string
   universitySlug?: string
   universityName: string
+  universityLogoUrl?: string
   location?: string
   name: string
   area: string
@@ -16,6 +17,7 @@ export type Course = {
 
 export type CourseDetail = Course & {
   entryRequirements?: string
-  // The catalog has no course description yet; the route uses this for the meta description when present.
   description?: string
+  sourceUrl?: string
+  campus?: import('@/features/universities/campus-cover').CampusCoverProps
 }

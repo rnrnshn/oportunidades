@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { getLaunchInventory } from './launch-inventory'
+import { getCatalogueCounts, selectLaunchInventory } from './launch-inventory'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -19,7 +19,7 @@ describe('launch inventory', () => {
     })
     vi.stubGlobal('fetch', fetchMock)
 
-    expect(await getLaunchInventory()).toEqual({
+    expect(selectLaunchInventory(await getCatalogueCounts())).toEqual({
       scholarships: false,
       internships: false,
       mentors: false,
@@ -29,8 +29,20 @@ describe('launch inventory', () => {
     expect(fetchMock).toHaveBeenCalledTimes(5)
   })
 
+  it('keeps successful counts when one catalogue endpoint is unavailable', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url.includes('type=bolsa')) return { ok: false }
+      return { ok: true, json: async () => ({ meta: { total: 0 } }) }
+    }))
+
+    const counts = await getCatalogueCounts()
+    expect(counts.scholarships).toBeUndefined()
+    expect(counts.universities).toBe(0)
+    expect(selectLaunchInventory(counts)).toMatchObject({ scholarships: true, universities: false })
+  })
+
   it('fails closed on an unavailable catalogue rather than claiming an empty result', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })))
-    await expect(getLaunchInventory()).rejects.toThrow('Não foi possível carregar o catálogo.')
+    await expect(getCatalogueCounts()).rejects.toThrow('Não foi possível carregar o catálogo.')
   })
 })

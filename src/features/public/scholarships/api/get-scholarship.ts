@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { notFound, rootRouteId } from '@tanstack/react-router'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const API_URL = (import.meta.env.SSR && process.env.API_INTERNAL_URL) || import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const ScholarshipDetailResponseSchema = z.object({
   data: z.object({
@@ -20,8 +20,8 @@ const ScholarshipDetailResponseSchema = z.object({
     is_remote: z.boolean(),
     language: z.string().optional(),
     area: z.string().optional(),
-    hero_image_url: z.string().optional(),
-    provider_logo_url: z.string().optional(),
+    hero_image_url: z.string().nullish(),
+    provider_logo_url: z.string().nullish(),
     amount_min: z.string().optional(),
     amount_max: z.string().optional(),
     amount_currency: z.string(),

@@ -1,7 +1,9 @@
 import { notFound, rootRouteId } from '@tanstack/react-router'
 import { z } from 'zod'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+import { mockOpportunityDetails } from './mock-details'
+
+const API_URL = (import.meta.env.SSR && process.env.API_INTERNAL_URL) || import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const OpportunityDetailResponseSchema = z.object({
   data: z.object({
@@ -12,7 +14,8 @@ const OpportunityDetailResponseSchema = z.object({
     entity_name: z.string(),
     description: z.string(),
     requirements: z.string().optional(),
-    deadline: z.string().optional(),
+    deadline: z.string().nullish().transform((value) => value ?? undefined).optional(),
+    source_published_at: z.string().nullish(),
     apply_url: z.string().optional(),
     external_url_label: z.string().optional(),
     country: z.string(),
@@ -21,7 +24,13 @@ const OpportunityDetailResponseSchema = z.object({
     language: z.string().optional(),
     area: z.string().optional(),
     hero_image_url: z.string().optional(),
-    provider_logo_url: z.string().optional(),
+    provider_logo_url: z.string().nullish().transform((value) => value ?? undefined).optional(),
+    provider_description: z.string().nullish().transform((value) => value?.trim() || undefined).optional(),
+    contact_name: z.string().nullish().transform((value) => value?.trim() || undefined).optional(),
+    contact_email: z.string().nullish().transform((value) => {
+      const email = z.email().safeParse(value?.trim())
+      return email.success ? email.data : undefined
+    }).optional(),
     amount_min: z.string().optional(),
     amount_max: z.string().optional(),
     amount_currency: z.string(),
@@ -38,8 +47,20 @@ const OpportunityDetailResponseSchema = z.object({
 export type OpportunityDetail = z.infer<typeof OpportunityDetailResponseSchema>['data']
 
 export async function fetchOpportunityDetail(slug: string): Promise<OpportunityDetail> {
-  const response = await fetch(`${API_URL}/v1/opportunities/${encodeURIComponent(slug)}`)
+  const mockOpportunity = mockOpportunityDetails.find((opportunity) => opportunity.slug === slug)
+
+  const response = await fetch(`${API_URL}/v1/opportunities/${encodeURIComponent(slug)}`).catch((error: unknown) => {
+    if (!import.meta.env.DEV) throw error
+    return undefined
+  })
+  if (!response && import.meta.env.DEV && mockOpportunity) return mockOpportunity
+  if (!response) throw new Error('Não foi possível carregar o conteúdo.')
   if (response.status === 404) throw notFound({ routeId: rootRouteId })
   if (!response.ok) throw new Error('Não foi possível carregar a oportunidade.')
-  return OpportunityDetailResponseSchema.parse(await response.json()).data
+  const { data } = OpportunityDetailResponseSchema.parse(await response.json())
+  if (data.contact_email || !data.apply_url?.toLowerCase().startsWith('mailto:')) return data
+
+  const address = data.apply_url.slice('mailto:'.length).split('?')[0]
+  const email = z.email().safeParse(address)
+  return email.success ? { ...data, contact_email: email.data } : data
 }

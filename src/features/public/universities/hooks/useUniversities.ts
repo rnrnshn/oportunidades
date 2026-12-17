@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { getUniversities } from '../api/get-universities'
+import { universitiesListOptions } from '../api/get-universities'
 import type { Filters, SortOption } from '../types'
 import { parseDate } from '@/lib/utils'
 
@@ -15,7 +15,7 @@ function getDaysLeft(deadline: string) {
 export function useUniversities() {
   const [filters, setFilters] = useState<Filters>(getInitialFilters)
   const [sortBy, setSortBy] = useState<SortOption>('relevance')
-  const { data: allUniversities = [], isLoading, isError, refetch } = useQuery({ queryKey: ['universities', 'list'], queryFn: getUniversities })
+  const { data: allUniversities = [], isLoading, isError, refetch } = useQuery(universitiesListOptions)
 
   const activeFiltersCount = useMemo(
     () => [filters.search, filters.location, filters.field, filters.type, filters.deadlineWindow].filter(Boolean).length,
@@ -61,6 +61,7 @@ export function useUniversities() {
     sortBy,
     setSortBy,
     filteredUniversities,
+    hasUniversities: allUniversities.length > 0,
     activeFiltersCount,
     resetFilters,
     updateFilters,

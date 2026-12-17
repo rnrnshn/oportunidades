@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import type { Scholarship } from '../types'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const API_URL = (import.meta.env.SSR && process.env.API_INTERNAL_URL) || import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const OpportunitySchema = z.object({
   id: z.string(),
@@ -10,6 +10,8 @@ const OpportunitySchema = z.object({
   title: z.string(),
   entity_name: z.string(),
   deadline: z.string().optional(),
+  provider_logo_url: z.string().nullish(),
+  hero_image_url: z.string().nullish(),
   country: z.string(),
   location: z.string().optional(),
   is_remote: z.boolean(),
@@ -34,6 +36,8 @@ export async function getScholarships(): Promise<Scholarship[]> {
 
   return parsed.data.map((item) => ({
     id: item.slug,
+    recordId: item.id,
+    providerLogoUrl: item.provider_logo_url ?? undefined,
     title: item.title,
     provider: item.entity_name,
     location: item.location || item.country,
@@ -45,6 +49,7 @@ export async function getScholarships(): Promise<Scholarship[]> {
     amountRange: formatAmountRange(item.amount_min, item.amount_max, item.amount_currency),
     maxAmount: Number(item.amount_max || item.amount_min || 0),
     deadline: item.deadline || undefined,
+    coverUrl: item.hero_image_url ?? undefined,
     language: item.language || 'Por confirmar',
     country: item.country,
     recommended: true,
@@ -62,4 +67,11 @@ function formatAmountRange(min: string | undefined, max: string | undefined, cur
   if (max) return `Até ${currency} ${formatAmount(max)}`
   if (min) return `${currency} ${formatAmount(min)}`
   return 'Valor por confirmar'
+}
+
+export const scholarshipsListOptions = {
+  queryKey: ['scholarships', 'list'],
+  queryFn: getScholarships,
+  staleTime: 60_000,
+  retry: false,
 }

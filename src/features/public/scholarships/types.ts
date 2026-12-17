@@ -1,5 +1,7 @@
 export type Scholarship = {
   id: string
+  recordId?: string
+  providerLogoUrl?: string
   title: string
   provider: string
   location: string
@@ -11,6 +13,7 @@ export type Scholarship = {
   amountRange: string
   maxAmount: number
   deadline?: string
+  coverUrl?: string
   language: string
   country: string
   recommended?: boolean

@@ -25,7 +25,7 @@ export function PrivacySection({ profile }: { profile: Profile }) {
   if (!profile.exists && !profile.consent.given) return null
 
   return (
-    <details className="group rounded-xl border border-[var(--surface-border)] p-4 sm:p-5">
+    <details className="group min-w-0 rounded-xl border border-[var(--surface-border)] p-4 sm:p-5">
       <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-navy">Privacidade e consentimentos</summary>
       <div className="mt-3 space-y-4 text-sm text-[#363636]">
         <label className="flex cursor-pointer items-start gap-3 leading-6">
@@ -39,7 +39,7 @@ export function PrivacySection({ profile }: { profile: Profile }) {
         </label>
         <div className="flex flex-wrap gap-3">
           {profile.consent.given ? (
-            <Button type="button" variant="outline" disabled={withdraw.isPending} onClick={() => withdraw.mutate(undefined)}>
+            <Button type="button" variant="outline" className="max-w-full whitespace-normal" disabled={withdraw.isPending} onClick={() => withdraw.mutate(undefined)}>
               {withdraw.isPending ? 'A retirar…' : 'Retirar consentimento das recomendações'}
             </Button>
           ) : null}

@@ -9,6 +9,29 @@ pnpm install
 pnpm start
 ```
 
+## Trabalhar com dados locais
+
+Com Node 22.18 ou superior, abre dois terminais na raiz do site:
+
+```bash
+pnpm dev:api
+pnpm dev --port 3001 --strictPort
+```
+
+Abre o site em [localhost:3001](http://localhost:3001/). Para trabalhar também no painel, abre um terceiro terminal no repositório Oportunidades Admin e executa `pnpm dev --port 3011 --strictPort`.
+
+Os dois projectos usam a API em `localhost:8080` por defeito. Arranca esta API apenas quando estiveres a trabalhar com conteúdo local. Se já estiveres a usar outro serviço nessa porta, define `OPORTUNIDADES_LOCAL_API_PORT` na API e `VITE_API_URL` em ambos os projectos. Caso uses `API_INTERNAL_URL` para SSR, aponta essa variável para a mesma API local.
+
+A primeira visita abre com a conta de Amélia Mucavele. Para testar a entrada após terminar sessão, usa `amelia@example.test` e `Oportunidades2026!`. O código de recuperação e de confirmação é `123456`. As alterações ficam na memória durante a sessão da API e o conteúdo inicial volta ao reiniciar. A API local serve os fluxos de interface sem enviar emails ou processar pagamentos.
+
+### Catálogo editorial
+
+A API local também disponibiliza as [oportunidades confirmadas em fontes oficiais](scripts/catalogue/opportunities-2026-12-17.json) enquanto as candidaturas estiverem abertas. O objecto `cms` contém os campos para criar um rascunho no painel. A fonte e a data original, quando confirmada, acompanham cada registo para revisão editorial. Quando a fonte indica apenas o dia, `deadline_precision` assinala que a hora de fim de dia serve para fechar a listagem.
+
+Valida os dados e vê quais os registos elegíveis com `node scripts/import-catalogue.mjs scripts/catalogue/opportunities-2026-12-17.json`. Esta pré-visualização funciona sem ligação à API.
+
+Para criar os rascunhos, usa a mesma chamada com `--create-drafts --api-url <origem-da-api>` e disponibiliza `OPORTUNIDADES_CMS_TOKEN` no ambiente. Usa uma credencial de editor com visibilidade sobre os registos a importar. O importador ignora os registos já existentes, expirados ou em espera. O CMS atribui o identificador e conserva os rascunhos inactivos até à revisão. A origem e a data de publicação original continuam no ficheiro editorial para consulta no momento da revisão.
+
 # Building For Production
 
 To build this application for production:

@@ -1,15 +1,15 @@
 export const journeys = [
   {
     title: 'Quero estudar',
-    description: 'Explora cursos e instituições com informação disponível no catálogo.',
-    image: '/home-v2/asset-15.png',
+    description: 'Consulta cursos, universidades e requisitos de admissão.',
+    image: '/home-v2/asset-15.webp',
     imageAlt: 'Estudante a ler no campus',
     to: '/cursos',
   },
   {
     title: 'Quero trabalhar',
-    description: 'Consulta as vagas de emprego actualmente publicadas.',
-    image: '/home-v2/asset-19.png',
+    description: 'Consulta o prazo e os requisitos de cada vaga.',
+    image: '/home-v2/asset-19.webp',
     imageAlt: 'Profissional da construção a trabalhar com um tablet',
     to: '/empregos',
   },
@@ -17,18 +17,18 @@ export const journeys = [
 
 export const steps = [
   {
-    title: 'Pesquisa o que te interessa',
-    description: 'Explora as oportunidades e os cursos disponíveis no catálogo.',
+    title: 'Pesquisa no catálogo',
+    description: 'Escolhe o tipo de oportunidade que procuras.',
   },
   {
-    title: 'Guarda e acompanha',
-    description: 'Marca as tuas oportunidades favoritas e volta quando quiseres.',
+    title: 'Guarda oportunidades',
+    description: 'Acede aos favoritos em «Guardadas».',
   },
   {
-    title: 'Candidata-te e evolui',
+    title: 'Candidata-te',
     description: 'Segue as instruções de candidatura indicadas por cada entidade.',
   },
 ]
 
 // Decorative photos for home cards whose item has no image of its own.
-export const cardImages = ['/home-v2/asset-08.png', '/home-v2/asset-15.png', '/home-v2/asset-18.png', '/home-v2/asset-19.png']
+export const cardImages = ['/home-v2/asset-08.webp', '/home-v2/asset-15.webp', '/home-v2/asset-18.webp', '/home-v2/asset-19.webp']

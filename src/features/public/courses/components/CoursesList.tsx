@@ -1,22 +1,9 @@
-import { Card, CardContent } from '@/components/ui/card'
+import { ListingEmpty } from '@/components/ui/listing-state'
 import type { Course } from '../types'
 import { CourseCard } from './CourseCard'
 
-export function CoursesList({ courses }: { courses: Course[] }) {
-  if (courses.length === 0) {
-    return (
-      <Card className="border-soft bg-white shadow-none">
-        <CardContent className="p-6">
-          <p className="text-lg font-semibold text-navy">
-            Nenhum curso encontrado
-          </p>
-          <p className="text-sm text-muted">
-            De momento não existem cursos disponíveis.
-          </p>
-        </CardContent>
-      </Card>
-    )
-  }
+export function CoursesList({ courses, onReset }: { courses: Course[]; onReset?: () => void }) {
+  if (courses.length === 0) return <ListingEmpty unavailableTitle={"Sem cursos no catálogo"} onClear={onReset} />
 
   return (
     <section aria-label="Cursos encontrados" className="space-y-4">

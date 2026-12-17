@@ -9,8 +9,8 @@ export const HOME_WORK_OPPORTUNITIES_QUERY_KEY = ['home', 'work-opportunities'] 
 
 async function getHomeWorkOpportunities(): Promise<Opportunity[]> {
   const [jobs, internships] = await Promise.all([
-    getOpportunitiesByType('emprego'),
-    getOpportunitiesByType('estagio'),
+    getOpportunitiesByType('emprego', 2),
+    getOpportunitiesByType('estagio', 2),
   ])
 
   return [...jobs.slice(0, 2), ...internships.slice(0, 2)]
@@ -23,6 +23,6 @@ export function useHomeWorkOpportunities() {
   })
 
   return {
-    opportunities: query.data?.length ? query.data : mockHomeWorkOpportunities,
+    opportunities: query.data ?? (import.meta.env.DEV ? mockHomeWorkOpportunities : []),
   }
 }

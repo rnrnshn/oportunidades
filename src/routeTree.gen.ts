@@ -14,16 +14,20 @@ import { Route as UniversidadesRouteImport } from './routes/universidades'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as StyleguideRouteImport } from './routes/styleguide'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as RecuperarPalavraPasseRouteImport } from './routes/recuperar-palavra-passe'
 import { Route as RecomendacoesRouteImport } from './routes/recomendacoes'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as OportunidadesParaTiRouteImport } from './routes/oportunidades-para-ti'
 import { Route as OportunidadesRouteImport } from './routes/oportunidades'
 import { Route as MentoriaRouteImport } from './routes/mentoria'
 import { Route as GuardadosRouteImport } from './routes/guardados'
 import { Route as EstagiosRouteImport } from './routes/estagios'
 import { Route as EmpregosRouteImport } from './routes/empregos'
 import { Route as CursosRouteImport } from './routes/cursos'
+import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as ContactosRouteImport } from './routes/contactos'
 import { Route as BolsasRouteImport } from './routes/bolsas'
 import { Route as ArtigosRouteImport } from './routes/artigos'
 import { Route as AccountRouteImport } from './routes/account'
@@ -43,6 +47,7 @@ import { Route as BolsasSlugRouteImport } from './routes/bolsas/$slug'
 import { Route as AuthVerifyEmailRouteImport } from './routes/auth/verify-email'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as ArtigosSlugRouteImport } from './routes/artigos/$slug'
+import { Route as ApiCvPdfRouteImport } from './routes/api.cv-pdf'
 import { Route as AccountSplatRouteImport } from './routes/account_.$'
 import { Route as MentoriaPedirSlugRouteImport } from './routes/mentoria/pedir.$slug'
 
@@ -71,6 +76,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecuperarPalavraPasseRoute = RecuperarPalavraPasseRouteImport.update({
   id: '/recuperar-palavra-passe',
   path: '/recuperar-palavra-passe',
@@ -89,6 +99,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
 const PerfilRoute = PerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OportunidadesParaTiRoute = OportunidadesParaTiRouteImport.update({
+  id: '/oportunidades-para-ti',
+  path: '/oportunidades-para-ti',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OportunidadesRoute = OportunidadesRouteImport.update({
@@ -119,6 +134,16 @@ const EmpregosRoute = EmpregosRouteImport.update({
 const CursosRoute = CursosRouteImport.update({
   id: '/cursos',
   path: '/cursos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactosRoute = ContactosRouteImport.update({
+  id: '/contactos',
+  path: '/contactos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BolsasRoute = BolsasRouteImport.update({
@@ -216,6 +241,11 @@ const ArtigosSlugRoute = ArtigosSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ArtigosRoute,
 } as any)
+const ApiCvPdfRoute = ApiCvPdfRouteImport.update({
+  id: '/api/cv-pdf',
+  path: '/api/cv-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountSplatRoute = AccountSplatRouteImport.update({
   id: '/account_/$',
   path: '/account/$',
@@ -233,22 +263,27 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRoute
   '/artigos': typeof ArtigosRouteWithChildren
   '/bolsas': typeof BolsasRouteWithChildren
+  '/contactos': typeof ContactosRoute
+  '/cookies': typeof CookiesRoute
   '/cursos': typeof CursosRouteWithChildren
   '/empregos': typeof EmpregosRoute
   '/estagios': typeof EstagiosRoute
   '/guardados': typeof GuardadosRoute
   '/mentoria': typeof MentoriaRouteWithChildren
   '/oportunidades': typeof OportunidadesRouteWithChildren
+  '/oportunidades-para-ti': typeof OportunidadesParaTiRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
   '/universidades': typeof UniversidadesRoute
   '/vagas-para-ti': typeof VagasParaTiRoute
   '/account/$': typeof AccountSplatRoute
+  '/api/cv-pdf': typeof ApiCvPdfRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -269,19 +304,24 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/contactos': typeof ContactosRoute
+  '/cookies': typeof CookiesRoute
   '/empregos': typeof EmpregosRoute
   '/estagios': typeof EstagiosRoute
   '/guardados': typeof GuardadosRoute
+  '/oportunidades-para-ti': typeof OportunidadesParaTiRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
   '/universidades': typeof UniversidadesRoute
   '/vagas-para-ti': typeof VagasParaTiRoute
   '/account/$': typeof AccountSplatRoute
+  '/api/cv-pdf': typeof ApiCvPdfRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -305,22 +345,27 @@ export interface FileRoutesById {
   '/account': typeof AccountRoute
   '/artigos': typeof ArtigosRouteWithChildren
   '/bolsas': typeof BolsasRouteWithChildren
+  '/contactos': typeof ContactosRoute
+  '/cookies': typeof CookiesRoute
   '/cursos': typeof CursosRouteWithChildren
   '/empregos': typeof EmpregosRoute
   '/estagios': typeof EstagiosRoute
   '/guardados': typeof GuardadosRoute
   '/mentoria': typeof MentoriaRouteWithChildren
   '/oportunidades': typeof OportunidadesRouteWithChildren
+  '/oportunidades-para-ti': typeof OportunidadesParaTiRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/recuperar-palavra-passe': typeof RecuperarPalavraPasseRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/styleguide': typeof StyleguideRoute
   '/termos': typeof TermosRoute
   '/universidades': typeof UniversidadesRoute
   '/vagas-para-ti': typeof VagasParaTiRoute
   '/account_/$': typeof AccountSplatRoute
+  '/api/cv-pdf': typeof ApiCvPdfRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/verify-email': typeof AuthVerifyEmailRoute
@@ -345,22 +390,27 @@ export interface FileRouteTypes {
     | '/account'
     | '/artigos'
     | '/bolsas'
+    | '/contactos'
+    | '/cookies'
     | '/cursos'
     | '/empregos'
     | '/estagios'
     | '/guardados'
     | '/mentoria'
     | '/oportunidades'
+    | '/oportunidades-para-ti'
     | '/perfil'
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/styleguide'
     | '/termos'
     | '/universidades'
     | '/vagas-para-ti'
     | '/account/$'
+    | '/api/cv-pdf'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -381,19 +431,24 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/contactos'
+    | '/cookies'
     | '/empregos'
     | '/estagios'
     | '/guardados'
+    | '/oportunidades-para-ti'
     | '/perfil'
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/styleguide'
     | '/termos'
     | '/universidades'
     | '/vagas-para-ti'
     | '/account/$'
+    | '/api/cv-pdf'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -416,22 +471,27 @@ export interface FileRouteTypes {
     | '/account'
     | '/artigos'
     | '/bolsas'
+    | '/contactos'
+    | '/cookies'
     | '/cursos'
     | '/empregos'
     | '/estagios'
     | '/guardados'
     | '/mentoria'
     | '/oportunidades'
+    | '/oportunidades-para-ti'
     | '/perfil'
     | '/privacidade'
     | '/recomendacoes'
     | '/recuperar-palavra-passe'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/styleguide'
     | '/termos'
     | '/universidades'
     | '/vagas-para-ti'
     | '/account_/$'
+    | '/api/cv-pdf'
     | '/artigos/$slug'
     | '/auth/reset-password'
     | '/auth/verify-email'
@@ -455,22 +515,27 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   ArtigosRoute: typeof ArtigosRouteWithChildren
   BolsasRoute: typeof BolsasRouteWithChildren
+  ContactosRoute: typeof ContactosRoute
+  CookiesRoute: typeof CookiesRoute
   CursosRoute: typeof CursosRouteWithChildren
   EmpregosRoute: typeof EmpregosRoute
   EstagiosRoute: typeof EstagiosRoute
   GuardadosRoute: typeof GuardadosRoute
   MentoriaRoute: typeof MentoriaRouteWithChildren
   OportunidadesRoute: typeof OportunidadesRouteWithChildren
+  OportunidadesParaTiRoute: typeof OportunidadesParaTiRoute
   PerfilRoute: typeof PerfilRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   RecomendacoesRoute: typeof RecomendacoesRoute
   RecuperarPalavraPasseRoute: typeof RecuperarPalavraPasseRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StyleguideRoute: typeof StyleguideRoute
   TermosRoute: typeof TermosRoute
   UniversidadesRoute: typeof UniversidadesRoute
   VagasParaTiRoute: typeof VagasParaTiRoute
   AccountSplatRoute: typeof AccountSplatRoute
+  ApiCvPdfRoute: typeof ApiCvPdfRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthVerifyEmailRoute: typeof AuthVerifyEmailRoute
   UniversitiesSlugRoute: typeof UniversitiesSlugRoute
@@ -513,6 +578,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recuperar-palavra-passe': {
       id: '/recuperar-palavra-passe'
       path: '/recuperar-palavra-passe'
@@ -539,6 +611,13 @@ declare module '@tanstack/react-router' {
       path: '/perfil'
       fullPath: '/perfil'
       preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oportunidades-para-ti': {
+      id: '/oportunidades-para-ti'
+      path: '/oportunidades-para-ti'
+      fullPath: '/oportunidades-para-ti'
+      preLoaderRoute: typeof OportunidadesParaTiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oportunidades': {
@@ -581,6 +660,20 @@ declare module '@tanstack/react-router' {
       path: '/cursos'
       fullPath: '/cursos'
       preLoaderRoute: typeof CursosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contactos': {
+      id: '/contactos'
+      path: '/contactos'
+      fullPath: '/contactos'
+      preLoaderRoute: typeof ContactosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bolsas': {
@@ -716,6 +809,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtigosSlugRouteImport
       parentRoute: typeof ArtigosRoute
     }
+    '/api/cv-pdf': {
+      id: '/api/cv-pdf'
+      path: '/api/cv-pdf'
+      fullPath: '/api/cv-pdf'
+      preLoaderRoute: typeof ApiCvPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account_/$': {
       id: '/account_/$'
       path: '/account/$'
@@ -810,22 +910,27 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRoute,
   ArtigosRoute: ArtigosRouteWithChildren,
   BolsasRoute: BolsasRouteWithChildren,
+  ContactosRoute: ContactosRoute,
+  CookiesRoute: CookiesRoute,
   CursosRoute: CursosRouteWithChildren,
   EmpregosRoute: EmpregosRoute,
   EstagiosRoute: EstagiosRoute,
   GuardadosRoute: GuardadosRoute,
   MentoriaRoute: MentoriaRouteWithChildren,
   OportunidadesRoute: OportunidadesRouteWithChildren,
+  OportunidadesParaTiRoute: OportunidadesParaTiRoute,
   PerfilRoute: PerfilRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   RecomendacoesRoute: RecomendacoesRoute,
   RecuperarPalavraPasseRoute: RecuperarPalavraPasseRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StyleguideRoute: StyleguideRoute,
   TermosRoute: TermosRoute,
   UniversidadesRoute: UniversidadesRoute,
   VagasParaTiRoute: VagasParaTiRoute,
   AccountSplatRoute: AccountSplatRoute,
+  ApiCvPdfRoute: ApiCvPdfRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthVerifyEmailRoute: AuthVerifyEmailRoute,
   UniversitiesSlugRoute: UniversitiesSlugRoute,

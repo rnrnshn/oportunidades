@@ -1,10 +1,12 @@
+import { Link } from '@tanstack/react-router'
 import { useRef, useState, type DragEvent } from 'react'
 import { FileText, PenLine } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { MAX_CV_BYTES, useGiveConsent, useGivePartnerConsent, useParseCV, type Profile, type ProfileFields } from '@/features/job-search/api'
+import { validateProfileCv, useGiveConsent, useGivePartnerConsent, useParseCV, type Profile, type ProfileFields } from '@/features/job-search/api'
 import { ConditionsDialog, PARTNER_CONSENT_TEXT } from '@/features/job-search/components/Conditions'
+import { legalLinkClass } from '@/features/legal/LegalPage'
 import { ApiError } from '@/lib/api-client'
 import { cn } from '@/lib/utils'
 
@@ -25,7 +27,8 @@ function message(error: unknown, fallback: string) {
 // Step 2: accept the conditions (required) and the partner consent (optional), then give a CV or skip it.
 // Consent is granted before the CV is sent, because reading the CV needs it.
 export function ConsentStep({ profile, onStart, onDone }: ConsentStepProps) {
-  const [accepted, setAccepted] = useState(profile.consent.given)
+  const consentCurrent = profile.consent.given && profile.consent.version === profile.consent.current_version
+  const [accepted, setAccepted] = useState(consentCurrent)
   const [partner, setPartner] = useState(profile.partner_consent.given)
   const [conditionsOpen, setConditionsOpen] = useState(false)
   const [dragging, setDragging] = useState(false)
@@ -45,9 +48,9 @@ export function ConsentStep({ profile, onStart, onDone }: ConsentStepProps) {
 
   async function handleFile(file: File | undefined) {
     setError('')
-    if (!file || !accepted) return
-    if (file.size > MAX_CV_BYTES) return setError('O CV pode ter no máximo 5 MB.')
-    if (file.type && file.type !== 'application/pdf') return setError('O CV tem de ser um ficheiro PDF.')
+    if (!file || !accepted || busy) return
+    const validationError = validateProfileCv(file)
+    if (validationError) return setError(validationError)
     onStart()
     try {
       await grant()
@@ -78,12 +81,12 @@ export function ConsentStep({ profile, onStart, onDone }: ConsentStepProps) {
     <section aria-labelledby="consent-step-title" className="space-y-6">
       <div>
         <h2 id="consent-step-title" tabIndex={-1} className="outline-none text-xl font-bold text-navy">Condições</h2>
-        <p className="mt-2 text-sm leading-6 text-[#525252]">Usamos o teu perfil para comparar com as vagas publicadas. O CV é lido uma vez e não fica guardado.</p>
+        <p className="mt-2 text-sm leading-6 text-[#525252]">Usamos o teu perfil para comparar com as vagas publicadas. Se anexares um CV, o serviço de leitura usa-o para preencher um rascunho. Podes preencher o perfil à mão. Consulta a <Link to="/privacidade" target="_blank" rel="noopener" className={legalLinkClass}>Política de Privacidade</Link>.</p>
       </div>
 
       <div className="space-y-4 rounded-xl border border-[var(--surface-border)] p-4 sm:p-5">
         <label className="flex cursor-pointer items-start gap-3 text-sm font-medium leading-6 text-navy">
-          <Checkbox className="mt-1" checked={accepted} disabled={profile.consent.given} onCheckedChange={(value) => setAccepted(value === true)} />
+          <Checkbox className="mt-1" checked={accepted} disabled={consentCurrent} onCheckedChange={(value) => setAccepted(value === true)} />
           <span>
             Li e aceito as{' '}
             <button type="button" className="font-semibold text-brand underline-offset-2 hover:underline" onClick={() => setConditionsOpen(true)}>condições das recomendações</button>.
@@ -110,9 +113,10 @@ export function ConsentStep({ profile, onStart, onDone }: ConsentStepProps) {
         <input
           ref={inputRef}
           type="file"
-          accept="application/pdf"
+          accept=".pdf,application/pdf"
           aria-label="CV em PDF"
           className="sr-only"
+          tabIndex={-1}
           disabled={!accepted || busy}
           onChange={(event) => { void handleFile(event.target.files?.[0]); event.target.value = '' }}
         />

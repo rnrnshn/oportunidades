@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
 
 import { fetchCurrentUser, type CurrentUser } from '@/features/auth/api'
 
@@ -11,15 +10,21 @@ const DEMO_USER: CurrentUser = {
 }
 
 export function useCurrentUser() {
-  const [isLocalDemo, setIsLocalDemo] = useState(false)
-
-  useEffect(() => {
-    setIsLocalDemo(['localhost', '127.0.0.1'].includes(window.location.hostname))
-  }, [])
-
   return useQuery({
-    queryKey: ['auth', 'current-user', isLocalDemo ? 'demo' : 'live'],
-    queryFn: isLocalDemo ? async () => DEMO_USER : fetchCurrentUser,
+    queryKey: ['auth', 'current-user'],
+    queryFn: async () => {
+      try {
+        return await fetchCurrentUser()
+      } catch (error) {
+        if (
+          import.meta.env.DEV &&
+          typeof window !== 'undefined' &&
+          ['localhost', '127.0.0.1'].includes(window.location.hostname) &&
+          error instanceof TypeError
+        ) return DEMO_USER
+        throw error
+      }
+    },
     retry: false,
   })
 }

@@ -37,10 +37,10 @@ export function HeroSection() {
       <div className="relative mx-auto grid min-h-[462px] w-full max-w-6xl gap-10 px-5 pb-14 pt-8 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-20 lg:pb-12 lg:pt-10 xl:px-0">
         <div className="max-w-xl">
           <h1 id="home-title" className="text-4xl md:text-6xl font-bold leading-tight tracking-tight text-[#262626]">
-            Encontra aqui a tua próxima oportunidade
+            Cursos, bolsas e empregos
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-[#525252]">
-            Explora {inventory?.courses === false ? 'as oportunidades já publicadas' : 'as oportunidades e os cursos já publicados'} num espaço pensado para estudantes e jovens profissionais.
+            Pesquisa por nome ou palavra-chave.
           </p>
 
           <form action={selectedType.action} method="get" role="search" className="mt-2 flex min-h-[var(--field-height)] max-w-xl flex-wrap rounded-[var(--field-radius)] border border-[var(--field-line)] bg-white focus-within:border-[var(--field-focus)] sm:flex-nowrap">
@@ -95,7 +95,7 @@ export function HeroSection() {
         </div>
 
         <div className="relative w-full max-w-[524px] justify-self-center">
-          <img src="/home-v2/asset-05.png" alt="Dois jovens recém-graduados" width={524} height={350} className="h-auto w-full rounded-2xl object-cover" />
+          <img src="/home-v2/asset-05.webp" alt="Dois jovens recém-graduados" width={524} height={350} fetchPriority="high" className="h-auto w-full rounded-2xl object-cover" />
         </div>
       </div>
     </section>

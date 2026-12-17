@@ -4,6 +4,7 @@ export type Opportunity = {
   title: string
   type: string
   entityName: string
+  providerLogoUrl?: string
   deadline: string | undefined
   country: string
   location: string | undefined

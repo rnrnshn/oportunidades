@@ -1,10 +1,12 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 
+import { JOB_MATCH_DESCRIPTION } from '@/features/public/job-matches/copy'
+
 export function RecommendationSection() {
   return (
     <section
-      id="vagas-para-ti"
+      id="oportunidades-para-ti"
       className="bg-white py-[50px]"
       aria-labelledby="recommendation-title"
     >
@@ -15,17 +17,15 @@ export function RecommendationSection() {
               id="recommendation-title"
               className="text-2xl font-semibold leading-tight text-navy"
             >
-              Vagas que combinam com o teu perfil
+              Oportunidades para ti
             </h2>
-            <p className="mt-3 max-w-lg text-sm leading-6 text-[#4f5c7c]">
-              Cria o teu perfil a partir do CV e vê as vagas e as empresas que combinam contigo, com o porquê de cada uma.
-            </p>
+            <p className="mt-2 max-w-lg text-sm leading-6 text-subtle">{JOB_MATCH_DESCRIPTION}</p>
             <Link
-              to="/vagas-para-ti"
-              className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand transition-colors duration-150 ease-out"
+              to="/oportunidades-para-ti"
+              className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-blue px-5 text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-[#00398b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
-              Começar
-              <ArrowRight className="size-4" aria-hidden="true" />
+              Encontrar vagas para mim
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
 

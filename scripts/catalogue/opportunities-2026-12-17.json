@@ -1,0 +1,121 @@
+{
+  "checked_on": "2026-12-17",
+  "opportunities": [
+    {
+      "slug": "unicef-responsavel-pela-educacao-digital-597575",
+      "source_url": "https://jobs.unicef.org/jobs/education-officer-no-2-ta-position-364-days-maputo-republic-of-mozambique-00139778-mozambique",
+      "source_published_at": "2026-12-15T15:43:16Z",
+      "cms": {
+        "title": "Responsável pela Educação Digital (NO-2)",
+        "type": "emprego",
+        "entity_name": "UNICEF",
+        "description": "Contrato temporário de 364 dias em Maputo. A função apoia a implementação e integração de plataformas de aprendizagem digital, ferramentas de conteúdos e sistemas de dados para a educação.",
+        "requirements": "Licenciatura em tecnologia educativa, informática, engenharia ou área relevante\nPelo menos dois anos de experiência relevante\nFluência em inglês",
+        "country": "Moçambique",
+        "location": "Maputo",
+        "area": "Educação",
+        "language": "Inglês",
+        "deadline": "2026-12-22T23:55:00+02:00",
+        "apply_url": "https://jobs.unicef.org/jobs/education-officer-no-2-ta-position-364-days-maputo-republic-of-mozambique-00139778-mozambique",
+        "external_url_label": "Ver anúncio no UNICEF"
+      }
+    },
+    {
+      "slug": "unicef-especialista-em-proteccao-infantil-597603",
+      "source_url": "https://careers.pageuppeople.com/671/ci/en-us/job/597603",
+      "source_published_at": "2026-12-16",
+      "cms": {
+        "title": "Especialista em Protecção Infantil (P-3)",
+        "type": "emprego",
+        "entity_name": "UNICEF",
+        "description": "Contrato temporário de seis meses em Maputo. A função apoia a gestão de casos de crianças em situação de rua e desenvolve parcerias para reforçar o sistema de protecção infantil.",
+        "requirements": "Mestrado ou grau superior numa área relevante\nPelo menos cinco anos de experiência em protecção infantil ou áreas afins\nFluência em inglês",
+        "country": "Moçambique",
+        "location": "Maputo",
+        "area": "Protecção social",
+        "language": "Inglês",
+        "deadline": "2026-12-30T23:55:00+02:00",
+        "apply_url": "https://careers.pageuppeople.com/671/ci/en-us/job/597603",
+        "external_url_label": "Ver anúncio no UNICEF"
+      }
+    },
+    {
+      "slug": "academia-first-2027",
+      "on_hold": true,
+      "editorial_note": "O formulário indicado pelo banco devolveu HTTP 401 numa visita anónima. Confirmar o acesso de candidatos externos antes de publicar.",
+      "source_url": "https://pt.linkedin.com/posts/first-capital-bank-mocambique_academia-first-2027-activity-7528076085784342528-QXAk",
+      "deadline_precision": "date",
+      "cms": {
+        "title": "Academia First 2027",
+        "type": "estagio",
+        "entity_name": "First Capital Bank Moçambique",
+        "description": "Iniciativa para jovens finalistas interessados no sector bancário. O percurso inclui o Open Bank Day e a possibilidade de selecção para o programa de estágios do banco.",
+        "requirements": "Programa dirigido a jovens finalistas. Consulta os critérios aplicáveis no formulário do banco.",
+        "country": "Moçambique",
+        "area": "Banca",
+        "deadline": "2026-12-31T23:59:59+02:00",
+        "apply_url": "https://pt.linkedin.com/posts/first-capital-bank-mocambique_academia-first-2027-activity-7528076085784342528-QXAk",
+        "external_url_label": "Ver anúncio do First Capital Bank"
+      }
+    },
+    {
+      "slug": "bolsa-erasmus-mundus-ediss-2027",
+      "source_url": "https://www.master-ediss.eu/upcoming-application-rounds-ediss-intake-7/",
+      "cms": {
+        "title": "Bolsa Erasmus Mundus para o Mestrado EDISS 2027",
+        "type": "bolsa",
+        "entity_name": "Consórcio EDISS",
+        "description": "Ronda de candidaturas a bolsas para a edição 2027–2029 do mestrado conjunto em engenharia de software inteligente e sistemas intensivos em dados.",
+        "requirements": "Licenciatura ou formação equivalente em informática, engenharia de software ou área afim\nComprovativo de proficiência em inglês segundo os critérios do consórcio",
+        "country": "Finlândia",
+        "area": "Tecnologia",
+        "language": "Inglês",
+        "degree_level": "Mestrado",
+        "program_area": "Engenharia de software",
+        "deadline": "2027-01-12T15:00:00+02:00",
+        "apply_url": "https://www.master-ediss.eu/application-process/",
+        "external_url_label": "Consultar o processo de candidatura"
+      }
+    },
+    {
+      "slug": "bolsa-euroculture-2027",
+      "source_url": "https://www.euroculturemaster.eu/application-procedure",
+      "deadline_precision": "date",
+      "cms": {
+        "title": "Bolsa Erasmus Mundus para o Mestrado Euroculture 2027",
+        "type": "bolsa",
+        "entity_name": "Consórcio Euroculture",
+        "description": "Bolsa para o mestrado conjunto Euroculture 2027–2029. As pessoas seleccionadas recebem 1 400 euros por mês durante 24 meses.",
+        "requirements": "Primeiro grau de ensino superior concluído até ao prazo da bolsa\nComprovativo de proficiência em inglês ou prova de dispensa",
+        "country": "Internacional",
+        "area": "Ciências sociais",
+        "language": "Inglês",
+        "degree_level": "Mestrado",
+        "program_area": "Estudos europeus",
+        "coverage": ["Propinas", "Subsídio mensal", "Seguro de saúde"],
+        "deadline": "2027-01-15T23:59:59+01:00",
+        "apply_url": "https://www.euroculturemaster.eu/application-procedure",
+        "external_url_label": "Consultar o processo de candidatura"
+      }
+    },
+    {
+      "slug": "bolsa-erasmus-mundus-mipdal-2027",
+      "source_url": "https://www.ceipi.edu/en/news/inscriptions-ouvertes-pour-le-master-conjoint-erasmus-mundus-en-droit-de-la-propriete-intellectuelle-et-des-donnees-mipdal-annee-academique-2027-2028/",
+      "deadline_precision": "date",
+      "cms": {
+        "title": "Bolsa Erasmus Mundus para o Mestrado MIPDaL 2027",
+        "type": "bolsa",
+        "entity_name": "Consórcio MIPDaL / CEIPI",
+        "description": "Bolsa para o mestrado conjunto em direito da propriedade intelectual e dos dados. A bolsa inclui 1 400 euros por mês e isenção de propinas e de taxas adicionais das universidades participantes.",
+        "country": "Internacional",
+        "area": "Direito",
+        "degree_level": "Mestrado",
+        "program_area": "Propriedade intelectual e direito dos dados",
+        "coverage": ["Propinas", "Subsídio mensal"],
+        "deadline": "2027-01-15T23:59:59+01:00",
+        "apply_url": "https://application.mipdal.eu/",
+        "external_url_label": "Abrir portal de candidatura"
+      }
+    }
+  ]
+}

@@ -27,11 +27,13 @@ export function Dialog({
 export function DialogContent({
   className = '',
   children,
+  ariaLabel,
   ariaLabelledby,
   ariaDescribedby,
 }: {
   className?: string
   children: React.ReactNode
+  ariaLabel?: string
   ariaLabelledby?: string
   ariaDescribedby?: string
 }) {
@@ -56,7 +58,7 @@ export function DialogContent({
       'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
     ) ?? [])
 
-    window.requestAnimationFrame(() => {
+    const focusFrame = window.requestAnimationFrame(() => {
       const autofocusTarget = dialog?.querySelector<HTMLElement>('[data-autofocus]')
       ;(autofocusTarget ?? getFocusable()[0] ?? dialog)?.focus()
     })
@@ -78,7 +80,10 @@ export function DialogContent({
 
       const first = focusable[0]
       const last = focusable[focusable.length - 1]
-      if (event.shiftKey && document.activeElement === first) {
+      if (document.activeElement === dialog) {
+        event.preventDefault()
+        ;(event.shiftKey ? last : first).focus()
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault()
         last.focus()
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -89,6 +94,7 @@ export function DialogContent({
 
     document.addEventListener('keydown', handleKeyDown)
     return () => {
+      window.cancelAnimationFrame(focusFrame)
       document.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = previousOverflow
       previousFocus?.focus()
@@ -109,6 +115,7 @@ export function DialogContent({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
+        aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
         aria-describedby={ariaDescribedby}
         tabIndex={-1}

@@ -3,7 +3,7 @@ import { useId, useRef, useState } from 'react'
 
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import type { CustomSelectOption } from '@/components/ui/custom-select'
-import { Input } from '@/components/ui/input'
+import { Input, listingFieldLabelClass } from '@/components/ui/input'
 
 type SearchableSelectProps = {
   label: string
@@ -29,13 +29,14 @@ export function SearchableSelect({ label, value, query, options, placeholder, on
   }
 
   return (
-    <div>
-      <label htmlFor={inputId} className="block text-xs font-medium leading-[1.7] text-navy">{label}</label>
+    <div className={listingFieldLabelClass}>
+      <label htmlFor={inputId}>{label}</label>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Input
               ref={inputRef}
               type="text"
+              className="font-normal"
               id={inputId}
               role="combobox"
               aria-expanded={open}

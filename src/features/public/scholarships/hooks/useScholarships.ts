@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useSearch } from '@tanstack/react-router'
-import { getScholarships } from '../api/get-scholarships'
+import { scholarshipsListOptions } from '../api/get-scholarships'
 import { parseDate } from '@/lib/utils'
 import {
   MIN_AMOUNT,
@@ -39,7 +39,7 @@ export function useScholarships() {
   const initialSearch = typeof routeSearch.q === 'string' ? routeSearch.q : ''
   const [filters, setFilters] = useState<Filters>(() => getInitialFilters(initialSearch))
   const [sortBy, setSortBy] = useState<SortOption>('relevance')
-  const { data: allScholarships = [], isLoading, isError, refetch } = useQuery({ queryKey: ['scholarships', 'list'], queryFn: getScholarships })
+  const { data: allScholarships = [], isLoading, isError, refetch } = useQuery(scholarshipsListOptions)
 
   const activeFiltersCount = useMemo(() => {
     const amountChanged =
@@ -165,6 +165,7 @@ export function useScholarships() {
     sortBy,
     setSortBy,
     filteredScholarships,
+    hasScholarships: allScholarships.length > 0,
     activeFiltersCount,
     resetFilters,
     updateFilters,

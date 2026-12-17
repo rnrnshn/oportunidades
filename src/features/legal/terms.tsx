@@ -1,13 +1,13 @@
 import { Link } from '@tanstack/react-router'
 
-import { CONTACT_EMAIL } from '@/lib/site'
+import { CONTACT_EMAIL, LEGAL_OPERATOR_ADDRESS, LEGAL_OPERATOR_NAME } from '@/lib/site'
 
-import { LegalPage, type LegalSection } from './LegalPage'
+import { LegalPage, legalLinkClass, type LegalSection } from './LegalPage'
 
 const sections: LegalSection[] = [
   {
     title: 'Aceitação',
-    body: <p>Ao criares uma conta ou utilizares o Oportunidades, aceitas estes Termos de Utilização e a nossa <Link to="/privacidade" className="font-semibold text-brand hover:underline">Política de Privacidade</Link>. Se não concordares, não utilizes a plataforma.</p>,
+    body: <p>Estes Termos aplicam-se à utilização da plataforma Oportunidades. Ao criares uma conta, pedimos-te que aceites os Termos. A <Link to="/privacidade" className={legalLinkClass}>Política de Privacidade</Link> explica como tratamos os dados pessoais.</p>,
   },
   {
     title: 'O serviço',
@@ -17,6 +17,10 @@ const sections: LegalSection[] = [
         <p>Não somos a entidade que concede as bolsas nem que contrata. As candidaturas são feitas directamente junto de cada instituição, nos termos por ela definidos.</p>
       </>
     ),
+  },
+  {
+    title: 'Recomendações e mentoria',
+    body: <p>As recomendações ajudam-te a descobrir vagas. A Oportunidades não envia uma candidatura por ti através da pesquisa por CV e não decide quem é contratado. Os pedidos de mentoria dependem da disponibilidade das pessoas que dão as sessões.</p>,
   },
   {
     title: 'A tua conta',
@@ -49,7 +53,7 @@ const sections: LegalSection[] = [
   },
   {
     title: 'Limitação de responsabilidade',
-    body: <p>A plataforma é disponibilizada tal como está. Na medida permitida por lei, não somos responsáveis por decisões tomadas com base na informação publicada, nem pelo resultado de candidaturas.</p>,
+    body: <p>Confirma os requisitos junto da instituição responsável pela oportunidade. Estes Termos não limitam os teus direitos obrigatórios, incluindo os direitos do consumidor que sejam aplicáveis.</p>,
   },
   {
     title: 'Alterações a estes Termos',
@@ -61,7 +65,7 @@ const sections: LegalSection[] = [
   },
   {
     title: 'Contacto',
-    body: <p>Para qualquer questão sobre estes Termos, escreve-nos para <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-brand hover:underline">{CONTACT_EMAIL}</a>.</p>,
+    body: <p>{LEGAL_OPERATOR_NAME && <>A plataforma é operada por {LEGAL_OPERATOR_NAME}{LEGAL_OPERATOR_ADDRESS && <>, com endereço em {LEGAL_OPERATOR_ADDRESS}</>}. </>}Para apoio ou reclamações, escreve para <a href={`mailto:${CONTACT_EMAIL}`} className={legalLinkClass}>{CONTACT_EMAIL}</a>.</p>,
   },
 ]
 
@@ -69,7 +73,7 @@ export function TermsPage() {
   return (
     <LegalPage
       title="Termos de Utilização"
-      updatedAt="27 de setembro de 2026"
+      updatedAt="15 de dezembro de 2026"
       intro="Estes termos explicam as regras de utilização do Oportunidades. Lê-os com atenção antes de criares a tua conta."
       sections={sections}
     />

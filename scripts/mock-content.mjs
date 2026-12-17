@@ -3,6 +3,7 @@ import { mockOpportunityDetails } from '../src/features/public/opportunities/moc
 import { mockArticleDetails } from '../src/features/public/articles/mock-details.ts'
 import { mockMentors } from '../src/features/public/mentorship/mock-mentors.ts'
 import { courses, universities } from './university-catalogue.mjs'
+import editorialCatalogue from './catalogue/opportunities-2026-12-17.json' with { type: 'json' }
 
 export { courses, universities }
 
@@ -50,6 +51,17 @@ function opportunity(slug, title, type, entity_name, location, area, description
     application_process: 'Envia o CV e indica o cargo ou programa no assunto da candidatura.',
   }
 }
+const editorialOpportunities = editorialCatalogue.opportunities.map(({ slug, source_published_at, cms }) => ({
+  ...baseOpportunity,
+  ...cms,
+  id: slug,
+  slug,
+  source_published_at,
+  is_active: Date.parse(cms.deadline) >= Date.now(),
+  is_remote: false,
+  coverage: cms.coverage ?? [],
+}))
+
 export const opportunities = [
   ...jobs,
   ...scholarship,
@@ -61,6 +73,7 @@ export const opportunities = [
   opportunity('escola-de-verao-de-dados', 'Escola de Verão de Dados', 'intercambio', 'Centro Ponte Sul', 'Maputo', 'Tecnologia', 'Oficinas de folhas de cálculo, visualização e recolha de dados durante duas semanas.', 'Conhecimentos básicos de Excel'),
   { ...opportunity('operador-de-atendimento', 'Operador de Atendimento', 'emprego', 'Grupo Casuarina', 'Matola', 'Atendimento', 'Responder a pedidos de clientes.', 'Português'), is_active: false, deadline: dateAt(-7) },
   { ...opportunity('assistente-de-projecto', 'Assistente de Projecto', 'emprego', 'Instituto Maralto', 'Beira', 'Administração', 'Apoiar a coordenação das actividades de campo.', 'Formação média ou superior'), verified: false },
+  ...editorialOpportunities,
 ]
 
 export const articles = mockArticleDetails.map((article, index) => ({

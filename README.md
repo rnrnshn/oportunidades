@@ -24,6 +24,10 @@ Os dois projectos usam a API em `localhost:8080` por defeito. Arranca esta API a
 
 A primeira visita abre com a conta de Amélia Mucavele. Para testar a entrada após terminar sessão, usa `amelia@example.test` e `Oportunidades2026!`. O código de recuperação e de confirmação é `123456`. As alterações ficam na memória durante a sessão da API e o conteúdo inicial volta ao reiniciar. A API local serve os fluxos de interface sem enviar emails ou processar pagamentos.
 
+### Catálogo editorial
+
+A API local também disponibiliza as [oportunidades confirmadas em fontes oficiais](scripts/catalogue/opportunities-2026-12-17.json) enquanto as candidaturas estiverem abertas. O objecto `cms` contém os campos para criar um rascunho no painel. A fonte e a data original, quando confirmada, acompanham cada registo para revisão editorial. Quando a fonte indica apenas o dia, `deadline_precision` assinala que a hora de fim de dia serve para fechar a listagem.
+
 # Building For Production
 
 To build this application for production:
